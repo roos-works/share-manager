@@ -1,17 +1,17 @@
 {
-    "version":  "0.9.1",
-    "file":  "Roos-Works-Share-Manager-0.9.1.exe",
-    "sha256":  "26a172cb0f6095a358dd8f6d667e7db78e1bbfb91d642ce12167d6761acaaa14",
+    "version":  "0.10.0",
+    "file":  "Roos-Works-Share-Manager-0.10.0.exe",
+    "sha256":  "73415b8c5d3d2df66b0b056bcb5d3e4b3234a4b881d44c7d4eceb313a30b4303",
     "notes":  [
-                  "Shows the network drives you already have at the first start, and can watch them too. Drives from a login script or group policy are only watched, never changed.",
-                  "Says it clearly when a device wants to let you in as a guest and Windows blocks that, and lets you sign in right there.",
-                  "Find shares shows which shares are already connected, also outside the app."
+                  "Asks at the first start whether you want to install the app or use it portable. After an update from 0.9 it asks once too.",
+                  "Installed: runs in the background and starts with Windows if you want. You can turn both off, during the install and later under Settings. No administrator needed, and you remove it under Installed apps in Windows.",
+                  "Portable: the app only runs while its window is open and never stays next to the clock."
               ],
     "notesByLanguage":  {
                             "en":  [
-                                       "Shows the network drives you already have at the first start, and can watch them too. Drives from a login script or group policy are only watched, never changed.",
-                                       "Says it clearly when a device wants to let you in as a guest and Windows blocks that, and lets you sign in right there.",
-                                       "Find shares shows which shares are already connected, also outside the app."
+                                       "Asks at the first start whether you want to install the app or use it portable. After an update from 0.9 it asks once too.",
+                                       "Installed: runs in the background and starts with Windows if you want. You can turn both off, during the install and later under Settings. No administrator needed, and you remove it under Installed apps in Windows.",
+                                       "Portable: the app only runs while its window is open and never stays next to the clock."
                                    ]
                         }
 }

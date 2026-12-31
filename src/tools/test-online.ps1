@@ -46,9 +46,12 @@ $env:SHAREMANAGER_TEST_ROOT = $data; $env:SHAREMANAGER_TEST_SERVER = $url
 try {
     $clock = [Diagnostics.Stopwatch]::StartNew(); Start-Process $target
     Test-That 'first start shows the welcome page' (Wait-For { Get-Item2 'Welcome to Share Manager' })
-    Test-That 'the welcome page explains the usage report' (Test-Text '*sends a small usage report*')
+    Test-That 'the welcome page explains the usage report' (Wait-For { Test-Text '*sends a small usage report*' })
     Start-Sleep 4; Test-That 'nothing is sent before Start is pressed' ($got.Count -eq 0)
     if ($Case -eq 'bad') { $listener.Stop() }
+    Push-Item 'Next'
+    Push-Item 'Portable. Nothing is installed. The app only runs while its window is open.'
+    Test-That 'nothing is sent before the last question' ($got.Count -eq 0)
     Push-Item 'Start'
     if ($Case -eq 'good') {
         Test-That 'one usage report after Start' ((Wait-For { $got.Count }) -eq 1)

@@ -4,12 +4,12 @@ Finds shared folders (SMB shares) on your network, connects them as drives with 
 want. When a drive stops working it tells you what is wrong and what helps.
 
 <!-- download -->
-**[Download Share Manager 0.9.1 beta](https://github.com/roos-works/share-manager/raw/main/updates/Roos-Works-Share-Manager-0.9.1.exe)**
+**[Download Share Manager 0.10.0 beta](https://github.com/roos-works/share-manager/raw/main/updates/Roos-Works-Share-Manager-0.10.0.exe)**
 
 This is a beta: something may still go wrong. Tell us with **Report a problem** under Settings, or with an issue here.
 
 You need Windows 10 or 11 and the [.NET 8 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/8.0) (x64).
-There is no installer: put the exe in a folder of your own and start it. The exe is not digitally signed, so Windows may show a SmartScreen warning.
+Start the exe and choose: install it for yourself (no administrator needed), or use it portable. The exe is not digitally signed, so Windows may show a SmartScreen warning.
 
 ## Good to know
 
@@ -19,8 +19,10 @@ There is no installer: put the exe in a folder of your own and start it. The exe
 - After a rejected password the app stops trying until you type a new one, so your account doesn't get locked.
 - The scan only tries TCP port 445, only in your own network range and only when you press the button. On a company network, ask the administrator first.
 - The app never turns on SMB 1 or guest access and never turns off SMB signing.
-- To remove the app: turn off Start with Windows under Settings, stop the app, and delete the exe and the folder
-  `%APPDATA%\Roos Works Share Manager` (settings, log and installation number). Connected drives stay in Windows until you disconnect them.
+- **Installed**, the app can stay next to the clock and start with Windows, to watch your drives all the time. You can turn both off, during the install and later under Settings. It is copied to `%LOCALAPPDATA%\Programs\Roos Works Share Manager`.
+- **Portable**, nothing is installed and the app only runs while its window is open. Its settings are still kept in `%APPDATA%\Roos Works Share Manager` on that PC.
+- To remove an installed app: Windows Settings > Apps > Installed apps. That also deletes its settings, log and installation number. Portable: delete the exe and the folder
+  `%APPDATA%\Roos Works Share Manager`. Connected drives stay in Windows until you disconnect them.
 
 ## Updates
 
@@ -49,6 +51,7 @@ From `src`: `dotnet publish -c Release -o ..\app`.
 - `texts.txt` holds the translations: the English text, then a line per language. New language: also a line in `L.cs` and a flag in `Flags.cs`.
 - `--selftest <file>` checks logic, translations and pages with a pretend network. `--render <folder>` saves pictures of every page.
 - `--check \\server\share` writes what is wrong with a real share to `check.txt`. `--live \\server\share` connects, breaks, repairs and removes a real drive, result in `live.txt`.
-- With `SHAREMANAGER_TEST_ROOT` set to a folder, settings stay there, Start with Windows is not changed and nothing is sent. Drives you connect are still real.
+- With `SHAREMANAGER_TEST_ROOT` set to a folder, settings stay there, installing happens next to that folder, Start with Windows is not changed and nothing is sent. Drives you connect are still real.
 - `src\tools\test-online.ps1` tests usage reports, bug reports and updates with a server on this PC.
+- `src\tools\test-install.ps1` installs, updates and removes the app in a test folder, and tests portable use.
 - `src\tools\publish-update.ps1` prepares a release in `updates`. Pushing that to `main` offers it to all users.

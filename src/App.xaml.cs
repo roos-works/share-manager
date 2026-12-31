@@ -9,7 +9,6 @@ namespace ShareManager;
 /// <summary>Starts the app and connects the parts: settings, watcher, window and tray icon.</summary>
 public partial class App : Application
 {
-    const string RunKey = @"Software\Microsoft\Windows\CurrentVersion\Run", RunName = "Roos Works Share Manager";
     Mutex? _single;
     MainWindow? _main;
     Tray? _tray;
@@ -40,6 +39,15 @@ public partial class App : Application
             Shutdown();
             return;
         }
+        var id = "RoosWorksShareManager" + (Store.IsTestRun ? ".Test." + Path.GetFileName(Store.Folder) : "");
+        if (e.Args.Contains(Installer.UninstallArgument))
+        {
+            L.Set(Store.Load().Language);
+            Installer.Uninstall(id, e.Args.Contains("--quiet"));
+            Shutdown();
+            return;
+        }
+        Installer.WaitFor(e.Args);
         if (Store.TestServer is { } server)
         {
             Updater.BaseUrl = server + "updates/";
@@ -47,22 +55,33 @@ public partial class App : Application
         }
 
         // Only one copy at a time: a second start brings the first window to the front.
-        var id = "RoosWorksShareManager" + (Store.IsTestRun ? ".Test." + Path.GetFileName(Store.Folder) : "");
         var show = new EventWaitHandle(false, EventResetMode.AutoReset, id + ".Show");
         _single = new Mutex(true, id, out bool first);
         if (!first) { show.Set(); Shutdown(); return; }
         ThreadPool.RegisterWaitForSingleObject(show, (_, _) => Dispatcher.BeginInvoke(() => ShowMain(null)), null, -1, false);
 
+        var quit = new EventWaitHandle(false, EventResetMode.AutoReset, id + ".Quit"); // set by the uninstaller
+        ThreadPool.RegisterWaitForSingleObject(quit, (_, _) => Dispatcher.BeginInvoke(Quit), null, -1, true);
+
         Settings = Store.Load();
+        if (Installer.IsInstalledCopy) { Settings.Setup = Setup.Installed; Installer.Register(); }
+        else if (Settings.Setup == Setup.Installed)
+        {
+            // Someone opened the downloaded file again: the installed copy takes over.
+            if (File.Exists(Installer.InstalledExe) && Installer.StartInstalled()) { Shutdown(); return; }
+            Settings.Setup = Setup.Ask;
+        }
+        bool tray = e.Args.Contains("--tray") && Settings.Welcomed;
+        if (tray && !RunsInBackground) { StartsWithWindows = false; Shutdown(); return; }
         L.Set(Settings.Language);
         Theme.Start();
-        if (StartsWithWindows) StartsWithWindows = true; // the exe may have been moved
+        if (RunsInBackground && StartsWithWindows) StartsWithWindows = true; // the exe may have been moved
         Watcher = new Watcher(Network, Settings, () => DateTime.UtcNow);
-        _tray = new Tray(this);
-        Watcher.Changed += _tray.Refresh;
+        ShowTray();
 
-        bool quiet = e.Args.Contains("--tray") && Settings.Welcomed;
+        bool quiet = tray;
         if (!quiet) { ShowMain(null); CheckAll(); }
+        if (e.Args.Contains(Installer.FirstArgument)) _main?.AfterSetup();
         // After signing in to Windows the network needs a moment.
         _next = DateTime.UtcNow.AddSeconds(quiet ? 10 : Settings.CheckSeconds);
         _online = DateTime.UtcNow.AddSeconds(quiet ? 60 : 0);
@@ -152,37 +171,55 @@ public partial class App : Application
         _main.Show();
         if (_main.WindowState == WindowState.Minimized) _main.WindowState = WindowState.Normal;
         _main.Activate();
-        if (letter != null && Settings.Welcomed) _main.OpenDrive(letter);
+        if (letter != null && Settings.Welcomed && Settings.Setup != Setup.Ask) _main.OpenDrive(letter);
+    }
+
+    /// <summary>Portable never stays next to the clock. Someone who used the app before this choice existed keeps what they had until they choose.</summary>
+    public bool RunsInBackground => Settings.Setup switch { Setup.Portable => false, Setup.Installed => Settings.Background, _ => Settings.Welcomed };
+
+    /// <summary>The icon is there only while the app may run in the background.</summary>
+    public void ShowTray()
+    {
+        if (RunsInBackground && _tray is null) { _tray = new Tray(this); Watcher.Changed += _tray.Refresh; }
+        else if (!RunsInBackground && _tray != null) { Watcher.Changed -= _tray.Refresh; _tray.Dispose(); _tray = null; }
+    }
+
+    public void UsePortable()
+    {
+        (Settings.Welcomed, Settings.Setup) = (true, Setup.Portable);
+        StartsWithWindows = false;
+        Store.Save(Settings);
+        ShowTray();
+    }
+
+    /// <summary>Installs, starts the installed copy and closes this one. Returns what went wrong, or null.</summary>
+    public string? Install(bool background, bool start)
+    {
+        if (Installer.Install() is { } problem) return problem;
+        var before = (Settings.Welcomed, Settings.Setup, Settings.Background);
+        (Settings.Welcomed, Settings.Setup, Settings.Background) = (true, Setup.Installed, background);
+        Store.Save(Settings);
+        Installer.SetStart(background && start ? Installer.InstalledExe : null);
+        if (Installer.StartInstalled(first: !before.Welcomed)) { Quit(); return null; }
+        (Settings.Welcomed, Settings.Setup, Settings.Background) = before;
+        Store.Save(Settings);
+        return L.T("Windows didn't start the installed app. A virus scanner may have blocked it.");
     }
 
     public bool IsWatching => Settings.Welcomed && Settings.Drives.Any(d => d.Mode == Mode.Watch);
 
-    /// <summary>The window was closed. With watched drives the app stays in the tray, otherwise it stops.</summary>
+    /// <summary>The window was closed. The app stays in the tray only when it may run in the background and has a drive to watch.</summary>
     public void OnWindowClosed()
     {
         if (IsExiting) return;
-        if (!IsWatching) { Quit(); return; }
+        if (!RunsInBackground || !IsWatching) { Quit(); return; }
         if (Settings.ToldAboutTray) return;
         Settings.ToldAboutTray = true;
         Store.Save(Settings);
         _tray?.Notify(new(L.T("Still watching your drives"), L.T("Share Manager stays here, next to the clock. Click the icon to open it."), null));
     }
 
-    public bool StartsWithWindows
-    {
-        get { if (Store.IsTestRun) return _testStart; using var k = Registry.CurrentUser.OpenSubKey(RunKey); return k?.GetValue(RunName) != null; }
-        set
-        {
-            if (Store.IsTestRun) { _testStart = value; return; }
-            try
-            {
-                using var k = Registry.CurrentUser.CreateSubKey(RunKey);
-                if (value) k.SetValue(RunName, $"\"{Environment.ProcessPath}\" --tray"); else k.DeleteValue(RunName, false);
-            }
-            catch (Exception e) when (e is UnauthorizedAccessException or IOException or System.Security.SecurityException) { }
-        }
-    }
-    bool _testStart;
+    public bool StartsWithWindows { get => Installer.StartsWithWindows; set => Installer.StartsWithWindows = value; }
 
     public void Quit()
     {

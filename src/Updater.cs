@@ -20,7 +20,7 @@ internal static class Updater
     public const string HomePage = "https://github.com/roos-works/share-manager";
     public const string ApplyArgument = "--apply-update";
     const string ProductName = "Roos Works Share Manager";
-    const string TempPrefix = "RoosWorksShareManager-update-";
+    public const string TempPrefix = "RoosWorksShareManager-update-";
 
     static readonly HttpClient Http = new(new HttpClientHandler { DefaultProxyCredentials = CredentialCache.DefaultCredentials })
         { Timeout = TimeSpan.FromSeconds(60), MaxResponseContentBufferSize = 200 * 1024 * 1024 };

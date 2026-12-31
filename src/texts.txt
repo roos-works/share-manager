@@ -557,12 +557,6 @@ de Sie können das später unter Einstellungen ändern.
 fr Vous pourrez changer cela plus tard dans Paramètres.
 es Puedes cambiarlo más tarde en Ajustes.
 
-Start with Windows, so drives are watched from the start
-nl Met Windows starten, zodat schijven meteen bewaakt worden
-de Mit Windows starten, damit Laufwerke von Anfang an überwacht werden
-fr Démarrer avec Windows, pour surveiller les lecteurs dès le début
-es Iniciar con Windows, para vigilar las unidades desde el principio
-
 Same as Windows ({0})
 nl Zelfde als Windows ({0})
 de Wie Windows ({0})
@@ -1386,12 +1380,6 @@ de Das Symbol neben der Uhr
 fr L'icône à côté de l'horloge
 es El icono junto al reloj
 
-When you close the window, the app stays there as long as it watches a drive. A yellow dot means a drive isn't working. Right-click the icon to check all drives or to stop the app.
-nl Sluit je het venster, dan blijft de app daar zolang hij een schijf bewaakt. Een gele stip betekent dat een schijf niet werkt. Klik met rechts op het pictogram om alle schijven te controleren of de app te stoppen.
-de Wenn Sie das Fenster schließen, bleibt die App dort, solange sie ein Laufwerk überwacht. Ein gelber Punkt bedeutet, dass ein Laufwerk nicht funktioniert. Klicken Sie mit rechts auf das Symbol, um alle Laufwerke zu prüfen oder die App zu beenden.
-fr Quand vous fermez la fenêtre, l'application y reste tant qu'elle surveille un lecteur. Un point jaune signale un lecteur en panne. Faites un clic droit sur l'icône pour vérifier tous les lecteurs ou arrêter l'application.
-es Al cerrar la ventana, la aplicación se queda ahí mientras vigile alguna unidad. Un punto amarillo significa que una unidad no funciona. Haz clic derecho en el icono para comprobar todas las unidades o cerrar la aplicación.
-
 Simple and advanced
 nl Eenvoudig en geavanceerd
 de Einfach und erweitert
@@ -1433,12 +1421,6 @@ nl De app verwijderen
 de Die App entfernen
 fr Supprimer l'application
 es Quitar la aplicación
-
-Turn off Start with Windows under Settings, stop the app with a right-click on its icon and delete the file. Drives you connected stay in Windows until you disconnect them.
-nl Zet bij Instellingen Met Windows starten uit, stop de app met een rechtsklik op het pictogram en verwijder het bestand. Verbonden schijven blijven in Windows tot je ze verbreekt.
-de Schalten Sie unter Einstellungen Mit Windows starten aus, beenden Sie die App mit einem Rechtsklick auf ihr Symbol und löschen Sie die Datei. Verbundene Laufwerke bleiben in Windows, bis Sie sie trennen.
-fr Désactivez Démarrer avec Windows dans Paramètres, arrêtez l'application par un clic droit sur son icône et supprimez le fichier. Les lecteurs connectés restent dans Windows jusqu'à ce que vous les déconnectiez.
-es Desactiva Iniciar con Windows en Ajustes, cierra la aplicación con un clic derecho en su icono y borra el archivo. Las unidades conectadas siguen en Windows hasta que las desconectes.
 
 What the app does and how to use it.
 nl Wat de app doet en hoe je hem gebruikt.
@@ -1748,3 +1730,171 @@ nl Je organisatie of een script verbindt deze schijf. Meld je af bij Windows en 
 de Ihre Organisation oder ein Skript verbindet dieses Laufwerk. Melden Sie sich bei Windows ab und wieder an. Hilft das nicht, fragen Sie Ihren Administrator.
 fr Votre organisation ou un script connecte ce lecteur. Fermez votre session Windows et rouvrez-la. Si cela n'aide pas, demandez à votre administrateur.
 es Tu organización o un script conecta esta unidad. Cierra la sesión de Windows y vuelve a entrar. Si no ayuda, pregunta a tu administrador.
+
+Next
+nl Volgende
+de Weiter
+fr Suivant
+es Siguiente
+
+Install
+nl Installeren
+de Installieren
+fr Installer
+es Instalar
+
+Install or use portable?
+nl Installeren of portable gebruiken?
+de Installieren oder portabel nutzen?
+fr Installer ou utiliser en version portable ?
+es ¿Instalar o usar en modo portátil?
+
+Share Manager can now be installed. Your drives and settings stay as they are.
+nl Share Manager kun je nu ook installeren. Je schijven en instellingen blijven zoals ze zijn.
+de Share Manager lässt sich jetzt auch installieren. Ihre Laufwerke und Einstellungen bleiben, wie sie sind.
+fr Share Manager peut maintenant être installé. Vos lecteurs et paramètres ne changent pas.
+es Ahora también puedes instalar Share Manager. Tus unidades y ajustes no cambian.
+
+Install on this PC
+nl Op deze pc installeren
+de Auf diesem PC installieren
+fr Installer sur ce PC
+es Instalar en este PC
+
+Can watch your drives in the background and start with Windows. You don't need to be an administrator.
+nl Kan je schijven op de achtergrond bewaken en met Windows starten. Je hoeft geen beheerder te zijn.
+de Kann Ihre Laufwerke im Hintergrund überwachen und mit Windows starten. Sie müssen kein Administrator sein.
+fr Peut surveiller vos lecteurs en arrière-plan et démarrer avec Windows. Pas besoin d'être administrateur.
+es Puede vigilar tus unidades en segundo plano e iniciarse con Windows. No hace falta ser administrador.
+
+Portable
+nl Portable
+de Portabel
+fr Portable
+es Portátil
+
+Nothing is installed. The app only runs while its window is open.
+nl Er wordt niets geïnstalleerd. De app draait alleen zolang het venster open is.
+de Es wird nichts installiert. Die App läuft nur, solange ihr Fenster offen ist.
+fr Rien n'est installé. L'application ne tourne que tant que sa fenêtre est ouverte.
+es No se instala nada. La aplicación solo funciona mientras su ventana está abierta.
+
+Run in the background
+nl Op de achtergrond draaien
+de Im Hintergrund laufen
+fr Fonctionner en arrière-plan
+es Funcionar en segundo plano
+
+The app stays next to the clock when you close the window, and keeps watching your drives.
+nl De app blijft naast de klok staan als je het venster sluit en blijft je schijven bewaken.
+de Die App bleibt neben der Uhr, wenn Sie das Fenster schließen, und überwacht Ihre Laufwerke weiter.
+fr L'application reste à côté de l'horloge quand vous fermez la fenêtre et continue à surveiller vos lecteurs.
+es La aplicación se queda junto al reloj al cerrar la ventana y sigue vigilando tus unidades.
+
+The app is copied to your own user folder and gets a place in the Start menu. After that you can delete the file you downloaded.
+nl De app wordt naar je eigen gebruikersmap gekopieerd en komt in het menu Start. Daarna kun je het gedownloade bestand verwijderen.
+de Die App wird in Ihren eigenen Benutzerordner kopiert und erscheint im Startmenü. Danach können Sie die heruntergeladene Datei löschen.
+fr L'application est copiée dans votre dossier utilisateur et ajoutée au menu Démarrer. Vous pouvez ensuite supprimer le fichier téléchargé.
+es La aplicación se copia en tu carpeta de usuario y aparece en el menú Inicio. Después puedes borrar el archivo descargado.
+
+Drives you connect stay in Windows when you close the app. Your settings are kept in your user folder on this PC, not next to the app.
+nl Schijven die je verbindt, blijven in Windows als je de app sluit. Je instellingen staan in je gebruikersmap op deze pc, niet naast de app.
+de Verbundene Laufwerke bleiben in Windows, wenn Sie die App schließen. Ihre Einstellungen liegen in Ihrem Benutzerordner auf diesem PC, nicht neben der App.
+fr Les lecteurs connectés restent dans Windows quand vous fermez l'application. Vos paramètres sont dans votre dossier utilisateur sur ce PC, pas à côté de l'application.
+es Las unidades que conectes siguen en Windows al cerrar la aplicación. Tus ajustes se guardan en tu carpeta de usuario en este PC, no junto a la aplicación.
+
+Installing didn't work: {0}
+nl Installeren is niet gelukt: {0}
+de Die Installation hat nicht geklappt: {0}
+fr L'installation n'a pas fonctionné : {0}
+es La instalación no ha funcionado: {0}
+
+Windows didn't start the installed app. A virus scanner may have blocked it.
+nl Windows heeft de geïnstalleerde app niet gestart. Misschien heeft een virusscanner hem geblokkeerd.
+de Windows hat die installierte App nicht gestartet. Vielleicht hat ein Virenscanner sie blockiert.
+fr Windows n'a pas démarré l'application installée. Un antivirus l'a peut-être bloquée.
+es Windows no ha iniciado la aplicación instalada. Puede que un antivirus la haya bloqueado.
+
+The app only checks this while it is open. To keep watching all the time, install the app under Settings.
+nl De app controleert dit alleen zolang hij open is. Altijd bewaken? Installeer de app dan bij Instellingen.
+de Die App prüft das nur, solange sie offen ist. Für ständige Überwachung installieren Sie die App unter Einstellungen.
+fr L'application ne vérifie cela que lorsqu'elle est ouverte. Pour une surveillance permanente, installez-la dans Paramètres.
+es La aplicación solo lo comprueba mientras está abierta. Para vigilar siempre, instálala en Ajustes.
+
+The app only checks this while it is open. To keep watching all the time, turn on Run in the background under Settings.
+nl De app controleert dit alleen zolang hij open is. Altijd bewaken? Zet dan Op de achtergrond draaien aan bij Instellingen.
+de Die App prüft das nur, solange sie offen ist. Für ständige Überwachung schalten Sie unter Einstellungen Im Hintergrund laufen ein.
+fr L'application ne vérifie cela que lorsqu'elle est ouverte. Pour une surveillance permanente, activez Fonctionner en arrière-plan dans Paramètres.
+es La aplicación solo lo comprueba mientras está abierta. Para vigilar siempre, activa Funcionar en segundo plano en Ajustes.
+
+Checked while the app is open
+nl Controle zolang de app open is
+de Prüfung, solange die App offen ist
+fr Vérifié quand l'application est ouverte
+es Se comprueba con la app abierta
+
+The app only runs while this window is open. Install it to watch your drives in the background.
+nl De app draait alleen zolang dit venster open is. Installeer hem om je schijven op de achtergrond te bewaken.
+de Die App läuft nur, solange dieses Fenster offen ist. Installieren Sie sie, um Ihre Laufwerke im Hintergrund zu überwachen.
+fr L'application ne tourne que tant que cette fenêtre est ouverte. Installez-la pour surveiller vos lecteurs en arrière-plan.
+es La aplicación solo funciona mientras esta ventana está abierta. Instálala para vigilar tus unidades en segundo plano.
+
+Installed or portable
+nl Geïnstalleerd of portable
+de Installiert oder portabel
+fr Installée ou portable
+es Instalada o portátil
+
+Installed: the app can stay next to the clock and start with Windows, so it can watch your drives all the time. Both can be turned off under Settings.
+nl Geïnstalleerd: de app kan naast de klok blijven staan en met Windows starten, zodat hij je schijven altijd kan bewaken. Beide kun je uitzetten bij Instellingen.
+de Installiert: Die App kann neben der Uhr bleiben und mit Windows starten, damit sie Ihre Laufwerke ständig überwachen kann. Beides lässt sich unter Einstellungen ausschalten.
+fr Installée : l'application peut rester à côté de l'horloge et démarrer avec Windows, pour surveiller vos lecteurs en permanence. Les deux se désactivent dans Paramètres.
+es Instalada: la aplicación puede quedarse junto al reloj e iniciarse con Windows, para vigilar tus unidades siempre. Ambas cosas se pueden desactivar en Ajustes.
+
+Portable: nothing is installed and the app never stays in the background. It checks your drives while its window is open. You can install it later under Settings.
+nl Portable: er wordt niets geïnstalleerd en de app blijft nooit op de achtergrond. Hij controleert je schijven zolang het venster open is. Je kunt hem later installeren bij Instellingen.
+de Portabel: Es wird nichts installiert und die App bleibt nie im Hintergrund. Sie prüft Ihre Laufwerke, solange ihr Fenster offen ist. Sie können sie später unter Einstellungen installieren.
+fr Portable : rien n'est installé et l'application ne reste jamais en arrière-plan. Elle vérifie vos lecteurs tant que sa fenêtre est ouverte. Vous pouvez l'installer plus tard dans Paramètres.
+es Portátil: no se instala nada y la aplicación nunca se queda en segundo plano. Comprueba tus unidades mientras su ventana está abierta. Puedes instalarla más tarde en Ajustes.
+
+If the app is installed and runs in the background, it stays there when you close the window, as long as it watches a drive. A yellow dot means a drive isn't working. Right-click the icon to check all drives or to stop the app.
+nl Is de app geïnstalleerd en draait hij op de achtergrond, dan blijft hij daar als je het venster sluit, zolang hij een schijf bewaakt. Een gele stip betekent dat een schijf niet werkt. Klik met rechts op het pictogram om alle schijven te controleren of de app te stoppen.
+de Ist die App installiert und läuft sie im Hintergrund, bleibt sie dort, wenn Sie das Fenster schließen, solange sie ein Laufwerk überwacht. Ein gelber Punkt bedeutet, dass ein Laufwerk nicht funktioniert. Klicken Sie mit rechts auf das Symbol, um alle Laufwerke zu prüfen oder die App zu beenden.
+fr Si l'application est installée et fonctionne en arrière-plan, elle y reste quand vous fermez la fenêtre, tant qu'elle surveille un lecteur. Un point jaune signale un lecteur en panne. Faites un clic droit sur l'icône pour vérifier tous les lecteurs ou arrêter l'application.
+es Si la aplicación está instalada y funciona en segundo plano, se queda ahí al cerrar la ventana mientras vigile alguna unidad. Un punto amarillo significa que una unidad no funciona. Haz clic derecho en el icono para comprobar todas las unidades o cerrar la aplicación.
+
+Installed: open Settings in Windows, choose Apps and then Installed apps, and uninstall Roos Works Share Manager. That also deletes its settings.
+nl Geïnstalleerd: open Instellingen in Windows, kies Apps en dan Geïnstalleerde apps, en verwijder Roos Works Share Manager. Dat verwijdert ook de instellingen van de app.
+de Installiert: Öffnen Sie in Windows die Einstellungen, wählen Sie Apps und dann Installierte Apps und deinstallieren Sie Roos Works Share Manager. Das löscht auch die Einstellungen der App.
+fr Installée : ouvrez Paramètres dans Windows, choisissez Applications puis Applications installées, et désinstallez Roos Works Share Manager. Cela supprime aussi ses paramètres.
+es Instalada: abre Configuración en Windows, elige Aplicaciones y luego Aplicaciones instaladas, y desinstala Roos Works Share Manager. Eso también borra sus ajustes.
+
+Portable: close the app and delete the file. The settings are in %APPDATA%\Roos Works Share Manager; you can delete that folder too.
+nl Portable: sluit de app en verwijder het bestand. De instellingen staan in %APPDATA%\Roos Works Share Manager; die map kun je ook verwijderen.
+de Portabel: Schließen Sie die App und löschen Sie die Datei. Die Einstellungen liegen in %APPDATA%\Roos Works Share Manager; diesen Ordner können Sie auch löschen.
+fr Portable : fermez l'application et supprimez le fichier. Les paramètres sont dans %APPDATA%\Roos Works Share Manager ; vous pouvez aussi supprimer ce dossier.
+es Portátil: cierra la aplicación y borra el archivo. Los ajustes están en %APPDATA%\Roos Works Share Manager; también puedes borrar esa carpeta.
+
+Drives you connected stay in Windows until you disconnect them.
+nl Verbonden schijven blijven in Windows tot je ze verbreekt.
+de Verbundene Laufwerke bleiben in Windows, bis Sie sie trennen.
+fr Les lecteurs connectés restent dans Windows jusqu'à ce que vous les déconnectiez.
+es Las unidades conectadas siguen en Windows hasta que las desconectes.
+
+Remove Share Manager from this PC? Your settings and the list in the app are deleted. Connected network drives stay in Windows.
+nl Share Manager van deze pc verwijderen? Je instellingen en de lijst in de app worden verwijderd. Verbonden netwerkschijven blijven in Windows.
+de Share Manager von diesem PC entfernen? Ihre Einstellungen und die Liste in der App werden gelöscht. Verbundene Netzlaufwerke bleiben in Windows.
+fr Supprimer Share Manager de ce PC ? Vos paramètres et la liste de l'application sont supprimés. Les lecteurs réseau connectés restent dans Windows.
+es ¿Quitar Share Manager de este PC? Se borran tus ajustes y la lista de la aplicación. Las unidades de red conectadas siguen en Windows.
+
+Share Manager is still running. Close it and try again.
+nl Share Manager draait nog. Sluit de app en probeer het opnieuw.
+de Share Manager läuft noch. Schließen Sie die App und versuchen Sie es erneut.
+fr Share Manager est encore ouvert. Fermez-le et réessayez.
+es Share Manager sigue abierto. Ciérralo e inténtalo de nuevo.
+
+Share Manager has been removed.
+nl Share Manager is verwijderd.
+de Share Manager wurde entfernt.
+fr Share Manager a été supprimé.
+es Share Manager se ha quitado.

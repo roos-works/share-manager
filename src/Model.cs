@@ -6,6 +6,9 @@ namespace ShareManager;
 
 public enum Mode { Watch, Once }
 
+/// <summary>Ask: the user has not chosen yet, also after an update from a version without this choice.</summary>
+public enum Setup { Ask, Portable, Installed }
+
 /// <summary>One share with its name and drive letter, as the user set it up.</summary>
 public sealed class Drive
 {
@@ -24,6 +27,9 @@ public sealed class Settings
 {
     /// <summary>False until the first-start questions are answered.</summary>
     public bool Welcomed { get; set; }
+    public Setup Setup { get; set; }
+    /// <summary>Installed only: stay next to the clock after the window closes.</summary>
+    public bool Background { get; set; } = true;
     public bool Advanced { get; set; }
     public string Language { get; set; } = L.FollowWindows;
     public bool Reconnect { get; set; } = true;

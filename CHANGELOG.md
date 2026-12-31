@@ -1,5 +1,11 @@
 # What's new
 
+## 0.10.0
+
+- Asks at the first start whether you want to install the app or use it portable. After an update from 0.9 it asks once too.
+- Installed: runs in the background and starts with Windows if you want. You can turn both off, during the install and later under Settings. No administrator needed, and you remove it under Installed apps in Windows.
+- Portable: the app only runs while its window is open and never stays next to the clock.
+
 ## 0.9.1
 
 - Shows the network drives you already have at the first start, and can watch them too. Drives from a login script or group policy are only watched, never changed.

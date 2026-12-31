@@ -14,7 +14,7 @@ namespace ShareManager;
 /// <summary>The window. Every page is a method that builds it; changing the language simply builds it again.</summary>
 public sealed class MainWindow : Window
 {
-    public enum Page { Welcome, Drives, Find, Connect, Drive, Settings, Guide, Import, Report, Existing }
+    public enum Page { Welcome, Drives, Find, Connect, Drive, Settings, Guide, Import, Report, Existing, Setup }
 
     readonly App _app;
     readonly ScrollViewer _scroll = new() { VerticalScrollBarVisibility = ScrollBarVisibility.Auto, Focusable = false };
@@ -50,7 +50,7 @@ public sealed class MainWindow : Window
         // A maximised window sticks out over the edge of the screen a little.
         StateChanged += (_, _) => { if (Content is Grid g) g.Margin = WindowState == WindowState.Maximized ? new(7) : new(0); };
         Build();
-        Go(S.Welcomed ? Page.Drives : Page.Welcome);
+        Go(!S.Welcomed ? Page.Welcome : S.Setup == Setup.Ask ? Page.Setup : Page.Drives);
     }
 
     void Build()
@@ -119,15 +119,15 @@ public sealed class MainWindow : Window
         _page = page;
         _visit++;
         if (page != Page.Find) _scan?.Cancel();
-        _side.Visibility = page == Page.Welcome ? Visibility.Collapsed : Visibility.Visible;
-        var section = page switch { Page.Drive or Page.Import or Page.Existing => Page.Drives, Page.Connect => Page.Find, Page.Report => Page.Settings, _ => page };
+        _side.Visibility = page == Page.Welcome || page == Page.Setup && S.Setup == Setup.Ask ? Visibility.Collapsed : Visibility.Visible;
+        var section = page switch { Page.Drive or Page.Import or Page.Existing => Page.Drives, Page.Connect => Page.Find, Page.Report or Page.Setup => Page.Settings, _ => page };
         _going = true;
         foreach (RadioButton r in _nav.Children) r.IsChecked = r.DataContext is Page p && p == section;
         _going = false;
         Show(page switch
         {
             Page.Welcome => WelcomePage(), Page.Find => FindPage(), Page.Connect => ConnectPage(), Page.Drive => DrivePage(),
-            Page.Settings => SettingsPage(), Page.Guide => GuidePage(), Page.Import => ImportPage(), Page.Report => ReportPage(), Page.Existing => ExistingPage(), _ => DrivesPage(),
+            Page.Settings => SettingsPage(), Page.Guide => GuidePage(), Page.Import => ImportPage(), Page.Report => ReportPage(), Page.Existing => ExistingPage(), Page.Setup => SetupPage(), _ => DrivesPage(),
         });
         _scroll.ScrollToTop();
     }
@@ -170,13 +170,14 @@ public sealed class MainWindow : Window
 
     FrameworkElement WelcomePage()
     {
-        bool start = true;
-        var go = Button(L.T("Start"), () =>
+        // An installed copy without settings has nothing left to ask.
+        var go = Button(L.T("Next"), () =>
         {
+            if (S.Setup == Setup.Ask) { Go(Page.Setup); return; }
             S.Welcomed = true;
-            _app.StartsWithWindows = start;
             Store.Save(S);
-            Go(Others().Count > 0 ? Page.Existing : Page.Drives);
+            _app.ShowTray();
+            AfterSetup();
         }, true);
         go.HorizontalAlignment = HorizontalAlignment.Left;
         go.MinWidth = 180;
@@ -185,9 +186,54 @@ public sealed class MainWindow : Window
             Heading(L.T("Language")), LanguageList(Page.Welcome).Gap(bottom: 24),
             Heading(L.T("How do you want to use it?")), ModeChoice(() => { }).Gap(bottom: 8),
             Quiet(L.T("You can change this later under Settings.")).Gap(bottom: 24),
-            Switch(L.T("Start with Windows, so drives are watched from the start"), start, v => start = v).Gap(bottom: 24),
             Quiet(L.T("Share Manager sends a small usage report to Roos Works when it starts and then every 24 hours: the version of the app, the version of Windows and a random number for this installation. No names, files or settings. This can't be turned off; the full text is under Settings.")).Gap(bottom: 24),
             go);
+    }
+
+    /// <summary>Installed or portable. Comes after the welcome page, once after an update from 0.9, and from Settings when portable.</summary>
+    FrameworkElement SetupPage()
+    {
+        bool install = true, background = true, start = !S.Welcomed || S.Setup == Setup.Portable || _app.StartsWithWindows;
+        var below = new StackPanel();
+        var error = Text("", colour: "Warn").Gap(top: 12);
+        error.Visibility = Visibility.Collapsed;
+        void Below()
+        {
+            below.Children.Clear();
+            Button go;
+            if (install)
+            {
+                var auto = Switch(L.T("Start with Windows"), start, v => start = v);
+                auto.IsEnabled = background;
+                below.Children.Add(Switch(L.T("Run in the background"), background, v => { background = v; auto.IsEnabled = v; }));
+                below.Children.Add(Quiet(L.T("The app stays next to the clock when you close the window, and keeps watching your drives.")).Gap(48, 2, 0, 12));
+                below.Children.Add(auto);
+                below.Children.Add(Quiet(L.T("Needed to watch your drives after a restart.")).Gap(48, 2, 0, 20));
+                below.Children.Add(Quiet(L.T("The app is copied to your own user folder and gets a place in the Start menu. After that you can delete the file you downloaded.")).Gap(bottom: 20));
+                go = Button(L.T("Install"), () =>
+                {
+                    if (_app.Install(background, start) is not { } problem) return;
+                    error.Text = L.F("Installing didn't work: {0}", problem);
+                    error.Visibility = Visibility.Visible;
+                }, true);
+            }
+            else
+            {
+                below.Children.Add(Quiet(L.T("Drives you connect stay in Windows when you close the app. Your settings are kept in your user folder on this PC, not next to the app.")).Gap(bottom: 20));
+                go = Button(L.T("Start"), () => { _app.UsePortable(); AfterSetup(); }, true);
+            }
+            go.MinWidth = 180;
+            below.Children.Add(Wrap(8, go, S.Setup == Setup.Portable ? Button(L.T("Back"), () => Go(Page.Settings)) : !S.Welcomed ? Button(L.T("Back"), () => Go(Page.Welcome)) : null));
+        }
+        void Pick(bool v) { install = v; error.Visibility = Visibility.Collapsed; Below(); }
+        Below();
+        return Stack(
+            Title2(L.T("Install or use portable?"), S.Welcomed ? L.T("Share Manager can now be installed. Your drives and settings stay as they are.") : L.T("You can change this later under Settings.")),
+            App.IsElevated ? Card(Text(L.T("The app runs as administrator. Drives you connect now may not show up in Explorer. Close the app and start it normally."), colour: "Warn"), "Warn").Gap(bottom: 16) : null,
+            Columns(10,
+                (1, BigChoice("Setup", L.T("Install on this PC"), L.T("Can watch your drives in the background and start with Windows. You don't need to be an administrator."), true, () => Pick(true))),
+                (1, BigChoice("Setup", L.T("Portable"), L.T("Nothing is installed. The app only runs while its window is open."), false, () => Pick(false)))).Gap(bottom: 24),
+            below, error);
     }
 
     FrameworkElement LanguageList(Page page)
@@ -249,6 +295,9 @@ public sealed class MainWindow : Window
 
     List<Drive> Others() => Existing().Where(d => S.Drives.All(x => x.Letter != d.Letter)).ToList();
 
+    /// <summary>The first page after the questions of the first start.</summary>
+    public void AfterSetup() => Go(Others().Count > 0 ? Page.Existing : Page.Drives);
+
     FrameworkElement ExistingPage()
     {
         var found = Others();
@@ -285,7 +334,8 @@ public sealed class MainWindow : Window
         if (!unknown) state.Children.Add(Icon(ok ? "IconOk" : "IconWarn", colour).Gap(right: 8));
         state.Children.Add(Text(unknown ? L.T("Checking…") : Doctor.Title(s.Problem), colour: colour, bold: true));
         bool watch = s.Drive.Mode == Mode.Watch;
-        var sub = ok ? (watch ? L.T("Keep watching") : s.Drive.External ? L.T("Not watched") : L.T("Set up once")) : Doctor.NeedsUser(s.Problem) ? L.T("Needs you") : watch ? (s.Drive.External ? L.T("Keep watching") : L.T("Tries again by itself")) : L.T("Not watched");
+        var watching = _app.RunsInBackground ? L.T("Keep watching") : L.T("Checked while the app is open");
+        var sub = ok ? (watch ? watching : s.Drive.External ? L.T("Not watched") : L.T("Set up once")) : Doctor.NeedsUser(s.Problem) ? L.T("Needs you") : watch ? (s.Drive.External ? watching : L.T("Tries again by itself")) : L.T("Not watched");
         var letter = Text(s.Drive.Letter + ":", "Heading", size: 24);
         letter.Width = 40; letter.VerticalAlignment = VerticalAlignment.Center;
         var path = Quiet(s.Drive.Path); path.TextTrimming = TextTrimming.CharacterEllipsis; path.TextWrapping = TextWrapping.NoWrap;
@@ -362,7 +412,7 @@ public sealed class MainWindow : Window
         Action<Mode> setMode = m => { d.Mode = m; Store.Save(S); W.Sync(); OnStates(); };
         if (d.External)
         {
-            page.Children.Add(Switch(L.T("Keep watching"), d.Mode == Mode.Watch, on => setMode(on ? Mode.Watch : Mode.Once)));
+            page.Children.Add(_app.RunsInBackground ? Switch(L.T("Keep watching"), d.Mode == Mode.Watch, on => setMode(on ? Mode.Watch : Mode.Once)) : Quiet(OnlyOpen).Gap(bottom: 12));
             page.Children.Add(Quiet(L.T("If your organisation or a script connects a drive, the app can watch it and tell you what is wrong. It doesn't reconnect or remove it.")).Gap(48, 2, 0, 24));
         }
         else
@@ -475,9 +525,13 @@ public sealed class MainWindow : Window
         return p;
     }
 
-    static FrameworkElement AfterChoice(string group, Mode now, Action<Mode> pick) => Columns(10,
+    FrameworkElement AfterChoice(string group, Mode now, Action<Mode> pick) => !_app.RunsInBackground ? Quiet(OnlyOpen) : Columns(10,
         (1, BigChoice(group, L.T("Keep watching"), L.T("Reconnects by itself and tells you what is wrong when it can't."), now == Mode.Watch, () => pick(Mode.Watch))),
         (1, BigChoice(group, L.T("Set up once"), L.T("Windows remembers the drive. This app doesn't have to run."), now == Mode.Once, () => pick(Mode.Once))));
+
+    string OnlyOpen => S.Setup == Setup.Portable
+        ? L.T("The app only checks this while it is open. To keep watching all the time, install the app under Settings.")
+        : L.T("The app only checks this while it is open. To keep watching all the time, turn on Run in the background under Settings.");
 
     /// <summary>Letters that are free, plus the one this drive has. A to C are left alone.</summary>
     List<string> FreeLetters(string own = "")
@@ -850,13 +904,38 @@ public sealed class MainWindow : Window
             Part(L.T("Language"), LanguageList(Page.Settings)),
             Part(L.T("Simple or advanced"), ModeChoice(() => Dispatcher.BeginInvoke(() => { double at = _scroll.VerticalOffset; Go(Page.Settings); _scroll.ScrollToVerticalOffset(at); }))));
 
-        var watch = new List<UIElement?>
+        void Again() => Dispatcher.BeginInvoke(() => { double at = _scroll.VerticalOffset; Go(Page.Settings); _scroll.ScrollToVerticalOffset(at); });
+        if (S.Setup == Setup.Portable)
         {
-            Switch(L.T("Start with Windows"), _app.StartsWithWindows, v => _app.StartsWithWindows = v),
-            Quiet(L.T("Needed to watch your drives after a restart.")).Gap(48, 2, 0, 12),
+            var install = Button(L.T("Install on this PC"), () => Go(Page.Setup));
+            install.HorizontalAlignment = HorizontalAlignment.Left;
+            page.Children.Add(Part(L.T("Portable"), Quiet(L.T("The app only runs while this window is open. Install it to watch your drives in the background.")).Gap(bottom: 10), install));
+        }
+        var watch = new List<UIElement?>();
+        if (S.Setup != Setup.Portable)
+        {
+            var auto = Switch(L.T("Start with Windows"), _app.StartsWithWindows, v => _app.StartsWithWindows = v);
+            auto.IsEnabled = S.Background;
+            watch.AddRange(new UIElement[]
+            {
+                Switch(L.T("Run in the background"), S.Background, v =>
+                {
+                    S.Background = v;
+                    if (!v) _app.StartsWithWindows = false; // nothing to start for
+                    Store.Save(S);
+                    _app.ShowTray();
+                    Again();
+                }),
+                Quiet(L.T("The app stays next to the clock when you close the window, and keeps watching your drives.")).Gap(48, 2, 0, 12),
+                auto,
+                Quiet(L.T("Needed to watch your drives after a restart.")).Gap(48, 2, 0, 12),
+            });
+        }
+        watch.AddRange(new UIElement[]
+        {
             Switch(L.T("Reconnect by itself"), S.Reconnect, v => { S.Reconnect = v; Store.Save(S); }),
             Quiet(L.T("After sleep, a VPN connection or a restart of the server.")).Gap(48, 2, 0, 0),
-        };
+        });
         if (S.Advanced)
         {
             watch.Add(Columns(24,
@@ -957,6 +1036,9 @@ public sealed class MainWindow : Window
                 L.T("1. Go to Find shares and press Scan my network. Or type the address you were given."),
                 L.T("2. Click the share you want. If the device asks for it, sign in first."),
                 L.T("3. Give it a name and press Connect. The drive is now in Explorer.") }),
+            (L.T("Installed or portable"), new[] {
+                L.T("Installed: the app can stay next to the clock and start with Windows, so it can watch your drives all the time. Both can be turned off under Settings."),
+                L.T("Portable: nothing is installed and the app never stays in the background. It checks your drives while its window is open. You can install it later under Settings.") }),
             (L.T("Keep watching or set up once"), new[] {
                 L.T("Keep watching: the app stays next to the clock, checks the drive regularly and connects it again after sleep or a network problem."),
                 L.T("Set up once: Windows remembers the drive. You can close the app; it only looks at the drive when you open it.") }),
@@ -973,7 +1055,7 @@ public sealed class MainWindow : Window
                 L.T("Export saves your list of drives in a file, for a new PC or a colleague. Import reads such a file and lets you choose which drives to connect."),
                 L.T("The file holds no user names or passwords, so you may have to sign in again. Only import files from people you trust.") }),
             (L.T("The icon next to the clock"), new[] {
-                L.T("When you close the window, the app stays there as long as it watches a drive. A yellow dot means a drive isn't working. Right-click the icon to check all drives or to stop the app.") }),
+                L.T("If the app is installed and runs in the background, it stays there when you close the window, as long as it watches a drive. A yellow dot means a drive isn't working. Right-click the icon to check all drives or to stop the app.") }),
             (L.T("Simple and advanced"), new[] {
                 L.T("Simple shows only what you need. Advanced adds the choice of drive letter, scan range, hidden shares, the result of each check, Windows error numbers and a log. Switch under Settings; your drives stay the same.") }),
             (L.T("Updates and problems"), new[] {
@@ -985,7 +1067,9 @@ public sealed class MainWindow : Window
             L.T("Drives are connected with the same Windows function as net use, permanently and for this user only. The settings are in %APPDATA%\\Roos Works Share Manager."),
             L.T("The app never turns on SMB 1 or guest access and never turns off SMB signing. It explains the problem instead.") }));
         topics.Add((L.T("Removing the app"), new[] {
-            L.T("Turn off Start with Windows under Settings, stop the app with a right-click on its icon and delete the file. Drives you connected stay in Windows until you disconnect them.") }));
+            L.T("Installed: open Settings in Windows, choose Apps and then Installed apps, and uninstall Roos Works Share Manager. That also deletes its settings."),
+            L.T("Portable: close the app and delete the file. The settings are in %APPDATA%\\Roos Works Share Manager; you can delete that folder too."),
+            L.T("Drives you connected stay in Windows until you disconnect them.") }));
 
         var body = new StackPanel();
         var jump = new List<UIElement>();
@@ -1018,6 +1102,7 @@ public sealed class MainWindow : Window
         await Task.Delay(400);
         Go(Page.Find);
     }
+    internal void ChoosePortable() { RadioButton? Last(DependencyObject o) { RadioButton? r = null; for (int i = 0; i < VisualTreeHelper.GetChildrenCount(o); i++) { var c = VisualTreeHelper.GetChild(o, i); r = c is RadioButton b ? b : Last(c) ?? r; } return r; } Last(_scroll)!.IsChecked = true; }
     internal void ShowImport(List<Drive> list) { _incoming = list; Go(Page.Import); }
     internal double Overflow => _scroll.ExtentHeight - _scroll.ViewportHeight;
     internal FrameworkElement Body => (FrameworkElement)_scroll.Content;

@@ -74,7 +74,7 @@ static partial class SelfTest
         Store.IsTestRun = true;
         Store.Folder = Path.Combine(Path.GetTempPath(), "sharemanager-test-" + Environment.ProcessId);
         L.Set("en");
-        try { Addresses(); Reasons(); await Watching(); await ExternalDrives(); Connecting(); Files(); Online(); Translations(); await Pages(app); }
+        try { Addresses(); Reasons(); await Watching(); await ExternalDrives(); Background(app); Connecting(); Files(); Online(); Translations(); await Pages(app); }
         catch (Exception e) { Check("no crash: " + e, false); }
         try { Directory.Delete(Store.Folder, true); } catch (IOException) { }
         Lines.Add(_failed == 0 ? "ALL PASSED" : $"{_failed} FAILED");
@@ -294,7 +294,7 @@ static partial class SelfTest
         var n = new PretendNetwork();
         n.Add("files01", "finance", "marketing", "projects", "templates"); n.Add("nas01"); n.Add("backup01"); n.Add("oldnas"); n.Add("nas02", "photos");
         n.Ports["backup01"] = Port.Silent; n.Codes[@"\\nas01\scans"] = 1326; n.ListCodes["nas01"] = 5; n.ListCodes["oldnas"] = 1272; n.Saved["nas01"] = "sam";
-        var s = new Settings { Welcomed = true, Advanced = advanced };
+        var s = new Settings { Welcomed = true, Setup = Setup.Installed, Advanced = advanced };
         s.Drives.AddRange(new[] {
             new Drive { Letter = "P", Name = "Projects", Path = @"\\files01\projects" }, new Drive { Letter = "M", Name = "Marketing", Path = @"\\files01\marketing", Mode = Mode.Once },
             new Drive { Letter = "R", Name = "Archive", Path = @"\\backup01\archive" }, new Drive { Letter = "S", Name = "Scans", Path = @"\\nas01\scans" } });
@@ -327,9 +327,30 @@ static partial class SelfTest
         yield return ("existing", () => { w.Existing = () => new() { D("G", "files01", "marketing-old"), new Drive { Letter = "H", Name = "Home", Path = @"\\files01\home", External = true } }; w.Go(MainWindow.Page.Existing); return Task.CompletedTask; });
         yield return ("existing-later", () => { w.Go(MainWindow.Page.Drives); return Task.CompletedTask; });
         yield return ("drive-external", () => { var p = app.Settings.Drives.First(d => d.Letter == "P"); p.External = true; w.OpenDrive("P"); p.External = false; w.Existing = () => new(); return Task.CompletedTask; });
+        yield return ("setup", () => { app.Settings.Setup = Setup.Ask; w.Go(MainWindow.Page.Setup); return Task.CompletedTask; });
+        yield return ("setup-portable", () => { w.ChoosePortable(); return Task.CompletedTask; });
+        yield return ("portable-drives", () => { app.Settings.Setup = Setup.Portable; w.Go(MainWindow.Page.Drives); return Task.CompletedTask; });
+        yield return ("portable-connect", () => { w.ShowConnect("files01", "finance", false, null); return Task.CompletedTask; });
+        yield return ("portable-settings", () => { w.Go(MainWindow.Page.Settings); return Task.CompletedTask; });
+        yield return ("nobackground-settings", () => { app.Settings.Setup = Setup.Installed; app.Settings.Background = false; w.Go(MainWindow.Page.Settings); return Task.CompletedTask; });
+        yield return ("nobackground-drive", () => { w.OpenDrive("P"); app.Settings.Background = true; return Task.CompletedTask; });
         yield return ("report", () => { w.Go(MainWindow.Page.Report); return Task.CompletedTask; });
         yield return ("guide", () => { w.Go(MainWindow.Page.Guide); return Task.CompletedTask; });
         yield return ("update", () => { app.Update = new(new(9, 9, 9), "x.exe", "", new[] { "Example" }); w.Go(MainWindow.Page.Drives); w.SwitchLanguage(L.Code); app.Update = null; return Task.CompletedTask; });
+    }
+
+    /// <summary>When may the app stay next to the clock?</summary>
+    static void Background(App app)
+    {
+        var before = app.Settings;
+        bool Runs(Settings s) { app.Settings = s; return app.RunsInBackground; }
+        Check("portable never runs in the background", !Runs(new() { Welcomed = true, Setup = Setup.Portable, Background = true }));
+        Check("installed runs in the background by default", Runs(new() { Welcomed = true, Setup = Setup.Installed }));
+        Check("installed: can be turned off", !Runs(new() { Welcomed = true, Setup = Setup.Installed, Background = false }));
+        Check("before the first choice: no icon", !Runs(new()));
+        var old = System.Text.Json.JsonSerializer.Deserialize<Settings>("{\"Welcomed\":true}", Store.Json)!;
+        Check("after an update from 0.9: asks, and keeps watching until then", old.Setup == Setup.Ask && Runs(old));
+        app.Settings = before;
     }
 
     static async Task Pages(App app)

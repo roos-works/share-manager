@@ -1,5 +1,10 @@
 # What's new
 
+## 0.10.6
+
+- Guide: signing in and passwords is now chapter 2, and it stands out that the app does not save your user names or passwords.
+- "Check for updates" moved from Settings to the bottom of the menu on the left. It becomes the update button when there is a new version.
+
 ## 0.10.5
 
 - The guide has a "Back to top" button when you scroll down.

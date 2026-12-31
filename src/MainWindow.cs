@@ -184,6 +184,7 @@ public sealed class MainWindow : Window
         });
         ShowProgress(true);
         _scroll.ScrollToTop();
+        if (_checked.Text.Length > 0) { _checked = ("", false); ShowUpdate(); }
     }
 
     void Show(FrameworkElement content)
@@ -1035,19 +1036,10 @@ public sealed class MainWindow : Window
             log.IsEnabled = File.Exists(Store.LogFile);
             page.Children.Add(Part(L.T("Log"), Quiet(L.T("Each time a drive stops or starts working, with the reason.")).Gap(bottom: 10), log));
         }
-        var status = Quiet("").Gap(top: 8);
-        Button check = null!;
-        check = Button(L.T("Check for updates"), async () =>
-        {
-            check.IsEnabled = false;
-            status.Text = await _app.CheckForUpdateAsync() ?? (_app.Update is { } u ? L.F("Version {0} is available. Use the button under the menu to update.", u.Version.ToString(3)) : L.T("You have the newest version."));
-            check.IsEnabled = true;
-        });
         page.Children.Add(Part(L.T("About"),
             Text($"Roos Works Share Manager {App.Version} beta"),
             Quiet(L.T("© 2026 Roos Works. Free software under the GNU GPL version 3, without any warranty.")).Gap(bottom: 12),
-            Wrap(8, check, Button(L.T("Report a problem"), () => Go(Page.Report)), Button(L.T("Open the GitHub page"), () => Start(Updater.HomePage, ""))),
-            status));
+            Wrap(8, Button(L.T("Report a problem"), () => Go(Page.Report)), Button(L.T("Open the GitHub page"), () => Start(Updater.HomePage, "")))));
         page.Children.Add(Heading(L.T("Usage reporting")));
         foreach (var t in UsageReporting.Paragraphs) page.Children.Add(Quiet(t).Gap(bottom: 8));
         return page;
@@ -1055,16 +1047,37 @@ public sealed class MainWindow : Window
 
     // ---- Updates ----
 
-    /// <summary>Under the menu: the update button when there is a newer version.</summary>
+    bool _checking;
+    /// <summary>What the last check for updates found, until the user goes to another page.</summary>
+    (string Text, bool Wrong) _checked = ("", false);
+
+    /// <summary>At the bottom of the menu, above the traces: look for a newer version, or install it when there is one.</summary>
     void ShowUpdate()
     {
         _update.Children.Clear();
-        if (_app.Update is not { } u) return;
-        var b = Button(_app.Updating ? L.T("Downloading…") : L.F("Update to {0}", u.Version.ToString(3)), async () => await _app.InstallUpdateAsync(), true);
-        b.IsEnabled = !_app.Updating;
-        b.ToolTip = u.Notes.Count > 0 ? string.Join("\n", u.Notes) : null;
-        _update.Children.Add(b);
-        if (_app.UpdateProblem.Length > 0) _update.Children.Add(Text(_app.UpdateProblem, "Quiet", "Warn").Gap(0, 8, 0, 0));
+        var (says, wrong) = _app.UpdateProblem.Length > 0 ? (_app.UpdateProblem, true) : _app.Update is null ? _checked : ("", false);
+        // Above the button, so the button stays where it is.
+        if (says.Length > 0) _update.Children.Add(Text(says, "Quiet", wrong ? "Warn" : null).Gap(4, 0, 4, 10));
+        if (_app.Update is { } u)
+        {
+            var b = Button(_app.Updating ? L.T("Downloading…") : L.F("Update to {0}", u.Version.ToString(3)), async () => await _app.InstallUpdateAsync(), true);
+            b.IsEnabled = !_app.Updating;
+            b.ToolTip = u.Notes.Count > 0 ? string.Join("\n", u.Notes) : null;
+            _update.Children.Add(b);
+            return;
+        }
+        var check = Button(_checking ? L.T("Checking…") : L.T("Check for updates"), CheckForUpdate);
+        check.IsEnabled = !_checking;
+        _update.Children.Add(check);
+    }
+
+    async void CheckForUpdate()
+    {
+        (_checking, _checked) = (true, ("", false));
+        ShowUpdate();
+        var problem = await _app.CheckForUpdateAsync();
+        (_checking, _checked) = (false, problem is null ? (L.T("You have the newest version."), false) : (problem, true));
+        ShowUpdate();
     }
 
     // ---- Report a problem ----
@@ -1109,13 +1122,28 @@ public sealed class MainWindow : Window
 
     // ---- Guide ----
 
+    /// <summary>Stands out in the guide, because this is what people want to be sure of.</summary>
+    static FrameworkElement SafeCard()
+    {
+        var padlock = new System.Windows.Shapes.Path { Data = Geometry.Parse("M6,11 V6 L9,3 H15 L18,6 V11 M4,11 H20 V19 L18,21 H6 L4,19 Z M12,15 V17"), Width = 24, Height = 24, StrokeThickness = 1.8, StrokeStartLineCap = PenLineCap.Round, StrokeEndLineCap = PenLineCap.Round, StrokeLineJoin = PenLineJoin.Round, VerticalAlignment = VerticalAlignment.Top, Margin = new(0, 1, 6, 0) }.Colour(System.Windows.Shapes.Shape.StrokeProperty, "Accent");
+        return Card(Columns(10, (0, padlock), (1, Stack(Text(L.T("This app does not save your user names or passwords"), "Heading"),
+            Text(L.T("Windows keeps them in its own safe place, Credential Manager. They are not in the settings, the log or an export of this app.")).Gap(top: 6)))), "Accent").Gap(0, 12, 0, 6);
+    }
+
     FrameworkElement GuidePage()
     {
+        const string Safe = "*safe*"; // the place of the card in the list below
         var topics = new List<(string Title, string[] Text)>
         {
             (L.T("What this app does"), new[] {
                 L.T("Companies and homes often keep files on a server or NAS. A folder that is made available there is called a share. This app gives such a share its own drive letter and name, so you find it in Explorer like any other disk."),
                 L.T("It can also keep an eye on your drives. If one stops working, it looks for the cause and tells you what you can do.") }),
+            (L.T("Signing in and passwords"), new[] {
+                Safe,
+                L.T("To see them, open Credential Manager from the Start menu and choose Windows Credentials. When you disconnect the last drive of a server, the app removes the account it saved there."),
+                L.T("My Windows account uses the name and password you use for this PC. Choose Another account when the server has its own."),
+                L.T("Windows allows only one account per server at a time."),
+                L.T("Windows sees a name and an IP address of the same server as two servers. That is why Find shares shows a server under the name you already use for it.") }),
             (L.T("Add a drive"), new[] {
                 L.T("1. Go to Find shares and press Scan my network. Or type the address you were given."),
                 L.T("2. Click the share you want. If the device asks for it, sign in first."),
@@ -1132,12 +1160,6 @@ public sealed class MainWindow : Window
                 L.T("The app checks step by step: does this PC have a network, is the server known, does it answer, may you open the share, and is the drive letter free."),
                 L.T("After a rejected password the app stops trying until you type a new one. Otherwise your account could get locked."),
                 L.T("It recognises:") + " " + string.Join("; ", Enum.GetValues<Problem>().Where(p => p is not (Problem.None or Problem.Unknown)).Select(Doctor.Title)) + "." }),
-            (L.T("Signing in and passwords"), new[] {
-                L.T("My Windows account uses the name and password you use for this PC. Choose Another account when the server has its own."),
-                L.T("Your user names and passwords are not stored in this app, and not in an export. Windows keeps them in its own safe place, Credential Manager."),
-                L.T("To see them, open Credential Manager from the Start menu and choose Windows Credentials. When you disconnect the last drive of a server, the app removes the account it saved there."),
-                L.T("Windows allows only one account per server at a time."),
-                L.T("Windows sees a name and an IP address of the same server as two servers. That is why Find shares shows a server under the name you already use for it.") }),
             (L.T("Import and export"), new[] {
                 L.T("Export saves your list of drives in a file, for a new PC or a colleague. Import reads such a file and lets you choose which drives to connect."),
                 L.T("The file holds no user names or passwords, so you may have to sign in again. Only import files from people you trust.") }),
@@ -1146,7 +1168,7 @@ public sealed class MainWindow : Window
             (L.T("Simple and advanced"), new[] {
                 L.T("Simple shows only what you need. Advanced adds IP addresses, scan range, hidden shares, the result of each check, Windows error numbers and a log. Switch under Settings; your drives stay the same.") }),
             (L.T("Updates and problems"), new[] {
-                L.T("The app looks on GitHub for a new version when it starts and then every 24 hours. It only updates when you press the update button under the menu. Your drives and settings stay."),
+                L.T("The app looks on GitHub for a new version when it starts and then every 24 hours. It only updates when you press the update button at the bottom of the menu. Your drives and settings stay."),
                 L.T("This is a beta, so something may still go wrong. Tell us with Report a problem under Settings. Nothing is sent until you press Send.") }),
         };
         if (S.Advanced) topics.Add((L.T("For administrators"), new[] {
@@ -1165,7 +1187,7 @@ public sealed class MainWindow : Window
             var title = $"{i + 1}. {topics[i].Title}";
             var head = Text(title, "Heading", "Accent", size: 20).Gap(0, 30, 0, 2);
             body.Children.Add(head);
-            foreach (var t in topics[i].Text) body.Children.Add(Text(t).Gap(top: 8));
+            foreach (var t in topics[i].Text) body.Children.Add(t == Safe ? SafeCard() : Text(t).Gap(top: 8));
             var tile = new Button { Style = (Style)FindResource("Row"), Padding = new(14, 11, 14, 11), Margin = new(4), MinHeight = 46, Content = Text(title, bold: true) };
             AutomationProperties.SetName(tile, title);
             tile.Click += (_, _) => _scroll.ScrollToVerticalOffset(head.TransformToAncestor((Visual)_scroll.Content).Transform(default).Y - 8);
@@ -1195,6 +1217,7 @@ public sealed class MainWindow : Window
     internal void ChoosePortable() { RadioButton? Last(DependencyObject o) { RadioButton? r = null; for (int i = 0; i < VisualTreeHelper.GetChildrenCount(o); i++) { var c = VisualTreeHelper.GetChild(o, i); r = c is RadioButton b ? b : Last(c) ?? r; } return r; } Last(_scroll)!.IsChecked = true; }
     internal void ShowScan(double? part) { _scanPart = part; ShowProgress(); }
     internal void ShowImport(List<Drive> list) { _incoming = list; Go(Page.Import); }
+    internal void ShowChecked(string text, bool wrong) { _checked = (text, wrong); ShowUpdate(); }
     internal void ScrollTo(double part) => _scroll.ScrollToVerticalOffset(Overflow * part);
     internal double Overflow => _scroll.ExtentHeight - _scroll.ViewportHeight;
     internal FrameworkElement Body => (FrameworkElement)_scroll.Content;

@@ -72,11 +72,13 @@ try {
         Test-That 'no leftover file next to the exe' (@(Get-ChildItem (Split-Path $target)).Count -eq 1)
         Test-That 'the welcome page does not come back' (Wait-For { Get-Item2 'Nothing connected yet' })
         Start-Sleep 1; Test-That 'up to date: no update button' (-not (Get-Item2 "Update to $new"))
+        Push-Item 'Check for updates'; Test-That 'checking says you have the newest version' (Wait-For { Get-Item2 'You have the newest version.' })
+        Push-Item 'Guide'; Test-That 'that message goes away on another page' (-not (Get-Item2 'You have the newest version.'))
     } else {
         Test-That "without internet it works normally" (Wait-For { Get-Item2 'Nothing connected yet' })
-        Push-Item 'Settings'; Push-Item 'Check for updates'
+        Push-Item 'Check for updates'
         Test-That 'checking without internet gives a clear message' (Wait-For { Test-Text 'Could not reach*' } 25)
-        Push-Item 'Report a problem'; $null = Wait-For { Get-Item2 'Send' }
+        Push-Item 'Settings'; Push-Item 'Report a problem'; $null = Wait-For { Get-Item2 'Send' }
         $edit = @(Get-App)[0] | ForEach-Object { $A::RootElement.FindFirst($T::Children, (Find-Property $A::ProcessIdProperty $_.Id)).FindFirst($T::Descendants, (Find-Property $A::ControlTypeProperty ([Windows.Automation.ControlType]::Edit))) }
         $value = $edit.GetCurrentPattern([Windows.Automation.ValuePattern]::Pattern); $value.SetValue('keep me'); Start-Sleep -Milliseconds 300
         Push-Item 'Send'
@@ -84,7 +86,7 @@ try {
         Test-That 'bug report without internet: the text stays' ($value.Current.Value -eq 'keep me')
         $listener = New-Object Net.HttpListener; $listener.Prefixes.Add($url); $listener.Start()
         $server.Dispose(); $server = [PowerShell]::Create().AddScript({ param($l, $json, $file) while ($l.IsListening) { try { $c = $l.GetContext() } catch { return }; $b = if ($c.Request.Url.AbsolutePath -like '*.json') { [Text.Encoding]::UTF8.GetBytes($json) } else { [IO.File]::ReadAllBytes($file) }; $c.Response.OutputStream.Write($b, 0, $b.Length); $c.Response.Close() } }).AddArgument($listener).AddArgument($json).AddArgument($Newer); [void]$server.BeginInvoke()
-        Push-Item 'Settings'; Push-Item 'Back'; Push-Item 'Check for updates'; Push-Item "Update to $new"
+        Push-Item 'Back'; Push-Item 'Check for updates'; Push-Item "Update to $new"
         Test-That 'a damaged download is refused, with a message' (Wait-For { Test-Text '*damaged*' })
         Test-That 'the exe did not change' ((Get-FileHash $target).Hash -eq (Get-FileHash $Exe).Hash)
     }

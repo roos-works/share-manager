@@ -1473,14 +1473,8 @@ es Haz clic aquí para abrir Share Manager y actualizarlo.
 Check for updates
 nl Zoeken naar updates
 de Nach Updates suchen
-fr Rechercher des mises à jour
+fr Mises à jour
 es Buscar actualizaciones
-
-Version {0} is available. Use the button under the menu to update.
-nl Versie {0} is beschikbaar. Gebruik de knop onder het menu om bij te werken.
-de Version {0} ist verfügbar. Aktualisieren Sie mit der Schaltfläche unter dem Menü.
-fr La version {0} est disponible. Utilisez le bouton sous le menu pour mettre à jour.
-es La versión {0} está disponible. Usa el botón debajo del menú para actualizar.
 
 You have the newest version.
 nl Je hebt de nieuwste versie.
@@ -1554,11 +1548,11 @@ de Updates und Probleme
 fr Mises à jour et problèmes
 es Actualizaciones y problemas
 
-The app looks on GitHub for a new version when it starts and then every 24 hours. It only updates when you press the update button under the menu. Your drives and settings stay.
-nl De app zoekt op GitHub naar een nieuwe versie als hij start en daarna elke 24 uur. Hij werkt alleen bij als je op de knop onder het menu klikt. Je schijven en instellingen blijven.
-de Die App sucht beim Start und danach alle 24 Stunden auf GitHub nach einer neuen Version. Sie aktualisiert nur, wenn Sie auf die Schaltfläche unter dem Menü klicken. Ihre Laufwerke und Einstellungen bleiben.
-fr L'application cherche une nouvelle version sur GitHub au démarrage, puis toutes les 24 heures. Elle ne se met à jour que si vous cliquez sur le bouton sous le menu. Vos lecteurs et paramètres restent.
-es La aplicación busca una versión nueva en GitHub al iniciarse y después cada 24 horas. Solo se actualiza cuando pulsas el botón debajo del menú. Tus unidades y ajustes se conservan.
+The app looks on GitHub for a new version when it starts and then every 24 hours. It only updates when you press the update button at the bottom of the menu. Your drives and settings stay.
+nl De app zoekt op GitHub naar een nieuwe versie als hij start en daarna elke 24 uur. Hij werkt alleen bij als je op de knop onderaan het menu klikt. Je schijven en instellingen blijven.
+de Die App sucht beim Start und danach alle 24 Stunden auf GitHub nach einer neuen Version. Sie aktualisiert nur, wenn Sie auf die Schaltfläche unten im Menü klicken. Ihre Laufwerke und Einstellungen bleiben.
+fr L'application cherche une nouvelle version sur GitHub au démarrage, puis toutes les 24 heures. Elle ne se met à jour que si vous cliquez sur le bouton en bas du menu. Vos lecteurs et paramètres restent.
+es La aplicación busca una versión nueva en GitHub al iniciarse y después cada 24 horas. Solo se actualiza cuando pulsas el botón de la parte inferior del menú. Tus unidades y ajustes se conservan.
 
 This is a beta, so something may still go wrong. Tell us with Report a problem under Settings. Nothing is sent until you press Send.
 nl Dit is een bèta, dus er kan nog iets misgaan. Laat het ons weten met Probleem melden bij Instellingen. Er wordt niets verstuurd tot je op Versturen klikt.
@@ -1941,14 +1935,20 @@ de Ihr Benutzername und Ihr Kennwort werden nicht in dieser App gespeichert. Win
 fr Votre nom d'utilisateur et votre mot de passe ne sont pas enregistrés dans cette application. Windows les garde dans son propre coffre, le Gestionnaire d'identification.
 es Tu nombre de usuario y tu contraseña no se guardan en esta aplicación. Windows los guarda en su propio lugar seguro, el Administrador de credenciales.
 
-Your user names and passwords are not stored in this app, and not in an export. Windows keeps them in its own safe place, Credential Manager.
-nl Je gebruikersnamen en wachtwoorden worden niet in deze app opgeslagen, en ook niet in een export. Windows bewaart ze op een eigen veilige plek, Referentiebeheer.
-de Ihre Benutzernamen und Kennwörter werden weder in dieser App noch in einem Export gespeichert. Windows bewahrt sie an einem eigenen sicheren Ort auf, der Anmeldeinformationsverwaltung.
-fr Vos noms d'utilisateur et mots de passe ne sont enregistrés ni dans cette application, ni dans une exportation. Windows les garde dans son propre coffre, le Gestionnaire d'identification.
-es Tus nombres de usuario y contraseñas no se guardan en esta aplicación ni en una exportación. Windows los guarda en su propio lugar seguro, el Administrador de credenciales.
-
 To see them, open Credential Manager from the Start menu and choose Windows Credentials. When you disconnect the last drive of a server, the app removes the account it saved there.
 nl Wil je ze bekijken, open dan Referentiebeheer via het menu Start en kies Windows-referenties. Verbreek je de laatste schijf van een server, dan verwijdert de app het account dat hij daar had opgeslagen.
 de Um sie zu sehen, öffnen Sie die Anmeldeinformationsverwaltung über das Startmenü und wählen Sie Windows-Anmeldeinformationen. Trennen Sie das letzte Laufwerk eines Servers, entfernt die App das dort gespeicherte Konto.
 fr Pour les voir, ouvrez le Gestionnaire d'identification depuis le menu Démarrer et choisissez Informations d'identification Windows. Quand vous déconnectez le dernier lecteur d'un serveur, l'application supprime le compte qu'elle y avait enregistré.
 es Para verlos, abre el Administrador de credenciales desde el menú Inicio y elige Credenciales de Windows. Al desconectar la última unidad de un servidor, la aplicación borra la cuenta que guardó allí.
+
+This app does not save your user names or passwords
+nl Deze app slaat je gebruikersnamen en wachtwoorden niet op
+de Diese App speichert Ihre Benutzernamen und Kennwörter nicht
+fr Cette application n'enregistre pas vos noms d'utilisateur ni vos mots de passe
+es Esta aplicación no guarda tus nombres de usuario ni contraseñas
+
+Windows keeps them in its own safe place, Credential Manager. They are not in the settings, the log or an export of this app.
+nl Windows bewaart ze op een eigen veilige plek, Referentiebeheer. Ze staan niet in de instellingen, het logboek of een export van deze app.
+de Windows bewahrt sie an einem eigenen sicheren Ort auf, der Anmeldeinformationsverwaltung. Sie stehen nicht in den Einstellungen, im Protokoll oder in einem Export dieser App.
+fr Windows les garde dans son propre coffre, le Gestionnaire d'identification. Ils ne figurent ni dans les paramètres, ni dans le journal, ni dans une exportation de cette application.
+es Windows los guarda en su propio lugar seguro, el Administrador de credenciales. No están en los ajustes, el registro ni una exportación de esta aplicación.

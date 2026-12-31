@@ -1,15 +1,15 @@
 {
-    "version":  "0.10.5",
-    "file":  "Roos-Works-Share-Manager-0.10.5.exe",
-    "sha256":  "4c19100fdf1af022623a44f142e996e1dc8adb5ff3774ee01c55c581f8703a60",
+    "version":  "0.10.6",
+    "file":  "Roos-Works-Share-Manager-0.10.6.exe",
+    "sha256":  "ff74c3007c9fa60b7387db32e03b830bfe21f16ceb3c47791b061ce584515661",
     "notes":  [
-                  "The guide has a \"Back to top\" button when you scroll down.",
-                  "The app explains, wherever you type a password, that Windows keeps your user name and password in Credential Manager and that the app does not store them."
+                  "Guide: signing in and passwords is now chapter 2, and it stands out that the app does not save your user names or passwords.",
+                  "\"Check for updates\" moved from Settings to the bottom of the menu on the left. It becomes the update button when there is a new version."
               ],
     "notesByLanguage":  {
                             "en":  [
-                                       "The guide has a \"Back to top\" button when you scroll down.",
-                                       "The app explains, wherever you type a password, that Windows keeps your user name and password in Credential Manager and that the app does not store them."
+                                       "Guide: signing in and passwords is now chapter 2, and it stands out that the app does not save your user names or passwords.",
+                                       "\"Check for updates\" moved from Settings to the bottom of the menu on the left. It becomes the update button when there is a new version."
                                    ]
                         }
 }

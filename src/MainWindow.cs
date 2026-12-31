@@ -334,8 +334,8 @@ public sealed class MainWindow : Window
         if (!unknown) state.Children.Add(Icon(ok ? "IconOk" : "IconWarn", colour).Gap(right: 8));
         state.Children.Add(Text(unknown ? L.T("Checking…") : Doctor.Title(s.Problem), colour: colour, bold: true));
         bool watch = s.Drive.Mode == Mode.Watch;
-        var watching = _app.RunsInBackground ? L.T("Keep watching") : L.T("Checked while the app is open");
-        var sub = ok ? (watch ? watching : s.Drive.External ? L.T("Not watched") : L.T("Set up once")) : Doctor.NeedsUser(s.Problem) ? L.T("Needs you") : watch ? (s.Drive.External ? watching : L.T("Tries again by itself")) : L.T("Not watched");
+        var watching = _app.RunsInBackground ? L.T("Monitoring on") : L.T("Checked while the app is open");
+        var sub = ok ? (watch ? watching : L.T("Monitoring off")) : Doctor.NeedsUser(s.Problem) ? L.T("Needs you") : watch ? (s.Drive.External ? watching : L.T("Tries again by itself")) : L.T("Monitoring off");
         var letter = Text(s.Drive.Letter + ":", "Heading", size: 24);
         letter.Width = 40; letter.VerticalAlignment = VerticalAlignment.Center;
         var path = Quiet(s.Drive.Path); path.TextTrimming = TextTrimming.CharacterEllipsis; path.TextWrapping = TextWrapping.NoWrap;
@@ -410,16 +410,14 @@ public sealed class MainWindow : Window
         }
 
         Action<Mode> setMode = m => { d.Mode = m; Store.Save(S); W.Sync(); OnStates(); };
-        if (d.External)
+        page.Children.Add(Heading(L.T("Monitoring")));
+        if (_app.RunsInBackground)
         {
-            page.Children.Add(_app.RunsInBackground ? Switch(L.T("Keep watching"), d.Mode == Mode.Watch, on => setMode(on ? Mode.Watch : Mode.Once)) : Quiet(OnlyOpen).Gap(bottom: 12));
-            page.Children.Add(Quiet(L.T("If your organisation or a script connects a drive, the app can watch it and tell you what is wrong. It doesn't reconnect or remove it.")).Gap(48, 2, 0, 24));
+            page.Children.Add(Switch(L.T("Monitor this drive"), d.Mode == Mode.Watch, on => setMode(on ? Mode.Watch : Mode.Once)));
+            page.Children.Add(Quiet(d.External ? L.T("If your organisation or a script connects a drive, the app can watch it and tell you what is wrong. It doesn't reconnect or remove it.")
+                : L.T("Reconnects by itself and tells you what is wrong when it can't. When this is off, the app only checks the drive when you open it.")).Gap(48, 2, 0, 24));
         }
-        else
-        {
-            page.Children.Add(Heading(L.T("After connecting")));
-            page.Children.Add(AfterChoice("Mode", d.Mode, setMode).Gap(bottom: 24));
-        }
+        else page.Children.Add(Quiet(OnlyOpen).Gap(bottom: 24));
 
         var row = new StackPanel();
         void Buttons() { row.Children.Clear(); row.Children.Add(Wrap(8, Button(L.T("Back"), () => Go(Page.Drives)), Button(L.T("Check now"), () => _ = CheckOne(s)), d.External ? Button(L.T("Remove from this list"), () => Remove(false)) : Button(L.T("Disconnect drive"), () => Ask(false)))); }
@@ -548,6 +546,8 @@ public sealed class MainWindow : Window
     sealed class Device
     {
         public string Host = "", Note = "", User = "", Password = "";
+        /// <summary>Other names this PC uses for the same device.</summary>
+        public List<string> Also = new();
         public List<string>? Shares;
         public Finding? Trouble;
         public readonly StackPanel Panel = new();
@@ -557,6 +557,19 @@ public sealed class MainWindow : Window
     CancellationTokenSource? _scan;
     string _range = "", _typed = "";
     bool _scanned, _hidden;
+
+    /// <summary>Servers this PC already uses, by address. Drives that work come first.</summary>
+    internal Task<ILookup<string, string>> KnownServers()
+    {
+        var hosts = W.States.OrderBy(s => s.Problem == Problem.None ? 0 : 1).Select(s => s.Drive.Host).Concat(Others().Select(d => d.Host)).Concat(S.SavedAccounts)
+            .Distinct(StringComparer.OrdinalIgnoreCase).ToList();
+        var net = Net;
+        return Task.Run(async () =>
+        {
+            var found = await Task.WhenAll(hosts.Select(h => Task.Run(() => net.Resolve(h).Select(ip => (Ip: ip.ToString(), Host: h)).ToList())));
+            return found.SelectMany(x => x).ToLookup(x => x.Ip, x => x.Host);
+        });
+    }
 
     FrameworkElement FindPage()
     {
@@ -590,16 +603,20 @@ public sealed class MainWindow : Window
             _devices.Clear(); list.Children.Clear();
             _scanned = true;
             Say(L.T("Scanning…"));
+            var known = KnownServers();
             try
             {
                 await Scanner.RunAsync(_range, p => Dispatcher.BeginInvoke(() => { if (visit == _visit) bar.Width = p * Math.Max(0, list.ActualWidth); }),
-                    (host, ip) => Dispatcher.BeginInvoke(() =>
+                    (name, ip) => Dispatcher.BeginInvoke(async () =>
                     {
-                        if (stop.IsCancellationRequested || _devices.Any(x => x.Host == host)) return;
-                        var v = new Device { Host = host, Note = ip.ToString() };
+                        var also = (await known)[ip.ToString()].ToList();
+                        var host = Scanner.BestName(name, also);
+                        if (stop.IsCancellationRequested || _devices.Any(x => x.Host.Equals(host, StringComparison.OrdinalIgnoreCase))) return;
+                        var v = new Device { Host = host, Note = ip.ToString(), Also = also };
                         Add(v);
                         LoadShares(v);
                     }), stop.Token);
+                await known.WaitAsync(stop.Token); // the last devices are only shown after this
             }
             catch (OperationCanceledException) { }
             await System.Windows.Threading.Dispatcher.Yield(System.Windows.Threading.DispatcherPriority.Background);
@@ -609,18 +626,27 @@ public sealed class MainWindow : Window
             Say(_devices.Count == 0 ? L.T("No devices found that share files. If you know the address, type it above.") : "");
         }
 
-        void Open()
+        async void Open()
         {
             if (!Address.TryParse(typed.Value, out var host, out var share))
             {
                 error.Text = L.T(@"Type an address like \\server\share, or only the name of the server.");
                 error.Visibility = Visibility.Visible;
+                return;
             }
-            else if (share.Length > 0) Fill(host, share, null);
+            var also = new List<string>();
+            if (System.Net.IPAddress.TryParse(host, out var ip))
+            {
+                int visit = _visit;
+                also = (await KnownServers())[ip.ToString()].ToList();
+                if (visit != _visit) return;
+                host = Scanner.BestName(host, also);
+            }
+            if (share.Length > 0) Fill(host, share, null);
             else if (_devices.All(v => !v.Host.Equals(host, StringComparison.OrdinalIgnoreCase)))
             {
                 Say("");
-                var v = new Device { Host = host };
+                var v = new Device { Host = host, Note = ip?.ToString() ?? "", Also = also };
                 Add(v);
                 LoadShares(v);
             }
@@ -683,7 +709,7 @@ public sealed class MainWindow : Window
             var others = Others();
             p.Children.Add(Wrap(8, shares.Select(name =>
             {
-                var has = S.Drives.Concat(others).FirstOrDefault(d => d.Path.Equals(Address.Join(v.Host, name), StringComparison.OrdinalIgnoreCase));
+                var has = S.Drives.Concat(others).FirstOrDefault(d => v.Also.Append(v.Host).Any(h => d.Path.Equals(Address.Join(h, name), StringComparison.OrdinalIgnoreCase)));
                 var b = new Button { Style = (Style)FindResource("Row"), Padding = new(14, 11, 14, 11), IsEnabled = has is null, Content = Text(has is null ? name : $"{name} ({has.Letter}:)") }.Colour(BackgroundProperty, "Bg");
                 AutomationProperties.SetName(b, name);
                 b.Click += (_, _) => Fill(v.Host, name, v);
@@ -1025,6 +1051,8 @@ public sealed class MainWindow : Window
 
     // ---- Guide ----
 
+    int _chapter;
+
     FrameworkElement GuidePage()
     {
         var topics = new List<(string Title, string[] Text)>
@@ -1041,7 +1069,8 @@ public sealed class MainWindow : Window
                 L.T("Portable: nothing is installed and the app never stays in the background. It checks your drives while its window is open. You can install it later under Settings.") }),
             (L.T("Keep watching or set up once"), new[] {
                 L.T("Keep watching: the app stays next to the clock, checks the drive regularly and connects it again after sleep or a network problem."),
-                L.T("Set up once: Windows remembers the drive. You can close the app; it only looks at the drive when you open it.") }),
+                L.T("Set up once: Windows remembers the drive. You can close the app; it only looks at the drive when you open it."),
+                L.T("You can change this later: click the drive under My drives and use the switch Monitor this drive.") }),
             (L.T("When something is wrong"), new[] {
                 L.T("Click the drive with the yellow mark. You see what is wrong, why, and what helps. If you are watching the drive you also get a message."),
                 L.T("The app checks step by step: does this PC have a network, is the server known, does it answer, may you open the share, and is the drive letter free."),
@@ -1050,7 +1079,8 @@ public sealed class MainWindow : Window
             (L.T("Signing in and passwords"), new[] {
                 L.T("My Windows account uses the name and password you use for this PC. Choose Another account when the server has its own."),
                 L.T("Passwords are kept by Windows in Credential Manager. When you disconnect the last drive of a server, the app removes the password it saved there."),
-                L.T("Windows allows only one account per server at a time.") }),
+                L.T("Windows allows only one account per server at a time."),
+                L.T("Windows sees a name and an IP address of the same server as two servers. That is why Find shares shows a server under the name you already use for it.") }),
             (L.T("Import and export"), new[] {
                 L.T("Export saves your list of drives in a file, for a new PC or a colleague. Import reads such a file and lets you choose which drives to connect."),
                 L.T("The file holds no user names or passwords, so you may have to sign in again. Only import files from people you trust.") }),
@@ -1071,18 +1101,31 @@ public sealed class MainWindow : Window
             L.T("Portable: close the app and delete the file. The settings are in %APPDATA%\\Roos Works Share Manager; you can delete that folder too."),
             L.T("Drives you connected stay in Windows until you disconnect them.") }));
 
+        // The chapters stay at the top; below them is one chapter at a time, so there is little to scroll.
+        _chapter = Math.Clamp(_chapter, 0, topics.Count - 1);
         var body = new StackPanel();
-        var jump = new List<UIElement>();
-        foreach (var (title, text) in topics)
+        var chapters = new System.Windows.Controls.Primitives.UniformGrid { Columns = 3, Margin = new(-4, -4, -4, 20) };
+        void Open(int i)
         {
-            var head = Text(title, "Heading").Gap(0, 24, 0, 2);
-            body.Children.Add(head);
-            foreach (var t in text) body.Children.Add(Text(t).Gap(top: 8));
-            var chip = new Button { Style = (Style)FindResource("Chip"), Content = title };
-            chip.Click += (_, _) => _scroll.ScrollToVerticalOffset(head.TransformToAncestor((Visual)_scroll.Content).Transform(default).Y - 8);
-            jump.Add(chip);
+            _chapter = i;
+            body.Children.Clear();
+            body.Children.Add(Text(topics[i].Title, "Heading", "Accent", size: 22).Gap(bottom: 4));
+            foreach (var t in topics[i].Text) body.Children.Add(Text(t).Gap(top: 10));
+            void Turn(int to) => ((RadioButton)chapters.Children[to]).IsChecked = true;
+            body.Children.Add(Wrap(8, i > 0 ? Button(L.F("Previous: {0}", topics[i - 1].Title), () => Turn(i - 1)) : null,
+                i < topics.Count - 1 ? Button(L.F("Next: {0}", topics[i + 1].Title), () => Turn(i + 1)) : null).Gap(0, 28, -8, -8));
         }
-        return Stack(Title2(L.T("Guide"), L.T("What the app does and how to use it.")), Wrap(8, jump.ToArray()), body);
+        for (int n = 0; n < topics.Count; n++)
+        {
+            int i = n;
+            var tile = Choice("Chapter", Text(topics[i].Title, colour: "Accent", bold: true), i == _chapter, () => Open(i));
+            AutomationProperties.SetName(tile, topics[i].Title);
+            tile.Margin = new(4);
+            tile.MinHeight = 46;
+            chapters.Children.Add(tile);
+        }
+        Open(_chapter);
+        return Stack(Title2(L.T("Guide"), L.T("What the app does and how to use it.")), chapters, body);
     }
 
     static void Start(string program, string argument)
@@ -1103,6 +1146,7 @@ public sealed class MainWindow : Window
         Go(Page.Find);
     }
     internal void ChoosePortable() { RadioButton? Last(DependencyObject o) { RadioButton? r = null; for (int i = 0; i < VisualTreeHelper.GetChildrenCount(o); i++) { var c = VisualTreeHelper.GetChild(o, i); r = c is RadioButton b ? b : Last(c) ?? r; } return r; } Last(_scroll)!.IsChecked = true; }
+    internal void ShowChapter(int i) { _chapter = i; Go(Page.Guide); }
     internal void ShowImport(List<Drive> list) { _incoming = list; Go(Page.Import); }
     internal double Overflow => _scroll.ExtentHeight - _scroll.ViewportHeight;
     internal FrameworkElement Body => (FrameworkElement)_scroll.Content;

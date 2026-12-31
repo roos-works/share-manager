@@ -1,5 +1,11 @@
 # What's new
 
+## 0.10.1
+
+- Find shares uses the server name you already connect with, so Windows recognises your sign-in and shares you already have are marked.
+- A drive has one switch to turn monitoring on or off.
+- The guide shows its chapters in a clear overview at the top, one chapter at a time.
+
 ## 0.10.0
 
 - Asks at the first start whether you want to install the app or use it portable. After an update from 0.9 it asks once too.

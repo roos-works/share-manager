@@ -701,12 +701,6 @@ de Versucht es selbst erneut
 fr Réessaie automatiquement
 es Lo reintenta sola
 
-Not watched
-nl Niet bewaakt
-de Nicht überwacht
-fr Non surveillé
-es Sin vigilar
-
 Open folder
 nl Map openen
 de Ordner öffnen
@@ -1898,3 +1892,57 @@ nl Share Manager is verwijderd.
 de Share Manager wurde entfernt.
 fr Share Manager a été supprimé.
 es Share Manager se ha quitado.
+
+Monitoring
+nl Bewaking
+de Überwachung
+fr Surveillance
+es Vigilancia
+
+Monitoring on
+nl Bewaking aan
+de Überwachung an
+fr Surveillance activée
+es Vigilancia activada
+
+Monitoring off
+nl Bewaking uit
+de Überwachung aus
+fr Surveillance désactivée
+es Vigilancia desactivada
+
+Monitor this drive
+nl Deze schijf bewaken
+de Dieses Laufwerk überwachen
+fr Surveiller ce lecteur
+es Vigilar esta unidad
+
+Reconnects by itself and tells you what is wrong when it can't. When this is off, the app only checks the drive when you open it.
+nl Verbindt vanzelf opnieuw en vertelt wat er mis is als dat niet lukt. Staat dit uit, dan controleert de app de schijf alleen als je de app opent.
+de Verbindet sich selbst neu und sagt Ihnen, was los ist, wenn das nicht geht. Ist dies aus, prüft die App das Laufwerk nur, wenn Sie sie öffnen.
+fr Se reconnecte tout seul et vous dit ce qui ne va pas en cas d'échec. Si c'est désactivé, l'application ne vérifie le lecteur que lorsque vous l'ouvrez.
+es Se reconecta sola y te dice qué pasa si no puede. Si está desactivado, la aplicación solo comprueba la unidad cuando la abres.
+
+You can change this later: click the drive under My drives and use the switch Monitor this drive.
+nl Je kunt dit later veranderen: klik bij Mijn schijven op de schijf en gebruik de schakelaar Deze schijf bewaken.
+de Sie können das später ändern: Klicken Sie unter Meine Laufwerke auf das Laufwerk und benutzen Sie den Schalter Dieses Laufwerk überwachen.
+fr Vous pouvez changer cela plus tard : cliquez sur le lecteur dans Mes lecteurs et utilisez l'interrupteur Surveiller ce lecteur.
+es Puedes cambiarlo más tarde: haz clic en la unidad en Mis unidades y usa el interruptor Vigilar esta unidad.
+
+Windows sees a name and an IP address of the same server as two servers. That is why Find shares shows a server under the name you already use for it.
+nl Windows ziet een naam en een IP-adres van dezelfde server als twee servers. Daarom toont Shares zoeken een server onder de naam die je er al voor gebruikt.
+de Windows sieht einen Namen und eine IP-Adresse desselben Servers als zwei Server. Deshalb zeigt Freigaben suchen einen Server unter dem Namen, den Sie schon dafür benutzen.
+fr Windows considère un nom et une adresse IP du même serveur comme deux serveurs. C'est pourquoi la recherche de partages affiche un serveur sous le nom que vous utilisez déjà.
+es Windows ve un nombre y una dirección IP del mismo servidor como dos servidores. Por eso la búsqueda muestra un servidor con el nombre que ya usas.
+
+Previous: {0}
+nl Vorige: {0}
+de Zurück: {0}
+fr Précédent : {0}
+es Anterior: {0}
+
+Next: {0}
+nl Volgende: {0}
+de Weiter: {0}
+fr Suivant : {0}
+es Siguiente: {0}

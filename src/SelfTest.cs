@@ -74,7 +74,7 @@ static partial class SelfTest
         Store.IsTestRun = true;
         Store.Folder = Path.Combine(Path.GetTempPath(), "sharemanager-test-" + Environment.ProcessId);
         L.Set("en");
-        try { Addresses(); Reasons(); await Watching(); await ExternalDrives(); Background(app); Connecting(); Files(); Online(); Translations(); await Pages(app); }
+        try { Addresses(); Reasons(); await Watching(); await ExternalDrives(); Background(app); Connecting(); Files(); Online(); Translations(); app.IsExiting = true; Theme.Apply(true); await Names(app); await Pages(app); }
         catch (Exception e) { Check("no crash: " + e, false); }
         try { Directory.Delete(Store.Folder, true); } catch (IOException) { }
         Lines.Add(_failed == 0 ? "ALL PASSED" : $"{_failed} FAILED");
@@ -252,6 +252,24 @@ static partial class SelfTest
         Check("script drive: a normal drive after import", Transfer.Import(file) is { Count: 1 } l && !l[0].External);
     }
 
+    /// <summary>A scan finds an address; the drive was connected with a name. Windows sees two servers, so the app has to use the same one.</summary>
+    static async Task Names(App app)
+    {
+        Check("name: address becomes the name in use", Scanner.BestName("192.168.1.5", new[] { "tower" }) == "tower");
+        Check("name: address in use wins from the found name", Scanner.BestName("tower", new[] { "192.168.1.5" }) == "192.168.1.5");
+        Check("name: long and short form", Scanner.BestName("tower", new[] { "tower.home.lan" }) == "tower.home.lan");
+        Check("name: used both ways, keeps what was found", Scanner.BestName("TOWER", new[] { "192.168.1.5", "tower" }) == "TOWER");
+        Check("name: a domain name does not rename a server", Scanner.BestName("dc01", new[] { "example.local" }) == "dc01");
+        Check("name: unknown device stays", Scanner.BestName("192.168.1.9", Array.Empty<string>()) == "192.168.1.9");
+        var w = await OpenAsync(app, false);
+        app.Settings.SavedAccounts.Add("nas02");
+        w.Existing = () => new() { D("G", "oldnas", "x") };
+        var known = await w.KnownServers();
+        string For(string host) => string.Join(",", known[app.Network.Resolve(host)[0].ToString()]);
+        Check("names in use: drives, drives outside the app and saved accounts", For("files01") == "files01" && For("oldnas") == "oldnas" && For("nas02") == "nas02");
+        w.Close();
+    }
+
     static void Files()
     {
         Directory.CreateDirectory(Store.Folder);
@@ -335,7 +353,7 @@ static partial class SelfTest
         yield return ("nobackground-settings", () => { app.Settings.Setup = Setup.Installed; app.Settings.Background = false; w.Go(MainWindow.Page.Settings); return Task.CompletedTask; });
         yield return ("nobackground-drive", () => { w.OpenDrive("P"); app.Settings.Background = true; return Task.CompletedTask; });
         yield return ("report", () => { w.Go(MainWindow.Page.Report); return Task.CompletedTask; });
-        yield return ("guide", () => { w.Go(MainWindow.Page.Guide); return Task.CompletedTask; });
+        for (int c = 0; c < 13; c++) { int chapter = c; yield return (c == 0 ? "guide" : "guide-" + c, () => { w.ShowChapter(chapter); return Task.CompletedTask; }); }
         yield return ("update", () => { app.Update = new(new(9, 9, 9), "x.exe", "", new[] { "Example" }); w.Go(MainWindow.Page.Drives); w.SwitchLanguage(L.Code); app.Update = null; return Task.CompletedTask; });
     }
 

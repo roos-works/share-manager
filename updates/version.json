@@ -1,17 +1,17 @@
 {
-    "version":  "0.10.0",
-    "file":  "Roos-Works-Share-Manager-0.10.0.exe",
-    "sha256":  "73415b8c5d3d2df66b0b056bcb5d3e4b3234a4b881d44c7d4eceb313a30b4303",
+    "version":  "0.10.1",
+    "file":  "Roos-Works-Share-Manager-0.10.1.exe",
+    "sha256":  "8124823093034fe59616732bfe34b8f497153244604dc63d148b811e9a2a2d75",
     "notes":  [
-                  "Asks at the first start whether you want to install the app or use it portable. After an update from 0.9 it asks once too.",
-                  "Installed: runs in the background and starts with Windows if you want. You can turn both off, during the install and later under Settings. No administrator needed, and you remove it under Installed apps in Windows.",
-                  "Portable: the app only runs while its window is open and never stays next to the clock."
+                  "Find shares uses the server name you already connect with, so Windows recognises your sign-in and shares you already have are marked.",
+                  "A drive has one switch to turn monitoring on or off.",
+                  "The guide shows its chapters in a clear overview at the top, one chapter at a time."
               ],
     "notesByLanguage":  {
                             "en":  [
-                                       "Asks at the first start whether you want to install the app or use it portable. After an update from 0.9 it asks once too.",
-                                       "Installed: runs in the background and starts with Windows if you want. You can turn both off, during the install and later under Settings. No administrator needed, and you remove it under Installed apps in Windows.",
-                                       "Portable: the app only runs while its window is open and never stays next to the clock."
+                                       "Find shares uses the server name you already connect with, so Windows recognises your sign-in and shares you already have are marked.",
+                                       "A drive has one switch to turn monitoring on or off.",
+                                       "The guide shows its chapters in a clear overview at the top, one chapter at a time."
                                    ]
                         }
 }

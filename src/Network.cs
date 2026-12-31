@@ -307,6 +307,18 @@ public static class Scanner
         }));
     }
 
+    /// <summary>
+    /// Windows keeps an account per name, so \\\\nas and \\\\192.168.1.5 are two servers to it. A device that is already in use here keeps the name it is used with.
+    /// </summary>
+    /// <param name="known">Names in use on this PC that lead to the same address, the best one first.</param>
+    public static string BestName(string found, IReadOnlyCollection<string> known)
+    {
+        static bool Number(string h) => IPAddress.TryParse(h, out _);
+        if (known.Contains(found, StringComparer.OrdinalIgnoreCase)) return found;
+        // Two different names stay as they are: a domain name also leads to a domain controller.
+        return known.FirstOrDefault(k => Number(found) || Number(k) || k.Split('.')[0].Equals(found.Split('.')[0], StringComparison.OrdinalIgnoreCase)) ?? found;
+    }
+
     /// <summary>The name of a device. Only used when that name leads back to the same address; otherwise the address itself.</summary>
     static async Task<string> NameAsync(IPAddress ip)
     {

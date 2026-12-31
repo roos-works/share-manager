@@ -1,15 +1,15 @@
 {
-    "version":  "0.10.6",
-    "file":  "Roos-Works-Share-Manager-0.10.6.exe",
-    "sha256":  "ff74c3007c9fa60b7387db32e03b830bfe21f16ceb3c47791b061ce584515661",
+    "version":  "0.10.7",
+    "file":  "Roos-Works-Share-Manager-0.10.7.exe",
+    "sha256":  "bf9d5a94f27611558e2addbabf2775399aba12ab2793c5274f9df585dcf18ff9",
     "notes":  [
-                  "Guide: signing in and passwords is now chapter 2, and it stands out that the app does not save your user names or passwords.",
-                  "\"Check for updates\" moved from Settings to the bottom of the menu on the left. It becomes the update button when there is a new version."
+                  "Its own icon: two servers.",
+                  "The scan range is shown as the network, for example 192.168.1.0/24 instead of the address of this PC."
               ],
     "notesByLanguage":  {
                             "en":  [
-                                       "Guide: signing in and passwords is now chapter 2, and it stands out that the app does not save your user names or passwords.",
-                                       "\"Check for updates\" moved from Settings to the bottom of the menu on the left. It becomes the update button when there is a new version."
+                                       "Its own icon: two servers.",
+                                       "The scan range is shown as the network, for example 192.168.1.0/24 instead of the address of this PC."
                                    ]
                         }
 }

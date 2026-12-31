@@ -104,6 +104,7 @@ static partial class SelfTest
             Check("address " + text, Address.TryParse(text, out var h, out var s) && h == host && s == share, h + "|" + s);
         foreach (var bad in new[] { "", @"\\", @"\\a b\c", @"\\s\a:b", @"\\s\..\c", @"\\-x\c", "http://x/y", @"\\s\a|b" }) Check("refused " + bad, !Address.TryParse(bad, out _, out _));
         Check("range /24", Scanner.Addresses("192.168.1.77/24") is { Count: 254 } a && a[0].ToString() == "192.168.1.1" && a[^1].ToString() == "192.168.1.254");
+        Check("range: shown as the network", Scanner.Network("10.0.1.248/24") == "10.0.1.0/24" && Scanner.Network("10.0.7.9/22") == "10.0.4.0/22" && Scanner.Network("192.168.1.77/28") == "192.168.1.64/28" && Scanner.Network("nonsense") == "nonsense");
         Check("range /22", Scanner.Addresses("10.0.7.1/22") is { Count: 1022 } b && b[0].ToString() == "10.0.4.1");
         foreach (var bad in new[] { "", "10.0.0.0", "10.0.0.0/8", "x/24", "1/24", "fe80::1/24" }) Check("range refused " + bad, Scanner.Addresses(bad).Count == 0);
     }
@@ -332,7 +333,7 @@ static partial class SelfTest
         var (s, n) = Demo(advanced);
         app.Settings = s; app.Network = n;
         app.Watcher = new Watcher(n, s, () => DateTime.UtcNow);
-        var w = new MainWindow(app) { WindowStartupLocation = WindowStartupLocation.Manual, Left = -6000, Top = 0, ShowInTaskbar = false, ShowActivated = false, OwnRange = () => "192.168.1.20/24", Existing = () => new() };
+        var w = new MainWindow(app) { WindowStartupLocation = WindowStartupLocation.Manual, Left = -6000, Top = 0, ShowInTaskbar = false, ShowActivated = false, OwnRange = () => "192.168.1.0/24", Existing = () => new() };
         w.Show();
         await app.Watcher.CheckAsync(app.Watcher.States, true);
         return w;

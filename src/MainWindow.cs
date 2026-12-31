@@ -644,6 +644,7 @@ public sealed class MainWindow : Window
 
         void Add(Device v) { _devices.Add(v); list.Children.Add(Card(v.Panel).Gap(bottom: 10)); }
 
+        Field? range = null;
         async void Scan()
         {
             if (_scan != null) { _scan.Cancel(); return; }
@@ -654,6 +655,8 @@ public sealed class MainWindow : Window
                 return;
             }
             error.Visibility = Visibility.Collapsed;
+            _range = Scanner.Network(_range);
+            if (range != null) range.Value = _range;
             var stop = _scan = new CancellationTokenSource();
             scan.Content = L.T("Stop");
             _devices.Clear(); list.Children.Clear();
@@ -716,7 +719,7 @@ public sealed class MainWindow : Window
         FrameworkElement? extra = null;
         if (S.Advanced)
         {
-            var range = new Field(L.T("Scan range"), _range) { Width = 200 };
+            range = new Field(L.T("Scan range"), _range) { Width = 200 };
             range.Edited += () => _range = range.Value.Trim();
             extra = Wrap(12, Quiet(L.T("Scan range")), range, Switch(L.T("Also show hidden shares (ending in $)"), _hidden, v => { _hidden = v; foreach (var x in _devices.Where(x => x.Shares != null)) LoadShares(x); })).Gap(top: 10);
             foreach (FrameworkElement c in ((WrapPanel)extra).Children) c.VerticalAlignment = VerticalAlignment.Center;

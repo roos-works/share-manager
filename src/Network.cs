@@ -273,7 +273,16 @@ public static class Scanner
     public static string OwnRange()
     {
         var own = WindowsNetwork.Own().Where(o => !o.Ip.ToString().StartsWith("169.254.")).OrderByDescending(o => o.Gateway).ToList();
-        return own.Count == 0 ? "" : $"{own[0].Ip}/{(own[0].Prefix is >= 22 and <= 30 ? own[0].Prefix : 24)}";
+        return own.Count == 0 ? "" : Network($"{own[0].Ip}/{(own[0].Prefix is >= 22 and <= 30 ? own[0].Prefix : 24)}");
+    }
+
+    /// <summary>The way a range is written: 192.168.1.77/24 becomes 192.168.1.0/24. Anything that is not a range stays as it is.</summary>
+    public static string Network(string range)
+    {
+        if (Addresses(range) is not { Count: > 0 } all) return range;
+        var b = all[0].GetAddressBytes(); // the first device, one above the network address
+        b[3]--;
+        return $"{new IPAddress(b)}/{range.Split('/')[1].Trim()}";
     }
 
     /// <summary>Reads "192.168.1.0/24". Empty when it is not a range of 4 to 1024 addresses.</summary>

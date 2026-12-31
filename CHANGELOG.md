@@ -1,5 +1,10 @@
 # What's new
 
+## 0.10.7
+
+- Its own icon: two servers.
+- The scan range is shown as the network, for example 192.168.1.0/24 instead of the address of this PC.
+
 ## 0.10.6
 
 - Guide: signing in and passwords is now chapter 2, and it stands out that the app does not save your user names or passwords.

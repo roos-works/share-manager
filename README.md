@@ -4,7 +4,7 @@ Finds shared folders (SMB shares) on your network, connects them as drives with 
 want. When a drive stops working it tells you what is wrong and what helps.
 
 <!-- download -->
-**[Download Share Manager 0.9.0 beta](https://github.com/roos-works/share-manager/raw/main/updates/Roos-Works-Share-Manager-0.9.0.exe)**
+**[Download Share Manager 0.9.1 beta](https://github.com/roos-works/share-manager/raw/main/updates/Roos-Works-Share-Manager-0.9.1.exe)**
 
 This is a beta: something may still go wrong. Tell us with **Report a problem** under Settings, or with an issue here.
 

@@ -134,7 +134,12 @@ public sealed class WindowsNetwork : INetwork
         int code = NetShareEnum($@"\\{host}", 1, out var buffer, -1, out int read, out _, ref resume);
         try
         {
-            if (code is not (0 or 234)) return code;
+            if (code is not (0 or 234))
+            {
+                // Asking for the list hides some reasons: a blocked guest looks like "not found" (53). Opening the server tells the real one.
+                int real = Open($@"\\{host}\IPC$");
+                return real is 0 or 87 ? code : real; // 87 = it opens, but there are no files in it
+            }
             int size = Marshal.SizeOf<ShareInfo>();
             for (int i = 0; i < read; i++)
             {
@@ -195,12 +200,37 @@ public sealed class WindowsNetwork : INetwork
             {
                 using var key = root!.OpenSubKey(letter);
                 if (key?.GetValue("RemotePath") is not string path) continue;
-                using var label = Registry.CurrentUser.OpenSubKey(@"Software\Microsoft\Windows\CurrentVersion\Explorer\MountPoints2\" + path.Replace('\\', '#'));
-                list.Add(new Drive { Letter = letter, Path = path, Name = label?.GetValue("_LabelFromReg") as string ?? "", Mode = Mode.Once });
+                list.Add(new Drive { Letter = letter, Path = path, Name = Label(path), Mode = Mode.Once });
             }
         }
         catch (Exception e) when (e is UnauthorizedAccessException or IOException or System.Security.SecurityException) { }
         return Store.Clean(list);
+    }
+
+    /// <summary>Every network drive on this PC: the ones Windows reconnects itself, and temporary ones from a login script or group policy.</summary>
+    public static List<Drive> Existing()
+    {
+        var list = Remembered();
+        var net = new WindowsNetwork();
+        for (char c = 'D'; c <= 'Z'; c++)
+        {
+            var letter = c.ToString();
+            if (list.Any(d => d.Letter == letter)) continue;
+            var path = net.LetterUse(letter);
+            // \\tsclient is a disk of the PC that controls this one over Remote Desktop, not a share.
+            if (path.StartsWith(@"\\") && !path.StartsWith(@"\\tsclient\", StringComparison.OrdinalIgnoreCase)) list.Add(new Drive { Letter = letter, Path = path, Name = Label(path), External = true });
+        }
+        return Store.Clean(list).OrderBy(d => d.Letter).ToList();
+    }
+
+    static string Label(string path)
+    {
+        try
+        {
+            using var k = Registry.CurrentUser.OpenSubKey(@"Software\Microsoft\Windows\CurrentVersion\Explorer\MountPoints2\" + path.Replace('\\', '#'));
+            return k?.GetValue("_LabelFromReg") as string ?? "";
+        }
+        catch (Exception e) when (e is UnauthorizedAccessException or IOException or System.Security.SecurityException) { return ""; }
     }
 
     /// <summary>What Windows itself says about an error number.</summary>

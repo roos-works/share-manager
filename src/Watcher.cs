@@ -61,7 +61,7 @@ public sealed class Watcher
         {
             if (rejected != null) { s.Checking = false; Take(s, rejected); continue; }
             // A copy, because the user can change the drive during the check.
-            var copy = new Drive { Letter = s.Drive.Letter, Name = s.Drive.Name, Path = s.Drive.Path, Mode = s.Drive.Mode };
+            var copy = new Drive { Letter = s.Drive.Letter, Name = s.Drive.Name, Path = s.Drive.Path, Mode = s.Drive.Mode, External = s.Drive.External };
             var work = Task.Factory.StartNew(() => Doctor.Check(copy, _net, connect), CancellationToken.None, TaskCreationOptions.LongRunning, TaskScheduler.Default);
             bool late = await Task.WhenAny(work, Task.Delay(Limit)) != work;
             if (late)
@@ -145,6 +145,7 @@ public sealed class Watcher
     /// <summary>Returns false when files are still open.</summary>
     public static bool Disconnect(INetwork net, Drive d, bool force)
     {
+        if (d.External) return true; // only leaves the list
         var use = net.LetterUse(d.Letter);
         if (use.Length > 0 && !use.TrimEnd('\\').Equals(d.Path, StringComparison.OrdinalIgnoreCase)) return true; // the letter belongs to something else by now
         return net.Unmap(d.Letter, force) is not (2401 or 2402 or 2404);

@@ -27,11 +27,12 @@ public static class Doctor
         or Problem.NotSigned or Problem.ClockWrong or Problem.LetterTaken or Problem.Full;
 
     /// <summary>Is a new password the way out?</summary>
-    public static bool AsksPassword(Problem p) => p is Problem.SignInNeeded or Problem.WrongPassword or Problem.PasswordExpired;
+    public static bool AsksPassword(Problem p) => p is Problem.SignInNeeded or Problem.WrongPassword or Problem.PasswordExpired or Problem.GuestBlocked;
 
     /// <param name="connect">Also connect the drive letter when it is missing.</param>
     public static Finding Check(Drive d, INetwork net, bool connect)
     {
+        connect &= !d.External;
         var use = net.LetterUse(d.Letter);
         if (use.Length > 0 && !SamePath(use, d.Path)) return new(Problem.LetterTaken, 85, 4, use == "*" ? "" : use);
 
@@ -150,7 +151,7 @@ public static class Doctor
             Problem.NoPermission => L.F("You are signed in to {0}, but your account may not open this share.", h),
             Problem.ShareMissing => L.F("{0} works, but this share is no longer there. It may have been renamed or removed.", h),
             Problem.OtherAccount => L.F("This PC is already signed in to {0} with another account. Windows allows only one account per server at a time.", h),
-            Problem.GuestBlocked => L.F("{0} lets everyone in without a password. Windows blocks that, because anyone on the network could read or change the files.", h),
+            Problem.GuestBlocked => L.F("{0} doesn't know this account and wants to let you in as a guest, without a password. Windows blocks that, because a guest connection isn't protected.", h),
             Problem.OldProtocol => L.F("{0} only speaks an old version of file sharing (SMB 1) that Windows blocks because it isn't safe.", h),
             Problem.NotSigned => L.F("{0} can't prove that nobody changes the data on the way (SMB signing). Windows requires that.", h),
             Problem.ClockWrong => L.F("The clock of this PC and the clock of {0} differ too much, so signing in fails.", h),
@@ -166,6 +167,10 @@ public static class Doctor
     /// <summary>What the user can do about it.</summary>
     public static string Advice(Finding f, Drive d, bool watching) => f.Problem switch
     {
+        Problem.LetterTaken when d.External => L.T("Remove it from this list and add it again."),
+        Problem.NameNotFound when d.External => L.T("Check that you are on the right network or VPN."),
+        Problem.Dropped or Problem.TooSlow when d.External => L.T("Wait a few minutes and try again."),
+        _ when d.External && (IsSignIn(f.Problem) || f.Problem is Problem.LetterMissing or Problem.ShareMissing or Problem.OtherAccount or Problem.GuestBlocked or Problem.NoPermission) => L.T("Your organisation or a script connects this drive. Sign out of Windows and in again. If that doesn't help, ask your administrator."),
         Problem.None => "",
         Problem.NoNetwork => L.T("Check the Wi-Fi or the network cable."),
         Problem.NameNotFound => L.T("Check that you are on the right network or VPN. If the server got a new name, disconnect this drive and add it again."),
@@ -178,7 +183,7 @@ public static class Doctor
         Problem.NoCompanyServer => L.T("Start your VPN and try again."),
         Problem.ShareMissing => L.T("Ask what the new name is, then disconnect this drive and add it again."),
         Problem.OtherAccount => L.T("Disconnect the other drives to this server, or sign out of Windows and in again."),
-        Problem.GuestBlocked => L.T("Create a user account with a password on the device and sign in with that."),
+        Problem.GuestBlocked => L.T("Sign in with a user account of the device itself. If it has none yet, create one there first, with a password."),
         Problem.OldProtocol => L.T("Look for an update of the device, or turn on SMB 2 or newer in its settings. If that isn't possible, replace it."),
         Problem.NotSigned => L.T("Look for an update of the device, or turn on SMB signing in its settings."),
         Problem.ClockWrong => L.T("Set the date and time of both devices to automatic."),

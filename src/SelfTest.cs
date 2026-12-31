@@ -74,7 +74,7 @@ static partial class SelfTest
         Store.IsTestRun = true;
         Store.Folder = Path.Combine(Path.GetTempPath(), "sharemanager-test-" + Environment.ProcessId);
         L.Set("en");
-        try { Addresses(); Reasons(); await Watching(); Connecting(); Files(); Online(); Translations(); await Pages(app); }
+        try { Addresses(); Reasons(); await Watching(); await ExternalDrives(); Connecting(); Files(); Online(); Translations(); await Pages(app); }
         catch (Exception e) { Check("no crash: " + e, false); }
         try { Directory.Delete(Store.Folder, true); } catch (IOException) { }
         Lines.Add(_failed == 0 ? "ALL PASSED" : $"{_failed} FAILED");
@@ -231,6 +231,27 @@ static partial class SelfTest
         Check("a test never sends to the internet", UsageReporting.SendBugReportAsync("x").Result == SendResult.Unavailable);
     }
 
+    static async Task ExternalDrives()
+    {
+        var n = new PretendNetwork(); n.Add("nas", "a", "b");
+        var d = D("P", "nas", "a"); d.External = true;
+        var s = new Settings { Drives = { d } };
+        var w = new Watcher(n, s, () => DateTime.UtcNow);
+        await w.RoundAsync();
+        Check("script drive: missing is told, never connected", w.States[0].Problem == Problem.LetterMissing && n.Letters.Count == 0);
+        Check("script drive: advice fits", Doctor.Advice(w.States[0].Finding!, d, true).Contains("organisation"));
+        n.Letters["P"] = d.Path; await w.RoundAsync();
+        Check("script drive: fine", w.States[0].Finding == Finding.Fine);
+        n.Codes["P:"] = 59; await w.RoundAsync();
+        Check("script drive: stuck letter is left alone", w.States[0].Problem == Problem.LetterMissing && n.Letters.ContainsKey("P"));
+        Check("script drive: removing it keeps the drive", Watcher.Disconnect(n, d, true) && n.Letters.ContainsKey("P"));
+        foreach (var p in Enum.GetValues<Problem>().Where(p => p != Problem.None)) { var t = Doctor.Advice(new(p, 5), d, true); if (t.Contains("Type the") || t.Contains("disconnect this") || t.Contains("Press Try") || t.Contains("another letter")) Check("script drive: wrong advice for " + p, false, t); }
+        Directory.CreateDirectory(Store.Folder);
+        Store.Save(s); Check("script drive: remembered after a restart", Store.Load().Drives[0].External);
+        var file = Path.Combine(Store.Folder, "e.rwshares"); Transfer.Export(file, s.Drives);
+        Check("script drive: a normal drive after import", Transfer.Import(file) is { Count: 1 } l && !l[0].External);
+    }
+
     static void Files()
     {
         Directory.CreateDirectory(Store.Folder);
@@ -285,7 +306,7 @@ static partial class SelfTest
         var (s, n) = Demo(advanced);
         app.Settings = s; app.Network = n;
         app.Watcher = new Watcher(n, s, () => DateTime.UtcNow);
-        var w = new MainWindow(app) { WindowStartupLocation = WindowStartupLocation.Manual, Left = -6000, Top = 0, ShowInTaskbar = false, ShowActivated = false, OwnRange = () => "192.168.1.20/24", Remembered = () => new() };
+        var w = new MainWindow(app) { WindowStartupLocation = WindowStartupLocation.Manual, Left = -6000, Top = 0, ShowInTaskbar = false, ShowActivated = false, OwnRange = () => "192.168.1.20/24", Existing = () => new() };
         w.Show();
         await app.Watcher.CheckAsync(app.Watcher.States, true);
         return w;
@@ -303,6 +324,9 @@ static partial class SelfTest
         yield return ("drive-offline", () => { w.OpenDrive("R"); return Task.CompletedTask; });
         yield return ("import", () => { w.ShowImport(new() { D("P", "files01", "projects"), D("M", "nas02", "photos"), D("K", "nas02", "music") }); return Task.CompletedTask; });
         yield return ("settings", () => { w.Go(MainWindow.Page.Settings); return Task.CompletedTask; });
+        yield return ("existing", () => { w.Existing = () => new() { D("G", "files01", "marketing-old"), new Drive { Letter = "H", Name = "Home", Path = @"\\files01\home", External = true } }; w.Go(MainWindow.Page.Existing); return Task.CompletedTask; });
+        yield return ("existing-later", () => { w.Go(MainWindow.Page.Drives); return Task.CompletedTask; });
+        yield return ("drive-external", () => { var p = app.Settings.Drives.First(d => d.Letter == "P"); p.External = true; w.OpenDrive("P"); p.External = false; w.Existing = () => new(); return Task.CompletedTask; });
         yield return ("report", () => { w.Go(MainWindow.Page.Report); return Task.CompletedTask; });
         yield return ("guide", () => { w.Go(MainWindow.Page.Guide); return Task.CompletedTask; });
         yield return ("update", () => { app.Update = new(new(9, 9, 9), "x.exe", "", new[] { "Example" }); w.Go(MainWindow.Page.Drives); w.SwitchLanguage(L.Code); app.Update = null; return Task.CompletedTask; });
@@ -319,7 +343,7 @@ static partial class SelfTest
             {
                 w.SwitchLanguage(code);
                 foreach (var (name, go) in Tour(w, app)) { await go(); await Settle(w); Lines.AddRange(Cut(w).Select(t => { _failed++; return $"FAIL  {code} {name}: text does not fit: {t}"; })); }
-                foreach (var p in Enum.GetValues<Problem>()) { var f = new Finding(p, 5, 3); Doctor.Title(p); foreach (bool b in new[] { true, false }) { Doctor.Why(f with { FarAway = b, Detail = b ? "x" : "" }, D("S", "nas", "x")); Doctor.Advice(f with { FarAway = b }, D("S", "nas", "x"), b); } }
+                foreach (var p in Enum.GetValues<Problem>()) { var f = new Finding(p, 5, 3); Doctor.Title(p); foreach (bool b in new[] { true, false }) { Doctor.Why(f with { FarAway = b, Detail = b ? "x" : "" }, D("S", "nas", "x")); Doctor.Advice(f with { FarAway = b }, D("S", "nas", "x"), b); Doctor.Advice(f, new Drive { Letter = "S", Path = @"\\nas\x", External = true }, b); } }
             }
             w.Close();
         }

@@ -14,6 +14,8 @@ public sealed class Drive
     /// <summary>\\server\share, sometimes with folders behind it.</summary>
     public string Path { get; set; } = "";
     public Mode Mode { get; set; } = Mode.Watch;
+    /// <summary>Connected by the organisation or a script: the app only watches it, and never connects or removes it.</summary>
+    public bool External { get; set; }
 
     [JsonIgnore] public string Host => Path.TrimStart('\\').Split('\\')[0];
 }
@@ -102,7 +104,7 @@ public static class Store
             if (d is null || !Address.TryParse(d.Path, out var host, out var share) || share.Length == 0) continue;
             var letter = (d.Letter ?? "").Trim().TrimEnd(':').ToUpperInvariant();
             if (letter.Length != 1 || letter[0] < 'D' || letter[0] > 'Z' || good.Any(g => g.Letter == letter)) continue;
-            good.Add(new Drive { Letter = letter, Path = Address.Join(host, share), Name = CleanName(d.Name, share), Mode = Enum.IsDefined(d.Mode) ? d.Mode : Mode.Watch });
+            good.Add(new Drive { Letter = letter, Path = Address.Join(host, share), Name = CleanName(d.Name, share), Mode = Enum.IsDefined(d.Mode) ? d.Mode : Mode.Watch, External = d.External });
         }
         return good;
     }
@@ -151,7 +153,10 @@ public static class Transfer
         {
             if (new FileInfo(file).Length > 1_000_000) return null;
             var c = JsonSerializer.Deserialize<Content>(File.ReadAllText(file), Store.Json);
-            return c is { App: "Roos Works Share Manager", Drives: not null } ? Store.Clean(c.Drives) : null;
+            if (c is not { App: "Roos Works Share Manager", Drives: not null }) return null;
+            var list = Store.Clean(c.Drives);
+            foreach (var d in list) d.External = false; // true on that PC, but not here
+            return list;
         }
         catch (Exception e) when (e is IOException or JsonException or UnauthorizedAccessException) { return null; }
     }

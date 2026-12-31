@@ -244,11 +244,11 @@ de Dieser PC ist bereits mit einem anderen Konto bei {0} angemeldet. Windows erl
 fr Ce PC est déjà connecté à {0} avec un autre compte. Windows n'autorise qu'un seul compte par serveur à la fois.
 es Este PC ya ha iniciado sesión en {0} con otra cuenta. Windows solo permite una cuenta por servidor a la vez.
 
-{0} lets everyone in without a password. Windows blocks that, because anyone on the network could read or change the files.
-nl {0} laat iedereen binnen zonder wachtwoord. Windows houdt dat tegen, omdat iedereen op het netwerk de bestanden zou kunnen lezen of veranderen.
-de {0} lässt jeden ohne Kennwort hinein. Windows blockiert das, weil jeder im Netzwerk die Dateien lesen oder ändern könnte.
-fr {0} laisse entrer tout le monde sans mot de passe. Windows bloque cela, car n'importe qui sur le réseau pourrait lire ou modifier les fichiers.
-es {0} deja entrar a cualquiera sin contraseña. Windows lo bloquea, porque cualquiera en la red podría leer o cambiar los archivos.
+{0} doesn't know this account and wants to let you in as a guest, without a password. Windows blocks that, because a guest connection isn't protected.
+nl {0} kent dit account niet en wil je als gast binnenlaten, zonder wachtwoord. Windows houdt dat tegen, omdat een gastverbinding niet beveiligd is.
+de {0} kennt dieses Konto nicht und will Sie als Gast ohne Kennwort hineinlassen. Windows blockiert das, weil eine Gastverbindung nicht geschützt ist.
+fr {0} ne connaît pas ce compte et veut vous laisser entrer comme invité, sans mot de passe. Windows bloque cela, car une connexion d'invité n'est pas protégée.
+es {0} no conoce esta cuenta y quiere dejarte entrar como invitado, sin contraseña. Windows lo bloquea, porque una conexión de invitado no está protegida.
 
 {0} only speaks an old version of file sharing (SMB 1) that Windows blocks because it isn't safe.
 nl {0} kent alleen een oude versie van bestandsdeling (SMB 1), die Windows tegenhoudt omdat hij niet veilig is.
@@ -376,11 +376,11 @@ de Trennen Sie die anderen Laufwerke zu diesem Server, oder melden Sie sich bei 
 fr Déconnectez les autres lecteurs de ce serveur, ou fermez votre session Windows et rouvrez-la.
 es Desconecta las otras unidades de este servidor, o cierra la sesión de Windows y vuelve a entrar.
 
-Create a user account with a password on the device and sign in with that.
-nl Maak op het apparaat een gebruikersaccount met wachtwoord en meld je daarmee aan.
-de Legen Sie auf dem Gerät ein Benutzerkonto mit Kennwort an und melden Sie sich damit an.
-fr Créez sur l'appareil un compte utilisateur avec mot de passe et connectez-vous avec celui-ci.
-es Crea en el dispositivo una cuenta de usuario con contraseña e inicia sesión con ella.
+Sign in with a user account of the device itself. If it has none yet, create one there first, with a password.
+nl Meld je aan met een gebruikersaccount van het apparaat zelf. Is dat er nog niet, maak het daar dan eerst aan, met een wachtwoord.
+de Melden Sie sich mit einem Benutzerkonto des Geräts an. Gibt es noch keines, legen Sie dort zuerst eines mit Kennwort an.
+fr Connectez-vous avec un compte utilisateur de l'appareil. S'il n'y en a pas encore, créez-en d'abord un là-bas, avec un mot de passe.
+es Inicia sesión con una cuenta de usuario del propio dispositivo. Si aún no hay ninguna, créala antes allí, con contraseña.
 
 Look for an update of the device, or turn on SMB 2 or newer in its settings. If that isn't possible, replace it.
 nl Zoek een update voor het apparaat, of zet SMB 2 of nieuwer aan in de instellingen. Kan dat niet, vervang het dan.
@@ -1667,3 +1667,84 @@ nl De update is niet gelukt, dus je houdt de versie die je had.
 de Das Update hat nicht funktioniert, Sie behalten daher Ihre bisherige Version.
 fr La mise à jour n'a pas fonctionné, vous gardez donc la version que vous aviez.
 es La actualización no funcionó, así que conservas la versión que tenías.
+
+You already have these network drives
+nl Je hebt deze netwerkschijven al
+de Diese Netzlaufwerke haben Sie bereits
+fr Vous avez déjà ces lecteurs réseau
+es Ya tienes estas unidades de red
+
+Choose which ones to show in Share Manager. The drives themselves don't change.
+nl Kies welke je in Share Manager wilt zien. Aan de schijven zelf verandert niets.
+de Wählen Sie, welche in Share Manager erscheinen sollen. An den Laufwerken selbst ändert sich nichts.
+fr Choisissez ceux à afficher dans Share Manager. Les lecteurs eux-mêmes ne changent pas.
+es Elige cuáles mostrar en Share Manager. Las unidades en sí no cambian.
+
+Connected by your organisation or a script
+us Connected by your organization or a script
+nl Verbonden door je organisatie of een script
+de Verbunden durch Ihre Organisation oder ein Skript
+fr Connecté par votre organisation ou un script
+es Conectada por tu organización o un script
+
+If your organisation or a script connects a drive, the app can watch it and tell you what is wrong. It doesn't reconnect or remove it.
+us If your organization or a script connects a drive, the app can watch it and tell you what is wrong. It doesn't reconnect or remove it.
+nl Verbindt je organisatie of een script een schijf, dan kan de app hem bewaken en vertellen wat er mis is. De app verbindt hem niet opnieuw en verwijdert hem niet.
+de Wenn Ihre Organisation oder ein Skript ein Laufwerk verbindet, kann die App es überwachen und sagen, was los ist. Sie verbindet es nicht neu und entfernt es nicht.
+fr Si votre organisation ou un script connecte un lecteur, l'application peut le surveiller et dire ce qui ne va pas. Elle ne le reconnecte pas et ne le supprime pas.
+es Si tu organización o un script conecta una unidad, la aplicación puede vigilarla y decirte qué pasa. No la reconecta ni la quita.
+
+What should the app do with them?
+nl Wat moet de app ermee doen?
+de Was soll die App damit tun?
+fr Que doit en faire l'application ?
+es ¿Qué debe hacer la aplicación con ellas?
+
+Not now
+nl Niet nu
+de Nicht jetzt
+fr Pas maintenant
+es Ahora no
+
+No drives in this list yet
+nl Nog geen schijven in deze lijst
+de Noch keine Laufwerke in dieser Liste
+fr Aucun lecteur dans cette liste
+es Aún no hay unidades en esta lista
+
+Look at them
+nl Bekijken
+de Ansehen
+fr Les voir
+es Verlas
+
+Remove from this list
+nl Uit deze lijst halen
+de Aus der Liste entfernen
+fr Retirer de la liste
+es Quitar de esta lista
+
+This share is already connected as {0}:.
+nl Deze share is al verbonden als {0}:.
+de Diese Freigabe ist bereits als {0}: verbunden.
+fr Ce partage est déjà connecté comme {0}:.
+es Este recurso ya está conectado como {0}:.
+
+Remove it from this list and add it again.
+nl Haal hem uit deze lijst en voeg hem opnieuw toe.
+de Entfernen Sie es aus der Liste und fügen Sie es neu hinzu.
+fr Retirez-le de la liste et ajoutez-le à nouveau.
+es Quítala de esta lista y añádela otra vez.
+
+Check that you are on the right network or VPN.
+nl Controleer of je op het juiste netwerk of de VPN zit.
+de Prüfen Sie, ob Sie im richtigen Netzwerk oder VPN sind.
+fr Vérifiez que vous êtes sur le bon réseau ou VPN.
+es Comprueba que estás en la red o VPN correcta.
+
+Your organisation or a script connects this drive. Sign out of Windows and in again. If that doesn't help, ask your administrator.
+us Your organization or a script connects this drive. Sign out of Windows and in again. If that doesn't help, ask your administrator.
+nl Je organisatie of een script verbindt deze schijf. Meld je af bij Windows en weer aan. Helpt dat niet, vraag het dan aan je beheerder.
+de Ihre Organisation oder ein Skript verbindet dieses Laufwerk. Melden Sie sich bei Windows ab und wieder an. Hilft das nicht, fragen Sie Ihren Administrator.
+fr Votre organisation ou un script connecte ce lecteur. Fermez votre session Windows et rouvrez-la. Si cela n'aide pas, demandez à votre administrateur.
+es Tu organización o un script conecta esta unidad. Cierra la sesión de Windows y vuelve a entrar. Si no ayuda, pregunta a tu administrador.

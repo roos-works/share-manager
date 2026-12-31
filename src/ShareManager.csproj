@@ -11,7 +11,7 @@
     <RootNamespace>ShareManager</RootNamespace>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <ApplicationIcon>app.ico</ApplicationIcon>
-    <Version>0.9.0</Version>
+    <Version>0.9.1</Version>
     <!-- One exe, without the .NET runtime inside (needs the .NET 8 Desktop Runtime or newer) -->
     <RuntimeIdentifier>win-x64</RuntimeIdentifier>
     <SelfContained>false</SelfContained>

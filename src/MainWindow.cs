@@ -14,7 +14,7 @@ namespace ShareManager;
 /// <summary>The window. Every page is a method that builds it; changing the language simply builds it again.</summary>
 public sealed class MainWindow : Window
 {
-    public enum Page { Welcome, Drives, Find, Connect, Drive, Settings, Guide, Import, Report }
+    public enum Page { Welcome, Drives, Find, Connect, Drive, Settings, Guide, Import, Report, Existing }
 
     readonly App _app;
     readonly ScrollViewer _scroll = new() { VerticalScrollBarVisibility = ScrollBarVisibility.Auto, Focusable = false };
@@ -120,14 +120,14 @@ public sealed class MainWindow : Window
         _visit++;
         if (page != Page.Find) _scan?.Cancel();
         _side.Visibility = page == Page.Welcome ? Visibility.Collapsed : Visibility.Visible;
-        var section = page switch { Page.Drive or Page.Import => Page.Drives, Page.Connect => Page.Find, Page.Report => Page.Settings, _ => page };
+        var section = page switch { Page.Drive or Page.Import or Page.Existing => Page.Drives, Page.Connect => Page.Find, Page.Report => Page.Settings, _ => page };
         _going = true;
         foreach (RadioButton r in _nav.Children) r.IsChecked = r.DataContext is Page p && p == section;
         _going = false;
         Show(page switch
         {
             Page.Welcome => WelcomePage(), Page.Find => FindPage(), Page.Connect => ConnectPage(), Page.Drive => DrivePage(),
-            Page.Settings => SettingsPage(), Page.Guide => GuidePage(), Page.Import => ImportPage(), Page.Report => ReportPage(), _ => DrivesPage(),
+            Page.Settings => SettingsPage(), Page.Guide => GuidePage(), Page.Import => ImportPage(), Page.Report => ReportPage(), Page.Existing => ExistingPage(), _ => DrivesPage(),
         });
         _scroll.ScrollToTop();
     }
@@ -176,7 +176,7 @@ public sealed class MainWindow : Window
             S.Welcomed = true;
             _app.StartsWithWindows = start;
             Store.Save(S);
-            Go(Page.Drives);
+            Go(Others().Count > 0 ? Page.Existing : Page.Drives);
         }, true);
         go.HorizontalAlignment = HorizontalAlignment.Left;
         go.MinWidth = 180;
@@ -220,8 +220,9 @@ public sealed class MainWindow : Window
     FrameworkElement DrivesPage()
     {
         var states = W.States;
+        var others = Others();
         int need = states.Count(s => Doctor.NeedsUser(s.Problem)), bad = states.Count(s => s.Problem != Problem.None);
-        var sub = states.Count == 0 ? L.T("Nothing connected yet") : states.Any(s => s.Finding is null) ? L.T("Checking…")
+        var sub = states.Count == 0 ? (others.Count == 0 ? L.T("Nothing connected yet") : L.T("No drives in this list yet")) : states.Any(s => s.Finding is null) ? L.T("Checking…")
             : need > 0 ? L.F(need == 1 ? "{0} drive needs you" : "{0} drives need you", need)
             : bad > 0 ? L.F(bad == 1 ? "{0} drive isn't working" : "{0} drives aren't working", bad) : L.T("Everything is connected");
         var buttons = new List<UIElement> { Button(L.T("Import"), OnImport) };
@@ -236,16 +237,45 @@ public sealed class MainWindow : Window
         }
         foreach (var s in states) page.Children.Add(DriveRow(s).Gap(bottom: 10));
 
-        // Drives that were made without this app.
-        var known = S.Drives.Select(d => d.Path.ToLowerInvariant()).ToHashSet();
-        var others = Remembered().Where(d => !known.Contains(d.Path.ToLowerInvariant()) && S.Drives.All(x => x.Letter != d.Letter)).ToList();
         if (others.Count > 0)
-            page.Children.Add(Columns(12, (1, Quiet(L.F("Windows already has these network drives: {0}", string.Join(", ", others.Select(d => d.Letter + ":"))))),
-                (0, Button(L.T("Add to this list"), () => { S.Drives.AddRange(others); Store.Save(S); W.Sync(); Go(Page.Drives); _ = W.CheckAsync(W.States.Where(s => s.Finding is null), false); }))).Gap(top: 14));
+            page.Children.Add(Columns(12, (1, Text(L.F("Windows already has these network drives: {0}", string.Join(", ", others.Select(d => d.Letter + ":"))))), (0, Button(L.T("Look at them"), () => Go(Page.Existing)))).Gap(top: 14));
         return page;
     }
 
-    internal Func<List<Drive>> Remembered { get; set; } = WindowsNetwork.Remembered;
+    // ---- Drives that were there before this app ----
+
+    /// <summary>What is connected on this PC but not in the list. Tests replace it.</summary>
+    internal Func<List<Drive>> Existing { get; set; } = WindowsNetwork.Existing;
+
+    List<Drive> Others() => Existing().Where(d => S.Drives.All(x => x.Letter != d.Letter)).ToList();
+
+    FrameworkElement ExistingPage()
+    {
+        var found = Others();
+        var chosen = new HashSet<Drive>(found);
+        var mode = Mode.Watch;
+        var rows = new StackPanel();
+        foreach (var d in found)
+        {
+            var tick = Switch($"{d.Letter}:  {d.Name}", true, on => { if (on) chosen.Add(d); else chosen.Remove(d); });
+            rows.Children.Add(Card(Stack(Columns(12, (1, tick), (1, Quiet(d.Path))),
+                d.External ? Quiet(L.T("Connected by your organisation or a script")).Gap(48, 2, 0, 0) : null)).Gap(bottom: 8));
+        }
+        var add = Button(L.T("Add to this list"), () =>
+        {
+            var list = found.Where(chosen.Contains).ToList();
+            foreach (var d in list) d.Mode = mode;
+            S.Drives.AddRange(list);
+            Store.Save(S);
+            W.Sync();
+            Go(Page.Drives);
+            _ = W.CheckAsync(W.States.Where(s => s.Finding is null), false);
+        }, true);
+        return Stack(Title2(L.T("You already have these network drives"), L.T("Choose which ones to show in Share Manager. The drives themselves don't change.")), rows,
+            found.Any(d => d.External) ? Quiet(L.T("If your organisation or a script connects a drive, the app can watch it and tell you what is wrong. It doesn't reconnect or remove it.")).Gap(0, 4, 0, 0) : null,
+            Heading(L.T("What should the app do with them?")).Gap(0, 20, 0, 8), AfterChoice("Existing", mode, m => mode = m),
+            Wrap(8, add, Button(L.T("Not now"), () => Go(Page.Drives))).Gap(0, 24, -8, -8));
+    }
 
     FrameworkElement DriveRow(DriveState s)
     {
@@ -255,7 +285,7 @@ public sealed class MainWindow : Window
         if (!unknown) state.Children.Add(Icon(ok ? "IconOk" : "IconWarn", colour).Gap(right: 8));
         state.Children.Add(Text(unknown ? L.T("Checking…") : Doctor.Title(s.Problem), colour: colour, bold: true));
         bool watch = s.Drive.Mode == Mode.Watch;
-        var sub = ok ? (watch ? L.T("Keep watching") : L.T("Set up once")) : Doctor.NeedsUser(s.Problem) ? L.T("Needs you") : watch ? L.T("Tries again by itself") : L.T("Not watched");
+        var sub = ok ? (watch ? L.T("Keep watching") : s.Drive.External ? L.T("Not watched") : L.T("Set up once")) : Doctor.NeedsUser(s.Problem) ? L.T("Needs you") : watch ? (s.Drive.External ? L.T("Keep watching") : L.T("Tries again by itself")) : L.T("Not watched");
         var letter = Text(s.Drive.Letter + ":", "Heading", size: 24);
         letter.Width = 40; letter.VerticalAlignment = VerticalAlignment.Center;
         var path = Quiet(s.Drive.Path); path.TextTrimming = TextTrimming.CharacterEllipsis; path.TextWrapping = TextWrapping.NoWrap;
@@ -295,7 +325,7 @@ public sealed class MainWindow : Window
         {
             d.Name = Store.CleanName(name.Value, d.Path);
             Store.Save(S);
-            await Task.Run(() => Net.SetLabel(d.Letter, d.Path, d.Name));
+            if (!d.External) await Task.Run(() => Net.SetLabel(d.Letter, d.Path, d.Name));
             if (_page == Page.Drive && _letter == d.Letter) Go(Page.Drive);
         }
         save.Click += (_, _) => Rename();
@@ -303,7 +333,7 @@ public sealed class MainWindow : Window
         page.Children.Add(Heading(L.T("Name")));
         page.Children.Add(Columns(10, (1, name), (0, save)).Gap(bottom: 20));
 
-        if (S.Advanced || s.Problem == Problem.LetterTaken)
+        if (!d.External && (S.Advanced || s.Problem == Problem.LetterTaken))
         {
             var list = List(L.T("Drive letter"), FreeLetters(d.Letter).Select(l => (l, l + ":")), d.Letter, async l =>
             {
@@ -329,11 +359,20 @@ public sealed class MainWindow : Window
             page.Children.Add(note.Gap(0, -12, 0, 16));
         }
 
-        page.Children.Add(Heading(L.T("After connecting")));
-        page.Children.Add(AfterChoice("Mode", d.Mode, m => { d.Mode = m; Store.Save(S); W.Sync(); OnStates(); }).Gap(bottom: 24));
+        Action<Mode> setMode = m => { d.Mode = m; Store.Save(S); W.Sync(); OnStates(); };
+        if (d.External)
+        {
+            page.Children.Add(Switch(L.T("Keep watching"), d.Mode == Mode.Watch, on => setMode(on ? Mode.Watch : Mode.Once)));
+            page.Children.Add(Quiet(L.T("If your organisation or a script connects a drive, the app can watch it and tell you what is wrong. It doesn't reconnect or remove it.")).Gap(48, 2, 0, 24));
+        }
+        else
+        {
+            page.Children.Add(Heading(L.T("After connecting")));
+            page.Children.Add(AfterChoice("Mode", d.Mode, setMode).Gap(bottom: 24));
+        }
 
         var row = new StackPanel();
-        void Buttons() { row.Children.Clear(); row.Children.Add(Wrap(8, Button(L.T("Back"), () => Go(Page.Drives)), Button(L.T("Check now"), () => _ = CheckOne(s)), Button(L.T("Disconnect drive"), () => Ask(false)))); }
+        void Buttons() { row.Children.Clear(); row.Children.Add(Wrap(8, Button(L.T("Back"), () => Go(Page.Drives)), Button(L.T("Check now"), () => _ = CheckOne(s)), d.External ? Button(L.T("Remove from this list"), () => Remove(false)) : Button(L.T("Disconnect drive"), () => Ask(false)))); }
         void Ask(bool openFiles)
         {
             row.Children.Clear();
@@ -372,7 +411,7 @@ public sealed class MainWindow : Window
         var d = s.Drive;
         var content = Stack(Text(Doctor.Title(f.Problem), "Heading", "Warn"), Text(Doctor.Why(f, d)).Gap(top: 8), Text(Doctor.Advice(f, d, d.Mode == Mode.Watch), bold: true).Gap(top: 8));
         if (S.Advanced) content.Children.Add(Quiet(Technical(s, f)).Gap(top: 8));
-        if (Doctor.AsksPassword(f.Problem))
+        if (!d.External && Doctor.AsksPassword(f.Problem))
         {
             var user = new Field(L.T("User name"), Net.AccountName(d.Host), fill: "Bg");
             var password = new Field(L.T("Password"), secret: true, fill: "Bg");
@@ -386,7 +425,7 @@ public sealed class MainWindow : Window
                 go.Content = L.T("Connecting…");
                 string u = user.Value.Trim(), p = password.Value;
                 var same = W.States.Where(x => x.Drive.Host.Equals(d.Host, StringComparison.OrdinalIgnoreCase)).ToList();
-                var drop = same.Where(x => x == s || x.Problem != Problem.None && x.Problem != Problem.LetterTaken).Select(x => x.Drive.Letter).ToList();
+                var drop = same.Where(x => !x.Drive.External && (x == s || x.Problem != Problem.None && x.Problem != Problem.LetterTaken)).Select(x => x.Drive.Letter).ToList();
                 var r = await Task.Run(() => Watcher.Connect(Net, S, d, u, p, drop));
                 Store.Save(S);
                 go.IsEnabled = true;
@@ -445,7 +484,7 @@ public sealed class MainWindow : Window
     {
         var taken = S.Drives.Select(d => d.Letter).ToHashSet();
         try { foreach (var l in Environment.GetLogicalDrives()) taken.Add(l[..1]); } catch (IOException) { }
-        foreach (var d in Remembered()) taken.Add(d.Letter);
+        foreach (var d in Existing()) taken.Add(d.Letter);
         taken.Remove(own);
         return "FGHIJKLMNOPQRSTUVWXYZDE".Select(c => c.ToString()).Where(l => !taken.Contains(l)).ToList();
     }
@@ -587,9 +626,10 @@ public sealed class MainWindow : Window
         if (v.Shares is { } shares)
         {
             if (shares.Count == 0) p.Children.Add(Quiet(L.T("This device shares no folders.")).Gap(top: 6));
+            var others = Others();
             p.Children.Add(Wrap(8, shares.Select(name =>
             {
-                var has = S.Drives.FirstOrDefault(d => d.Path.Equals(Address.Join(v.Host, name), StringComparison.OrdinalIgnoreCase));
+                var has = S.Drives.Concat(others).FirstOrDefault(d => d.Path.Equals(Address.Join(v.Host, name), StringComparison.OrdinalIgnoreCase));
                 var b = new Button { Style = (Style)FindResource("Row"), Padding = new(14, 11, 14, 11), IsEnabled = has is null, Content = Text(has is null ? name : $"{name} ({has.Letter}:)") }.Colour(BackgroundProperty, "Bg");
                 AutomationProperties.SetName(b, name);
                 b.Click += (_, _) => Fill(v.Host, name, v);
@@ -601,7 +641,9 @@ public sealed class MainWindow : Window
         var about = new Drive { Path = Address.Join(v.Host, "x") };
         if (Doctor.AsksPassword(f.Problem))
         {
-            p.Children.Add(Quiet(v.Password.Length > 0 ? L.T("Still rejected. Check the user name, capitals and Caps Lock.") : L.T("Sign in to see which shares you can use.")).Gap(0, 6, 0, 10));
+            bool guest = f.Problem == Problem.GuestBlocked;
+            if (guest) p.Children.Add(Text(Doctor.Title(f.Problem), colour: "Warn", bold: true).Gap(top: 6));
+            p.Children.Add(Quiet(guest ? Doctor.Why(f, about) + " " + Doctor.Advice(f, about, false) : v.Password.Length > 0 ? L.T("Still rejected. Check the user name, capitals and Caps Lock.") : L.T("Sign in to see which shares you can use.")).Gap(0, 6, 0, 10));
             var user = new Field(L.T("User name"), v.User, fill: "Bg");
             var password = new Field(L.T("Password"), secret: true, fill: "Bg");
             void Go2() { if (user.Value.Trim().Length == 0 || password.Value.Length == 0) return; v.User = user.Value.Trim(); v.Password = password.Value; LoadShares(v); }
@@ -636,6 +678,8 @@ public sealed class MainWindow : Window
         var page = Stack(Title2(L.T("Connect a share"), d.Path));
         if (d.Letter.Length == 0) { page.Children.Add(Text(L.T("All drive letters are in use. Disconnect a drive first."), colour: "Warn")); return page; }
 
+        if (S.Drives.Concat(Others()).FirstOrDefault(x => x.Path.Equals(d.Path, StringComparison.OrdinalIgnoreCase)) is { } already)
+            page.Children.Add(Text(L.F("This share is already connected as {0}:.", already.Letter), colour: "Warn").Gap(bottom: 16));
         var name = new Field(L.T("Name"), d.Name, max: 60);
         name.Edited += () => d.Name = name.Value;
         page.Children.Add(Heading(L.T("Name")));
@@ -678,7 +722,7 @@ public sealed class MainWindow : Window
 
         if (_failed is { } bad)
         {
-            var words = Stack(Text(Doctor.Title(bad.Problem), "Heading", "Warn", size: 16), Text(Doctor.Why(bad, d)).Gap(top: 6), Text(Doctor.AsksPassword(bad.Problem) ? L.T("Fill in the user name and password above.") : Doctor.Advice(bad, d, false), bold: true).Gap(top: 6));
+            var words = Stack(Text(Doctor.Title(bad.Problem), "Heading", "Warn", size: 16), Text(Doctor.Why(bad, d)).Gap(top: 6), Text(Doctor.AsksPassword(bad.Problem) && bad.Problem != Problem.GuestBlocked ? L.T("Fill in the user name and password above.") : Doctor.Advice(bad, d, false), bold: true).Gap(top: 6));
             if (S.Advanced && bad.Code != 0) words.Children.Add(Quiet(L.F("Windows error {0}: {1}", bad.Code, WindowsNetwork.Message(bad.Code))).Gap(top: 6));
             page.Children.Add(Card(words, "Warn").Gap(top: 20));
         }

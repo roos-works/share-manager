@@ -47,7 +47,7 @@ public sealed class Watcher
     /// <summary>How far the check of several drives is, for the bar at the top. Null when there is nothing to show.</summary>
     public (int Done, int Total)? Progress => _run is { } r ? (r.Count(s => !s.Checking), r.Count) : null;
     /// <summary>The bar stays full for a moment, otherwise a quick check is only a flash.</summary>
-    public TimeSpan Linger { get; set; } = TimeSpan.FromMilliseconds(700);
+    public TimeSpan Linger { get; set; } = TimeSpan.FromMilliseconds(1200);
 
     /// <summary>A check the user should see, unlike the rounds that run by themselves.</summary>
     public async Task CheckVisiblyAsync(IEnumerable<DriveState> which, bool connect)

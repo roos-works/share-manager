@@ -31,7 +31,7 @@ function Push-Item($n) {
     if ($e.TryGetCurrentPattern([Windows.Automation.InvokePattern]::Pattern, [ref]$p)) { $p.Invoke() } else { $e.GetCurrentPattern([Windows.Automation.SelectionItemPattern]::Pattern).Select() }
     Start-Sleep -Milliseconds 300
 }
-function Close-Window { @(Get-Window)[0].GetCurrentPattern([Windows.Automation.WindowPattern]::Pattern).Close(); Start-Sleep 2 }
+function Close-Window { @(Wait-For { Get-Window })[0].GetCurrentPattern([Windows.Automation.WindowPattern]::Pattern).Close(); Start-Sleep 2 }
 function Get-Run { (Get-ItemProperty "$reg\Run" -ErrorAction SilentlyContinue).$name }
 function Get-Entry { Get-ItemProperty "$reg\Uninstall\$name" -ErrorAction SilentlyContinue }
 function Save-Settings($extra) { "{$extra`"Language`":`"en`",`"Drives`":[{`"Letter`":`"V`",`"Name`":`"Test`",`"Path`":`"\\\\localhost\\C`$`",`"Mode`":`"Watch`",`"External`":true}]}" | Out-File "$data\settings.json" -Encoding ascii }   # External: is never really connected

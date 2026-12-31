@@ -96,33 +96,27 @@ public sealed class MainWindow : Window
         g.Children.Add(_side);
         _scroll.Margin = new(0, 36, 0, 0);
         Grid.SetColumn(_scroll, 1); g.Children.Add(_scroll);
-        Grid.SetColumn(_progress, 1); g.Children.Add(_progress);
-        ShowProgress();
         Grid.SetColumn(buttons, 1); g.Children.Add(buttons);
         Content = g;
         Language = System.Windows.Markup.XmlLanguage.GetLanguage(L.Culture.IetfLanguageTag);
     }
 
-    /// <summary>The bar at the top, next to the window buttons. It has its own place, so the page doesn't move.</summary>
-    readonly Grid _progress = new() { Height = 24, Margin = new(32, 7, 110, 0), VerticalAlignment = VerticalAlignment.Top, IsHitTestVisible = false, Visibility = Visibility.Collapsed };
+    /// <summary>One bar for all pages, so it keeps gliding when a page is built again.</summary>
+    readonly BusyBar _busy = new();
 
-    void ShowProgress()
+    /// <summary>Puts the bar in a new page.</summary>
+    BusyBar Busy()
     {
-        var (part, text) = _scanPart is { } p ? (p, L.F("Scanning your network… {0}%", (int)(p * 100)))
-            : W.Progress is { } c ? (c.Done / (double)c.Total, L.F("Checking your drives… {0} of {1}", c.Done, c.Total)) : (-1, "");
-        _progress.Visibility = part < 0 ? Visibility.Collapsed : Visibility.Visible;
-        _progress.Children.Clear();
-        _progress.ColumnDefinitions.Clear();
-        if (part < 0) return;
-        _progress.ColumnDefinitions.Add(new() { Width = new(part, GridUnitType.Star) });
-        _progress.ColumnDefinitions.Add(new() { Width = new(1 - part, GridUnitType.Star) });
-        var back = new Border().Colour(Border.BackgroundProperty, "Bar");
-        var words = Text(text, colour: "OnBar", bold: true, size: 13).Gap(left: 12);
-        words.VerticalAlignment = VerticalAlignment.Center;
-        Grid.SetColumnSpan(back, 2); Grid.SetColumnSpan(words, 2);
-        _progress.Children.Add(back);
-        _progress.Children.Add(new Border().Colour(Border.BackgroundProperty, "Accent"));
-        _progress.Children.Add(words);
+        (_busy.Parent as Panel)?.Children.Remove(_busy);
+        return _busy;
+    }
+
+    void ShowProgress() => ShowProgress(false);
+    void ShowProgress(bool atOnce)
+    {
+        if (_page == Page.Find && _scanPart is { } p) _busy.Show(p, L.T("Scanning your network…"), (int)(p * 100) + "%", atOnce);
+        else if (_page == Page.Drives && W.Progress is { } c) _busy.Show(c.Done / (double)c.Total, L.T("Checking your drives…"), L.F("{0} of {1}", c.Done, c.Total), atOnce);
+        else _busy.Hide(atOnce);
     }
 
     /// <summary>The trace pattern from the style book.</summary>
@@ -154,6 +148,7 @@ public sealed class MainWindow : Window
             Page.Welcome => WelcomePage(), Page.Find => FindPage(), Page.Connect => ConnectPage(), Page.Drive => DrivePage(),
             Page.Settings => SettingsPage(), Page.Guide => GuidePage(), Page.Import => ImportPage(), Page.Report => ReportPage(), Page.Existing => ExistingPage(), Page.Setup => SetupPage(), _ => DrivesPage(),
         });
+        ShowProgress(true);
         _scroll.ScrollToTop();
     }
 
@@ -298,7 +293,7 @@ public sealed class MainWindow : Window
             : bad > 0 ? L.F(bad == 1 ? "{0} drive isn't working" : "{0} drives aren't working", bad) : L.T("Everything is connected");
         var buttons = new List<UIElement> { Button(L.T("Import"), OnImport) };
         if (states.Count > 0) { buttons.Add(Button(L.T("Export"), OnExport)); buttons.Add(Button(L.T("Add a drive"), () => Go(Page.Find), true)); }
-        var page = Stack(Title2(L.T("My drives"), sub, buttons.ToArray()));
+        var page = Stack(Title2(L.T("My drives"), sub, buttons.ToArray()), Busy());
         if (App.IsElevated) page.Children.Add(Card(Text(L.T("The app runs as administrator. Drives you connect now may not show up in Explorer. Close the app and start it normally."), colour: "Warn"), "Warn").Gap(bottom: 10));
         if (states.Count == 0)
         {
@@ -691,7 +686,7 @@ public sealed class MainWindow : Window
             foreach (FrameworkElement c in ((WrapPanel)extra).Children) c.VerticalAlignment = VerticalAlignment.Center;
         }
         return Stack(Title2(L.T("Find shares"), L.T("A share is a folder on another computer or NAS that you can open from this PC.")),
-            Columns(10, (0, scan), (1, typed), (0, Button(L.T("Open"), Open))), extra, error, hint, list.Gap(top: 16));
+            Columns(10, (0, scan), (1, typed), (0, Button(L.T("Open"), Open))), extra, error, hint, new Border { Height = 16 }, Busy(), list);
     }
 
     internal Func<string> OwnRange { get; set; } = Scanner.OwnRange;

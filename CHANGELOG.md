@@ -1,5 +1,9 @@
 # What's new
 
+## 0.10.3
+
+- A bigger, clearer progress bar below the buttons, with a light that runs along it while the app is busy.
+
 ## 0.10.2
 
 - You can choose the drive letter in simple mode too. The app suggests the last free letter, starting at Z.

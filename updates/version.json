@@ -1,19 +1,13 @@
 {
-    "version":  "0.10.2",
-    "file":  "Roos-Works-Share-Manager-0.10.2.exe",
-    "sha256":  "248188980f57b4ab92de968638cb8cb137d0b9b61f09fe93d0680170a57520af",
+    "version":  "0.10.3",
+    "file":  "Roos-Works-Share-Manager-0.10.3.exe",
+    "sha256":  "0003578680e945d8c66c5ec56a33dc7cd1d2173dffd0338697228448b61dfec0",
     "notes":  [
-                  "You can choose the drive letter in simple mode too. The app suggests the last free letter, starting at Z.",
-                  "A bar at the top shows how far a scan or a check of all your drives is.",
-                  "Find shares: names stand out in pink, and IP addresses are only shown in advanced mode or when a device has no name.",
-                  "The guide has numbered chapters, all below each other, with buttons at the top to jump to them."
+                  "A bigger, clearer progress bar below the buttons, with a light that runs along it while the app is busy."
               ],
     "notesByLanguage":  {
                             "en":  [
-                                       "You can choose the drive letter in simple mode too. The app suggests the last free letter, starting at Z.",
-                                       "A bar at the top shows how far a scan or a check of all your drives is.",
-                                       "Find shares: names stand out in pink, and IP addresses are only shown in advanced mode or when a device has no name.",
-                                       "The guide has numbered chapters, all below each other, with buttons at the top to jump to them."
+                                       "A bigger, clearer progress bar below the buttons, with a light that runs along it while the app is busy."
                                    ]
                         }
 }

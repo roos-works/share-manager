@@ -71,7 +71,7 @@ static partial class SelfTest
 
     public static async Task<int> RunAsync(App app, string file)
     {
-        Store.IsTestRun = true;
+        Store.IsTestRun = true; BusyBar.Moving = false;
         Store.Folder = Path.Combine(Path.GetTempPath(), "sharemanager-test-" + Environment.ProcessId);
         L.Set("en");
         try { Addresses(); Reasons(); await Watching(); await ExternalDrives(); Background(app); Connecting(); Files(); Online(); Translations(); app.IsExiting = true; Theme.Apply(true); await Names(app); await Pages(app); }
@@ -426,7 +426,7 @@ static partial class SelfTest
 
     public static async Task<int> RenderAsync(App app, string folder)
     {
-        Store.IsTestRun = true;
+        Store.IsTestRun = true; BusyBar.Moving = false;
         Store.Folder = Path.Combine(Path.GetTempPath(), "sharemanager-test-" + Environment.ProcessId);
         Directory.CreateDirectory(folder);
         app.IsExiting = true;

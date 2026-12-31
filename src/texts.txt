@@ -1,0 +1,1669 @@
+Connected
+nl Verbonden
+de Verbunden
+fr Connecté
+es Conectado
+
+This PC is offline
+nl Deze pc is offline
+de Dieser PC ist offline
+fr Ce PC est hors ligne
+es Este PC está sin conexión
+
+Server name not found
+nl Servernaam niet gevonden
+de Servername nicht gefunden
+fr Nom du serveur introuvable
+es Nombre no encontrado
+
+Server doesn't answer
+nl Server antwoordt niet
+de Server antwortet nicht
+fr Le serveur ne répond pas
+es El servidor no responde
+
+File sharing is off
+nl Bestandsdeling staat uit
+de Dateifreigabe ist aus
+fr Partage de fichiers inactif
+es Uso compartido desactivado
+
+Sign-in needed
+nl Aanmelden nodig
+de Anmeldung nötig
+fr Connexion requise
+es Hay que iniciar sesión
+
+Password rejected
+nl Wachtwoord geweigerd
+de Kennwort abgelehnt
+fr Mot de passe refusé
+es Contraseña rechazada
+
+Password expired
+nl Wachtwoord verlopen
+de Kennwort abgelaufen
+fr Mot de passe expiré
+es Contraseña caducada
+
+Account locked
+nl Account vergrendeld
+de Konto gesperrt
+fr Compte verrouillé
+es Cuenta bloqueada
+
+Account turned off
+nl Account uitgeschakeld
+de Konto deaktiviert
+fr Compte désactivé
+es Cuenta desactivada
+
+Sign-in not allowed
+nl Aanmelden niet toegestaan
+de Anmeldung nicht erlaubt
+fr Connexion non autorisée
+es Acceso no permitido
+
+Sign-in server not found
+nl Aanmeldserver niet gevonden
+de Anmeldeserver nicht da
+fr Serveur d'accès introuvable
+es Servidor de acceso ausente
+
+No permission
+nl Geen toegang
+de Keine Berechtigung
+fr Pas d'autorisation
+es Sin permiso
+
+Share is gone
+nl Share bestaat niet meer
+de Freigabe ist weg
+fr Partage disparu
+es El recurso ya no existe
+
+Two accounts at once
+nl Twee accounts tegelijk
+de Zwei Konten zugleich
+fr Deux comptes à la fois
+es Dos cuentas a la vez
+
+Guest access blocked
+nl Gasttoegang geblokkeerd
+de Gastzugriff blockiert
+fr Accès invité bloqué
+es Acceso invitado bloqueado
+
+Device is too old
+nl Apparaat is te oud
+de Gerät ist zu alt
+fr Appareil trop ancien
+es Dispositivo muy antiguo
+
+Connection not secure
+nl Verbinding niet veilig
+de Verbindung nicht sicher
+fr Connexion non sécurisée
+es Conexión no segura
+
+Clock is wrong
+nl Klok staat verkeerd
+de Uhr geht falsch
+fr Horloge mal réglée
+es Reloj incorrecto
+
+Share is full
+nl Share is vol
+de Freigabe ist voll
+fr Partage plein
+es Recurso lleno
+
+Drive letter in use
+nl Schijfletter in gebruik
+de Buchstabe belegt
+fr Lettre déjà utilisée
+es Letra en uso
+
+Not connected
+nl Niet verbonden
+de Nicht verbunden
+fr Non connecté
+es No conectado
+
+Connection dropped
+nl Verbinding verbroken
+de Verbindung abgebrochen
+fr Connexion interrompue
+es Conexión interrumpida
+
+Server is very slow
+nl Server is erg traag
+de Server ist sehr langsam
+fr Serveur très lent
+es Servidor muy lento
+
+Unknown problem
+nl Onbekend probleem
+de Unbekanntes Problem
+fr Problème inconnu
+es Problema desconocido
+
+Everything works.
+nl Alles werkt.
+de Alles funktioniert.
+fr Tout fonctionne.
+es Todo funciona.
+
+This PC has no network connection, so none of your shares can be reached.
+nl Deze pc heeft geen netwerkverbinding, dus geen van je shares is bereikbaar.
+de Dieser PC hat keine Netzwerkverbindung, daher ist keine Ihrer Freigaben erreichbar.
+fr Ce PC n'a pas de connexion réseau, aucun de vos partages n'est donc accessible.
+es Este PC no tiene conexión de red, así que no se puede llegar a ninguno de tus recursos.
+
+Your network doesn't know a device called {0}. The name may have changed, or you are on a different network than usual.
+nl Je netwerk kent geen apparaat met de naam {0}. Misschien is de naam veranderd, of zit je op een ander netwerk dan normaal.
+de Ihr Netzwerk kennt kein Gerät mit dem Namen {0}. Vielleicht wurde der Name geändert, oder Sie sind in einem anderen Netzwerk als sonst.
+fr Votre réseau ne connaît aucun appareil nommé {0}. Le nom a peut-être changé, ou vous êtes sur un autre réseau que d'habitude.
+es Tu red no conoce ningún dispositivo llamado {0}. Puede que el nombre haya cambiado o que estés en una red distinta de la habitual.
+
+{0} doesn't answer. It is on another network, so you may need a VPN connection first.
+nl {0} antwoordt niet. Hij staat in een ander netwerk, dus misschien heb je eerst een VPN-verbinding nodig.
+de {0} antwortet nicht. Das Gerät ist in einem anderen Netzwerk, vielleicht brauchen Sie zuerst eine VPN-Verbindung.
+fr {0} ne répond pas. Il se trouve sur un autre réseau, vous avez peut-être besoin d'une connexion VPN.
+es {0} no responde. Está en otra red, así que quizá necesites antes una conexión VPN.
+
+{0} doesn't answer at all. It is probably turned off or not connected to the network.
+nl {0} antwoordt helemaal niet. Waarschijnlijk staat hij uit of is hij niet met het netwerk verbonden.
+de {0} antwortet überhaupt nicht. Wahrscheinlich ist das Gerät ausgeschaltet oder nicht mit dem Netzwerk verbunden.
+fr {0} ne répond pas du tout. Il est probablement éteint ou n'est pas connecté au réseau.
+es {0} no responde en absoluto. Probablemente esté apagado o sin conexión a la red.
+
+{0} is on, but its file sharing doesn't answer. Sharing may be turned off, or a firewall blocks it.
+nl {0} staat aan, maar de bestandsdeling antwoordt niet. Misschien staat delen uit, of houdt een firewall het tegen.
+de {0} ist an, aber die Dateifreigabe antwortet nicht. Vielleicht ist sie ausgeschaltet oder eine Firewall blockiert sie.
+fr {0} est allumé, mais son partage de fichiers ne répond pas. Il est peut-être désactivé ou bloqué par un pare-feu.
+es {0} está encendido, pero su uso compartido no responde. Puede estar desactivado o bloqueado por un cortafuegos.
+
+{0} wants a user name and password before it opens this share.
+nl {0} wil een gebruikersnaam en wachtwoord voordat deze share opengaat.
+de {0} verlangt einen Benutzernamen und ein Kennwort, bevor diese Freigabe geöffnet wird.
+fr {0} demande un nom d'utilisateur et un mot de passe avant d'ouvrir ce partage.
+es {0} pide un nombre de usuario y una contraseña antes de abrir este recurso.
+
+{0} is online, but doesn't accept the user name or password. The password was probably changed.
+nl {0} is online, maar accepteert de gebruikersnaam of het wachtwoord niet. Waarschijnlijk is het wachtwoord veranderd.
+de {0} ist online, akzeptiert aber Benutzername oder Kennwort nicht. Wahrscheinlich wurde das Kennwort geändert.
+fr {0} est en ligne, mais refuse le nom d'utilisateur ou le mot de passe. Le mot de passe a probablement été modifié.
+es {0} está en línea, pero no acepta el nombre de usuario o la contraseña. Probablemente se cambió la contraseña.
+
+The password of your account on {0} is too old and must be changed.
+nl Het wachtwoord van je account op {0} is te oud en moet veranderd worden.
+de Das Kennwort Ihres Kontos auf {0} ist zu alt und muss geändert werden.
+fr Le mot de passe de votre compte sur {0} est trop ancien et doit être changé.
+es La contraseña de tu cuenta en {0} es demasiado antigua y hay que cambiarla.
+
+Your account on {0} is locked, usually after too many wrong passwords.
+nl Je account op {0} is vergrendeld, meestal na te veel verkeerde wachtwoorden.
+de Ihr Konto auf {0} ist gesperrt, meist nach zu vielen falschen Kennwörtern.
+fr Votre compte sur {0} est verrouillé, généralement après trop de mots de passe erronés.
+es Tu cuenta en {0} está bloqueada, normalmente por demasiadas contraseñas incorrectas.
+
+Your account on {0} is turned off or has expired.
+nl Je account op {0} is uitgeschakeld of verlopen.
+de Ihr Konto auf {0} ist deaktiviert oder abgelaufen.
+fr Votre compte sur {0} est désactivé ou a expiré.
+es Tu cuenta en {0} está desactivada o ha caducado.
+
+{0} knows your account, but doesn't let it sign in here. Often the account has no password, or may only be used at certain times.
+nl {0} kent je account, maar laat het hier niet aanmelden. Vaak heeft het account geen wachtwoord, of mag het alleen op bepaalde tijden gebruikt worden.
+de {0} kennt Ihr Konto, erlaubt die Anmeldung hier aber nicht. Oft hat das Konto kein Kennwort oder darf nur zu bestimmten Zeiten benutzt werden.
+fr {0} connaît votre compte, mais ne l'autorise pas à se connecter ici. Souvent, le compte n'a pas de mot de passe ou n'est utilisable qu'à certaines heures.
+es {0} conoce tu cuenta, pero no le permite iniciar sesión aquí. A menudo la cuenta no tiene contraseña o solo puede usarse a ciertas horas.
+
+The server that checks your work account can't be reached. This is common when you are not at the office.
+nl De server die je werkaccount controleert, is niet bereikbaar. Dat komt vaak voor als je niet op kantoor bent.
+de Der Server, der Ihr Arbeitskonto prüft, ist nicht erreichbar. Das kommt oft vor, wenn Sie nicht im Büro sind.
+fr Le serveur qui vérifie votre compte professionnel est inaccessible. C'est fréquent quand vous n'êtes pas au bureau.
+es No se puede llegar al servidor que comprueba tu cuenta de trabajo. Es habitual cuando no estás en la oficina.
+
+You are signed in to {0}, but your account may not open this share.
+nl Je bent aangemeld bij {0}, maar je account mag deze share niet openen.
+de Sie sind bei {0} angemeldet, aber Ihr Konto darf diese Freigabe nicht öffnen.
+fr Vous êtes connecté à {0}, mais votre compte n'a pas le droit d'ouvrir ce partage.
+es Has iniciado sesión en {0}, pero tu cuenta no puede abrir este recurso.
+
+{0} works, but this share is no longer there. It may have been renamed or removed.
+nl {0} werkt, maar deze share is er niet meer. Misschien heeft hij een andere naam gekregen of is hij verwijderd.
+de {0} funktioniert, aber diese Freigabe gibt es nicht mehr. Vielleicht wurde sie umbenannt oder entfernt.
+fr {0} fonctionne, mais ce partage n'existe plus. Il a peut-être été renommé ou supprimé.
+es {0} funciona, pero este recurso ya no está. Puede que lo hayan renombrado o eliminado.
+
+This PC is already signed in to {0} with another account. Windows allows only one account per server at a time.
+nl Deze pc is al bij {0} aangemeld met een ander account. Windows staat maar één account per server tegelijk toe.
+de Dieser PC ist bereits mit einem anderen Konto bei {0} angemeldet. Windows erlaubt nur ein Konto pro Server gleichzeitig.
+fr Ce PC est déjà connecté à {0} avec un autre compte. Windows n'autorise qu'un seul compte par serveur à la fois.
+es Este PC ya ha iniciado sesión en {0} con otra cuenta. Windows solo permite una cuenta por servidor a la vez.
+
+{0} lets everyone in without a password. Windows blocks that, because anyone on the network could read or change the files.
+nl {0} laat iedereen binnen zonder wachtwoord. Windows houdt dat tegen, omdat iedereen op het netwerk de bestanden zou kunnen lezen of veranderen.
+de {0} lässt jeden ohne Kennwort hinein. Windows blockiert das, weil jeder im Netzwerk die Dateien lesen oder ändern könnte.
+fr {0} laisse entrer tout le monde sans mot de passe. Windows bloque cela, car n'importe qui sur le réseau pourrait lire ou modifier les fichiers.
+es {0} deja entrar a cualquiera sin contraseña. Windows lo bloquea, porque cualquiera en la red podría leer o cambiar los archivos.
+
+{0} only speaks an old version of file sharing (SMB 1) that Windows blocks because it isn't safe.
+nl {0} kent alleen een oude versie van bestandsdeling (SMB 1), die Windows tegenhoudt omdat hij niet veilig is.
+de {0} beherrscht nur eine alte Version der Dateifreigabe (SMB 1), die Windows blockiert, weil sie nicht sicher ist.
+fr {0} ne connaît qu'une ancienne version du partage de fichiers (SMB 1), que Windows bloque car elle n'est pas sûre.
+es {0} solo admite una versión antigua del uso compartido (SMB 1) que Windows bloquea porque no es segura.
+
+{0} can't prove that nobody changes the data on the way (SMB signing). Windows requires that.
+nl {0} kan niet bewijzen dat niemand onderweg de gegevens verandert (SMB-ondertekening). Windows eist dat.
+de {0} kann nicht nachweisen, dass niemand die Daten unterwegs verändert (SMB-Signatur). Windows verlangt das.
+fr {0} ne peut pas prouver que personne ne modifie les données en route (signature SMB). Windows l'exige.
+es {0} no puede demostrar que nadie cambia los datos por el camino (firma SMB). Windows lo exige.
+
+The clock of this PC and the clock of {0} differ too much, so signing in fails.
+nl De klok van deze pc en die van {0} verschillen te veel, daardoor mislukt het aanmelden.
+de Die Uhr dieses PCs und die von {0} weichen zu stark voneinander ab, daher schlägt die Anmeldung fehl.
+fr L'horloge de ce PC et celle de {0} sont trop décalées, la connexion échoue donc.
+es El reloj de este PC y el de {0} difieren demasiado, por eso falla el inicio de sesión.
+
+The share works, but there is almost no space left on {0}. Saving files will fail.
+nl De share werkt, maar er is bijna geen ruimte meer op {0}. Bestanden opslaan zal mislukken.
+de Die Freigabe funktioniert, aber auf {0} ist fast kein Platz mehr. Speichern wird fehlschlagen.
+fr Le partage fonctionne, mais il n'y a presque plus de place sur {0}. L'enregistrement de fichiers échouera.
+es El recurso funciona, pero casi no queda espacio en {0}. No se podrán guardar archivos.
+
+{0}: is already used for {1}.
+nl {0}: is al in gebruik voor {1}.
+de {0}: wird bereits für {1} benutzt.
+fr {0}: est déjà utilisé pour {1}.
+es {0}: ya se usa para {1}.
+
+{0}: is already used by another disk, for example a USB stick.
+nl {0}: is al in gebruik door een andere schijf, bijvoorbeeld een USB-stick.
+de {0}: wird bereits von einem anderen Laufwerk benutzt, zum Beispiel einem USB-Stick.
+fr {0}: est déjà utilisé par un autre disque, par exemple une clé USB.
+es {0}: ya lo usa otro disco, por ejemplo una memoria USB.
+
+The share works, but {0}: is not connected on this PC.
+nl De share werkt, maar {0}: is niet verbonden op deze pc.
+de Die Freigabe funktioniert, aber {0}: ist auf diesem PC nicht verbunden.
+fr Le partage fonctionne, mais {0}: n'est pas connecté sur ce PC.
+es El recurso funciona, pero {0}: no está conectado en este PC.
+
+{0} answers, but breaks off the connection. It may be starting up, very busy, or the network is unstable.
+nl {0} antwoordt, maar verbreekt de verbinding. Misschien start hij net op, is hij erg druk, of is het netwerk niet stabiel.
+de {0} antwortet, bricht aber die Verbindung ab. Vielleicht startet das Gerät gerade, ist stark ausgelastet oder das Netzwerk ist instabil.
+fr {0} répond, mais coupe la connexion. Il démarre peut-être, est très occupé, ou le réseau est instable.
+es {0} responde, pero corta la conexión. Puede que esté arrancando, muy ocupado o que la red sea inestable.
+
+{0} answers, but opening the share takes too long. The server or the network is probably very busy.
+nl {0} antwoordt, maar de share openen duurt te lang. Waarschijnlijk is de server of het netwerk erg druk.
+de {0} antwortet, aber das Öffnen der Freigabe dauert zu lange. Wahrscheinlich ist der Server oder das Netzwerk stark ausgelastet.
+fr {0} répond, mais l'ouverture du partage prend trop de temps. Le serveur ou le réseau est probablement très occupé.
+es {0} responde, pero tarda demasiado en abrir el recurso. Probablemente el servidor o la red estén muy ocupados.
+
+Windows can't open the share and gives error {0}: {1}
+nl Windows kan de share niet openen en geeft fout {0}: {1}
+de Windows kann die Freigabe nicht öffnen und meldet Fehler {0}: {1}
+fr Windows ne peut pas ouvrir le partage et indique l'erreur {0} : {1}
+es Windows no puede abrir el recurso y da el error {0}: {1}
+
+Check the Wi-Fi or the network cable.
+nl Controleer de wifi of de netwerkkabel.
+de Prüfen Sie das WLAN oder das Netzwerkkabel.
+fr Vérifiez le Wi-Fi ou le câble réseau.
+es Comprueba la wifi o el cable de red.
+
+Check that you are on the right network or VPN. If the server got a new name, disconnect this drive and add it again.
+nl Controleer of je op het juiste netwerk of de VPN zit. Heeft de server een nieuwe naam, verbreek deze schijf dan en voeg hem opnieuw toe.
+de Prüfen Sie, ob Sie im richtigen Netzwerk oder VPN sind. Hat der Server einen neuen Namen, trennen Sie dieses Laufwerk und fügen Sie es neu hinzu.
+fr Vérifiez que vous êtes sur le bon réseau ou VPN. Si le serveur a un nouveau nom, déconnectez ce lecteur et ajoutez-le à nouveau.
+es Comprueba que estás en la red o VPN correcta. Si el servidor tiene un nombre nuevo, desconecta esta unidad y añádela otra vez.
+
+Start your VPN and try again.
+nl Start je VPN en probeer het opnieuw.
+de Starten Sie Ihr VPN und versuchen Sie es erneut.
+fr Démarrez votre VPN et réessayez.
+es Inicia tu VPN e inténtalo de nuevo.
+
+Check that it is turned on. Restarting it often helps.
+nl Controleer of hij aanstaat. Opnieuw opstarten helpt vaak.
+de Prüfen Sie, ob das Gerät eingeschaltet ist. Ein Neustart hilft oft.
+fr Vérifiez qu'il est allumé. Un redémarrage aide souvent.
+es Comprueba que está encendido. Reiniciarlo suele ayudar.
+
+Wait a few minutes if the device just started. Otherwise turn file sharing on at that device, or ask its administrator.
+nl Wacht een paar minuten als het apparaat net gestart is. Zet anders bestandsdeling aan op dat apparaat, of vraag het aan de beheerder.
+de Warten Sie einige Minuten, wenn das Gerät gerade gestartet ist. Schalten Sie sonst dort die Dateifreigabe ein oder fragen Sie den Administrator.
+fr Attendez quelques minutes si l'appareil vient de démarrer. Sinon, activez-y le partage de fichiers ou demandez à son administrateur.
+es Espera unos minutos si el dispositivo acaba de arrancar. Si no, activa en él el uso compartido o pídeselo a su administrador.
+
+Type the current password here.
+nl Typ hier het huidige wachtwoord.
+de Geben Sie hier das aktuelle Kennwort ein.
+fr Saisissez ici le mot de passe actuel.
+es Escribe aquí la contraseña actual.
+
+Change your password first, then type the new one here.
+nl Verander eerst je wachtwoord en typ daarna hier het nieuwe.
+de Ändern Sie zuerst Ihr Kennwort und geben Sie dann hier das neue ein.
+fr Changez d'abord votre mot de passe, puis saisissez le nouveau ici.
+es Cambia primero tu contraseña y escribe aquí la nueva.
+
+Wait half an hour or ask the administrator to unlock it. The app doesn't try again by itself, so it isn't locked for longer.
+nl Wacht een half uur of vraag de beheerder om het te ontgrendelen. De app probeert het niet zelf opnieuw, zodat het niet langer vergrendeld blijft.
+de Warten Sie eine halbe Stunde oder bitten Sie den Administrator, es zu entsperren. Die App versucht es nicht selbst erneut, damit die Sperre nicht länger dauert.
+fr Attendez une demi-heure ou demandez à l'administrateur de le déverrouiller. L'application ne réessaie pas d'elle-même, pour ne pas prolonger le verrouillage.
+es Espera media hora o pide al administrador que la desbloquee. La aplicación no lo reintenta sola, para no alargar el bloqueo.
+
+Ask the administrator of the server to change this.
+nl Vraag de beheerder van de server om dit aan te passen.
+de Bitten Sie den Administrator des Servers, das zu ändern.
+fr Demandez à l'administrateur du serveur de modifier cela.
+es Pide al administrador del servidor que lo cambie.
+
+Ask what the new name is, then disconnect this drive and add it again.
+nl Vraag wat de nieuwe naam is, verbreek daarna deze schijf en voeg hem opnieuw toe.
+de Fragen Sie nach dem neuen Namen, trennen Sie dann dieses Laufwerk und fügen Sie es neu hinzu.
+fr Demandez le nouveau nom, puis déconnectez ce lecteur et ajoutez-le à nouveau.
+es Pregunta cuál es el nombre nuevo, desconecta esta unidad y añádela otra vez.
+
+Disconnect the other drives to this server, or sign out of Windows and in again.
+nl Verbreek de andere schijven naar deze server, of meld je af bij Windows en weer aan.
+de Trennen Sie die anderen Laufwerke zu diesem Server, oder melden Sie sich bei Windows ab und wieder an.
+fr Déconnectez les autres lecteurs de ce serveur, ou fermez votre session Windows et rouvrez-la.
+es Desconecta las otras unidades de este servidor, o cierra la sesión de Windows y vuelve a entrar.
+
+Create a user account with a password on the device and sign in with that.
+nl Maak op het apparaat een gebruikersaccount met wachtwoord en meld je daarmee aan.
+de Legen Sie auf dem Gerät ein Benutzerkonto mit Kennwort an und melden Sie sich damit an.
+fr Créez sur l'appareil un compte utilisateur avec mot de passe et connectez-vous avec celui-ci.
+es Crea en el dispositivo una cuenta de usuario con contraseña e inicia sesión con ella.
+
+Look for an update of the device, or turn on SMB 2 or newer in its settings. If that isn't possible, replace it.
+nl Zoek een update voor het apparaat, of zet SMB 2 of nieuwer aan in de instellingen. Kan dat niet, vervang het dan.
+de Suchen Sie ein Update für das Gerät oder schalten Sie dort SMB 2 oder neuer ein. Geht das nicht, ersetzen Sie es.
+fr Cherchez une mise à jour de l'appareil, ou activez SMB 2 ou plus récent dans ses réglages. Si c'est impossible, remplacez-le.
+es Busca una actualización del dispositivo o activa SMB 2 o posterior en sus ajustes. Si no es posible, sustitúyelo.
+
+Look for an update of the device, or turn on SMB signing in its settings.
+nl Zoek een update voor het apparaat, of zet SMB-ondertekening aan in de instellingen.
+de Suchen Sie ein Update für das Gerät oder schalten Sie dort die SMB-Signatur ein.
+fr Cherchez une mise à jour de l'appareil, ou activez la signature SMB dans ses réglages.
+es Busca una actualización del dispositivo o activa la firma SMB en sus ajustes.
+
+Set the date and time of both devices to automatic.
+nl Zet de datum en tijd van beide apparaten op automatisch.
+de Stellen Sie Datum und Uhrzeit beider Geräte auf automatisch.
+fr Réglez la date et l'heure des deux appareils sur automatique.
+es Pon la fecha y la hora de ambos dispositivos en automático.
+
+Delete files you no longer need, or ask for more space.
+nl Verwijder bestanden die je niet meer nodig hebt, of vraag om meer ruimte.
+de Löschen Sie nicht mehr benötigte Dateien oder bitten Sie um mehr Platz.
+fr Supprimez les fichiers inutiles ou demandez plus d'espace.
+es Borra archivos que ya no necesites o pide más espacio.
+
+Choose another letter for this share, or free the letter.
+nl Kies een andere letter voor deze share, of maak de letter vrij.
+de Wählen Sie einen anderen Buchstaben für diese Freigabe oder geben Sie den Buchstaben frei.
+fr Choisissez une autre lettre pour ce partage, ou libérez la lettre.
+es Elige otra letra para este recurso o libera la letra.
+
+Press Try again to connect it.
+nl Klik op Opnieuw proberen om hem te verbinden.
+de Klicken Sie auf Erneut versuchen, um es zu verbinden.
+fr Cliquez sur Réessayer pour le connecter.
+es Pulsa Reintentar para conectarla.
+
+The app keeps trying by itself.
+nl De app blijft het zelf proberen.
+de Die App versucht es von selbst weiter.
+fr L'application continue d'essayer d'elle-même.
+es La aplicación sigue intentándolo sola.
+
+Wait a few minutes and try again.
+nl Wacht een paar minuten en probeer het opnieuw.
+de Warten Sie einige Minuten und versuchen Sie es erneut.
+fr Attendez quelques minutes et réessayez.
+es Espera unos minutos e inténtalo de nuevo.
+
+Try again. If it stays, give this error number to your administrator.
+nl Probeer het opnieuw. Blijft het, geef dit foutnummer dan door aan je beheerder.
+de Versuchen Sie es erneut. Bleibt der Fehler, geben Sie die Fehlernummer an Ihren Administrator weiter.
+fr Réessayez. Si cela persiste, transmettez ce numéro d'erreur à votre administrateur.
+es Inténtalo de nuevo. Si sigue igual, da este número de error a tu administrador.
+
+Working again
+nl Werkt weer
+de Funktioniert wieder
+fr Fonctionne à nouveau
+es Vuelve a funcionar
+
+everything is connected
+nl alles is verbonden
+de alles ist verbunden
+fr tout est connecté
+es todo está conectado
+
+{0} not working
+nl {0} werkt niet
+de {0} ohne Funktion
+fr {0} en panne
+es {0} sin funcionar
+
+Open Share Manager
+nl Share Manager openen
+de Share Manager öffnen
+fr Ouvrir Share Manager
+es Abrir Share Manager
+
+Check all drives now
+nl Alle schijven nu controleren
+de Alle Laufwerke jetzt prüfen
+fr Vérifier tous les lecteurs
+es Comprobar todas las unidades
+
+Exit (stops watching)
+nl Afsluiten (stopt met bewaken)
+de Beenden (stoppt Überwachung)
+fr Quitter (arrête la surveillance)
+es Salir (deja de vigilar)
+
+Still watching your drives
+nl Je schijven worden nog bewaakt
+de Laufwerke werden weiter überwacht
+fr Vos lecteurs restent surveillés
+es Tus unidades siguen vigiladas
+
+Share Manager stays here, next to the clock. Click the icon to open it.
+nl Share Manager blijft hier, naast de klok. Klik op het pictogram om hem te openen.
+de Share Manager bleibt hier neben der Uhr. Klicken Sie auf das Symbol, um ihn zu öffnen.
+fr Share Manager reste ici, à côté de l'horloge. Cliquez sur l'icône pour l'ouvrir.
+es Share Manager se queda aquí, junto al reloj. Haz clic en el icono para abrirlo.
+
+My drives
+nl Mijn schijven
+de Meine Laufwerke
+fr Mes lecteurs
+es Mis unidades
+
+Find shares
+nl Shares zoeken
+de Freigaben suchen
+fr Trouver des partages
+es Buscar recursos
+
+Settings
+nl Instellingen
+de Einstellungen
+fr Paramètres
+es Ajustes
+
+Guide
+nl Handleiding
+de Anleitung
+fr Guide
+es Guía
+
+Minimise
+us Minimize
+nl Minimaliseren
+de Minimieren
+fr Réduire
+es Minimizar
+
+Close
+nl Sluiten
+de Schließen
+fr Fermer
+es Cerrar
+
+Start
+nl Beginnen
+de Los geht's
+fr Commencer
+es Empezar
+
+Welcome to Share Manager
+nl Welkom bij Share Manager
+de Willkommen bei Share Manager
+fr Bienvenue dans Share Manager
+es Te damos la bienvenida a Share Manager
+
+Connects shared folders on your network as drives, and tells you what is wrong when one stops working.
+nl Verbindt gedeelde mappen in je netwerk als schijven, en vertelt wat er mis is als er een niet meer werkt.
+de Verbindet freigegebene Ordner in Ihrem Netzwerk als Laufwerke und sagt Ihnen, was los ist, wenn eines nicht mehr funktioniert.
+fr Connecte les dossiers partagés de votre réseau comme lecteurs et vous dit ce qui ne va pas quand l'un d'eux ne fonctionne plus.
+es Conecta las carpetas compartidas de tu red como unidades y te dice qué pasa cuando una deja de funcionar.
+
+Language
+nl Taal
+de Sprache
+fr Langue
+es Idioma
+
+How do you want to use it?
+nl Hoe wil je de app gebruiken?
+de Wie möchten Sie die App benutzen?
+fr Comment voulez-vous l'utiliser ?
+es ¿Cómo quieres usarla?
+
+You can change this later under Settings.
+nl Je kunt dit later veranderen bij Instellingen.
+de Sie können das später unter Einstellungen ändern.
+fr Vous pourrez changer cela plus tard dans Paramètres.
+es Puedes cambiarlo más tarde en Ajustes.
+
+Start with Windows, so drives are watched from the start
+nl Met Windows starten, zodat schijven meteen bewaakt worden
+de Mit Windows starten, damit Laufwerke von Anfang an überwacht werden
+fr Démarrer avec Windows, pour surveiller les lecteurs dès le début
+es Iniciar con Windows, para vigilar las unidades desde el principio
+
+Same as Windows ({0})
+nl Zelfde als Windows ({0})
+de Wie Windows ({0})
+fr Comme Windows ({0})
+es Igual que Windows ({0})
+
+Simple
+nl Eenvoudig
+de Einfach
+fr Simple
+es Sencillo
+
+Only what you need, in plain words. The app chooses the rest.
+nl Alleen wat je nodig hebt, in gewone taal. De app kiest de rest.
+de Nur was Sie brauchen, in einfachen Worten. Den Rest wählt die App.
+fr Juste l'essentiel, en mots simples. L'application choisit le reste.
+es Solo lo necesario, en palabras sencillas. La aplicación elige el resto.
+
+Advanced
+nl Geavanceerd
+de Erweitert
+fr Avancé
+es Avanzado
+
+Also drive letters, scan range, hidden shares, each check and error numbers.
+nl Ook schijfletters, scanbereik, verborgen shares, elke controle en foutnummers.
+de Auch Laufwerksbuchstaben, Suchbereich, versteckte Freigaben, jede Prüfung und Fehlernummern.
+fr Aussi les lettres, la plage d'analyse, les partages cachés, chaque contrôle et les numéros d'erreur.
+es También letras de unidad, rango de búsqueda, recursos ocultos, cada comprobación y números de error.
+
+Nothing connected yet
+nl Nog niets verbonden
+de Noch nichts verbunden
+fr Rien de connecté pour l'instant
+es Aún no hay nada conectado
+
+Checking…
+nl Controleren…
+de Wird geprüft…
+fr Vérification…
+es Comprobando…
+
+{0} drive needs you
+nl {0} schijf heeft je nodig
+de {0} Laufwerk braucht Sie
+fr {0} lecteur a besoin de vous
+es {0} unidad te necesita
+
+{0} drives need you
+nl {0} schijven hebben je nodig
+de {0} Laufwerke brauchen Sie
+fr {0} lecteurs ont besoin de vous
+es {0} unidades te necesitan
+
+{0} drive isn't working
+nl {0} schijf werkt niet
+de {0} Laufwerk funktioniert nicht
+fr {0} lecteur ne fonctionne pas
+es {0} unidad no funciona
+
+{0} drives aren't working
+nl {0} schijven werken niet
+de {0} Laufwerke funktionieren nicht
+fr {0} lecteurs ne fonctionnent pas
+es {0} unidades no funcionan
+
+Everything is connected
+nl Alles is verbonden
+de Alles ist verbunden
+fr Tout est connecté
+es Todo está conectado
+
+Import
+nl Importeren
+de Importieren
+fr Importer
+es Importar
+
+Export
+nl Exporteren
+de Exportieren
+fr Exporter
+es Exportar
+
+Add a drive
+nl Schijf toevoegen
+de Laufwerk hinzufügen
+fr Ajouter un lecteur
+es Añadir unidad
+
+The app runs as administrator. Drives you connect now may not show up in Explorer. Close the app and start it normally.
+nl De app draait als administrator. Schijven die je nu verbindt, zie je misschien niet in Verkenner. Sluit de app en start hem gewoon.
+de Die App läuft als Administrator. Laufwerke, die Sie jetzt verbinden, erscheinen vielleicht nicht im Explorer. Schließen Sie die App und starten Sie sie normal.
+fr L'application est lancée en tant qu'administrateur. Les lecteurs connectés maintenant peuvent ne pas apparaître dans l'Explorateur. Fermez-la et lancez-la normalement.
+es La aplicación se ejecuta como administrador. Las unidades que conectes ahora quizá no aparezcan en el Explorador. Ciérrala e iníciala normalmente.
+
+Add your first drive
+nl Voeg je eerste schijf toe
+de Fügen Sie Ihr erstes Laufwerk hinzu
+fr Ajoutez votre premier lecteur
+es Añade tu primera unidad
+
+Look for shared folders on your network, or type the address if you know it.
+nl Zoek naar gedeelde mappen in je netwerk, of typ het adres als je dat weet.
+de Suchen Sie freigegebene Ordner in Ihrem Netzwerk oder geben Sie die Adresse ein, wenn Sie sie kennen.
+fr Cherchez les dossiers partagés de votre réseau, ou saisissez l'adresse si vous la connaissez.
+es Busca carpetas compartidas en tu red o escribe la dirección si la conoces.
+
+Windows already has these network drives: {0}
+nl Windows heeft deze netwerkschijven al: {0}
+de Windows hat bereits diese Netzlaufwerke: {0}
+fr Windows a déjà ces lecteurs réseau : {0}
+es Windows ya tiene estas unidades de red: {0}
+
+Add to this list
+nl Aan deze lijst toevoegen
+de Zur Liste hinzufügen
+fr Ajouter à cette liste
+es Añadir a esta lista
+
+Keep watching
+nl Blijven bewaken
+de Weiter überwachen
+fr Surveiller
+es Seguir vigilando
+
+Set up once
+nl Eenmalig instellen
+de Einmalig einrichten
+fr Configurer une fois
+es Configurar una vez
+
+Needs you
+nl Heeft je nodig
+de Braucht Sie
+fr A besoin de vous
+es Te necesita
+
+Tries again by itself
+nl Probeert het zelf opnieuw
+de Versucht es selbst erneut
+fr Réessaie automatiquement
+es Lo reintenta sola
+
+Not watched
+nl Niet bewaakt
+de Nicht überwacht
+fr Non surveillé
+es Sin vigilar
+
+Open folder
+nl Map openen
+de Ordner öffnen
+fr Ouvrir le dossier
+es Abrir carpeta
+
+Name
+nl Naam
+de Name
+fr Nom
+es Nombre
+
+Save name
+nl Naam opslaan
+de Namen speichern
+fr Enregistrer le nom
+es Guardar nombre
+
+Drive letter
+nl Schijfletter
+de Laufwerksbuchstabe
+fr Lettre de lecteur
+es Letra de unidad
+
+Files on this drive are still open. Close them first.
+nl Er zijn nog bestanden op deze schijf open. Sluit ze eerst.
+de Auf diesem Laufwerk sind noch Dateien geöffnet. Schließen Sie sie zuerst.
+fr Des fichiers de ce lecteur sont encore ouverts. Fermez-les d'abord.
+es Aún hay archivos abiertos en esta unidad. Ciérralos primero.
+
+After connecting
+nl Na het verbinden
+de Nach dem Verbinden
+fr Après la connexion
+es Después de conectar
+
+Back
+nl Terug
+de Zurück
+fr Retour
+es Volver
+
+Check now
+nl Nu controleren
+de Jetzt prüfen
+fr Vérifier maintenant
+es Comprobar ahora
+
+Disconnect drive
+nl Schijf verbreken
+de Laufwerk trennen
+fr Déconnecter le lecteur
+es Desconectar unidad
+
+Files on this drive are still open. Changes you didn't save will be lost if you go on.
+nl Er zijn nog bestanden op deze schijf open. Als je doorgaat, raak je wijzigingen kwijt die niet zijn opgeslagen.
+de Auf diesem Laufwerk sind noch Dateien geöffnet. Wenn Sie fortfahren, gehen nicht gespeicherte Änderungen verloren.
+fr Des fichiers de ce lecteur sont encore ouverts. Si vous continuez, les modifications non enregistrées seront perdues.
+es Aún hay archivos abiertos en esta unidad. Si continúas, perderás los cambios sin guardar.
+
+Disconnect {0}: from this PC? The files stay on the server.
+nl {0}: verbreken op deze pc? De bestanden blijven op de server staan.
+de {0}: von diesem PC trennen? Die Dateien bleiben auf dem Server.
+fr Déconnecter {0}: de ce PC ? Les fichiers restent sur le serveur.
+es ¿Desconectar {0}: de este PC? Los archivos se quedan en el servidor.
+
+Disconnect anyway
+nl Toch verbreken
+de Trotzdem trennen
+fr Déconnecter quand même
+es Desconectar igualmente
+
+Disconnect
+nl Verbreken
+de Trennen
+fr Déconnecter
+es Desconectar
+
+Keep it
+nl Behouden
+de Behalten
+fr Garder
+es Conservar
+
+User name
+nl Gebruikersnaam
+de Benutzername
+fr Nom d'utilisateur
+es Nombre de usuario
+
+Password
+nl Wachtwoord
+de Kennwort
+fr Mot de passe
+es Contraseña
+
+Type the user name and the password.
+nl Typ de gebruikersnaam en het wachtwoord.
+de Geben Sie Benutzername und Kennwort ein.
+fr Saisissez le nom d'utilisateur et le mot de passe.
+es Escribe el nombre de usuario y la contraseña.
+
+Connecting…
+nl Verbinden…
+de Wird verbunden…
+fr Connexion…
+es Conectando…
+
+Sign in
+nl Aanmelden
+de Anmelden
+fr Se connecter
+es Iniciar sesión
+
+Still rejected. Check the user name, capitals and Caps Lock.
+nl Nog steeds geweigerd. Controleer de gebruikersnaam, hoofdletters en Caps Lock.
+de Immer noch abgelehnt. Prüfen Sie Benutzername, Großschreibung und Feststelltaste.
+fr Toujours refusé. Vérifiez le nom d'utilisateur, les majuscules et Verr. Maj.
+es Sigue rechazado. Comprueba el nombre de usuario, las mayúsculas y Bloq Mayús.
+
+Try again
+nl Opnieuw proberen
+de Erneut versuchen
+fr Réessayer
+es Reintentar
+
+Technical:
+nl Technisch:
+de Technisch:
+fr Technique :
+es Técnico:
+
+Windows error {0}: {1}
+nl Windows-fout {0}: {1}
+de Windows-Fehler {0}: {1}
+fr Erreur Windows {0} : {1}
+es Error de Windows {0}: {1}
+
+since {0}
+nl sinds {0}
+de seit {0}
+fr depuis {0}
+es desde {0}
+
+last worked {0}
+nl werkte voor het laatst {0}
+de funktionierte zuletzt {0}
+fr fonctionnait le {0}
+es funcionó por última vez {0}
+
+Checks
+nl Controles
+de Prüfungen
+fr Contrôles
+es Comprobaciones
+
+This PC has a network connection
+nl Deze pc heeft een netwerkverbinding
+de Dieser PC hat eine Netzwerkverbindung
+fr Ce PC a une connexion réseau
+es Este PC tiene conexión de red
+
+Server name is found
+nl Servernaam is gevonden
+de Servername wird gefunden
+fr Le nom du serveur est trouvé
+es Se encuentra el nombre del servidor
+
+Server answers on port 445 (SMB)
+nl Server antwoordt op poort 445 (SMB)
+de Server antwortet auf Port 445 (SMB)
+fr Le serveur répond sur le port 445 (SMB)
+es El servidor responde en el puerto 445 (SMB)
+
+Share opens with this account
+nl Share gaat open met dit account
+de Freigabe öffnet sich mit diesem Konto
+fr Le partage s'ouvre avec ce compte
+es El recurso se abre con esta cuenta
+
+Drive letter is connected
+nl Schijfletter is verbonden
+de Laufwerksbuchstabe ist verbunden
+fr La lettre de lecteur est connectée
+es La letra de unidad está conectada
+
+Not checked
+nl Niet gecontroleerd
+de Nicht geprüft
+fr Non vérifié
+es Sin comprobar
+
+Reconnects by itself and tells you what is wrong when it can't.
+nl Verbindt zelf opnieuw en vertelt wat er mis is als dat niet lukt.
+de Verbindet sich selbst neu und sagt Ihnen, was los ist, wenn das nicht geht.
+fr Se reconnecte tout seul et vous dit ce qui ne va pas s'il n'y arrive pas.
+es Se reconecta sola y te dice qué pasa cuando no puede.
+
+Windows remembers the drive. This app doesn't have to run.
+nl Windows onthoudt de schijf. Deze app hoeft niet te draaien.
+de Windows merkt sich das Laufwerk. Diese App muss nicht laufen.
+fr Windows retient le lecteur. Cette application n'a pas besoin de tourner.
+es Windows recuerda la unidad. Esta aplicación no tiene que estar abierta.
+
+A scan looks for devices on your own network that share files. On a company network, ask the administrator first: security software can notice it.
+nl Een scan zoekt apparaten in je eigen netwerk die bestanden delen. Vraag het op een bedrijfsnetwerk eerst aan de beheerder: beveiligingssoftware kan het opmerken.
+de Die Suche findet Geräte in Ihrem eigenen Netzwerk, die Dateien freigeben. Fragen Sie in einem Firmennetz zuerst den Administrator: Sicherheitssoftware kann die Suche bemerken.
+fr L'analyse cherche sur votre réseau les appareils qui partagent des fichiers. Sur un réseau d'entreprise, demandez d'abord à l'administrateur : un logiciel de sécurité peut la remarquer.
+es La búsqueda localiza en tu propia red dispositivos que comparten archivos. En una red de empresa, pregunta antes al administrador: el software de seguridad puede detectarla.
+
+or type the address, like \\server\share
+nl of typ het adres, zoals \\server\share
+de oder Adresse eingeben, z. B. \\server\share
+fr ou saisissez l'adresse, p. ex. \\serveur\partage
+es o escribe la dirección, como \\servidor\recurso
+
+Type a range like 192.168.1.0/24. The number at the end can be 22 to 30.
+nl Typ een bereik zoals 192.168.1.0/24. Het getal aan het eind mag 22 tot en met 30 zijn.
+de Geben Sie einen Bereich wie 192.168.1.0/24 ein. Die Zahl am Ende darf 22 bis 30 sein.
+fr Saisissez une plage comme 192.168.1.0/24. Le nombre final peut aller de 22 à 30.
+es Escribe un rango como 192.168.1.0/24. El número final puede ir de 22 a 30.
+
+Stop
+nl Stoppen
+de Stoppen
+fr Arrêter
+es Parar
+
+Scanning…
+nl Scannen…
+de Suche läuft…
+fr Analyse…
+es Buscando…
+
+Scan again
+nl Opnieuw scannen
+de Erneut suchen
+fr Relancer l'analyse
+es Buscar de nuevo
+
+Scan my network
+nl Mijn netwerk scannen
+de Mein Netzwerk durchsuchen
+fr Analyser mon réseau
+es Buscar en mi red
+
+No devices found that share files. If you know the address, type it above.
+nl Geen apparaten gevonden die bestanden delen. Weet je het adres, typ het dan hierboven.
+de Keine Geräte gefunden, die Dateien freigeben. Wenn Sie die Adresse kennen, geben Sie sie oben ein.
+fr Aucun appareil partageant des fichiers n'a été trouvé. Si vous connaissez l'adresse, saisissez-la ci-dessus.
+es No se han encontrado dispositivos que compartan archivos. Si conoces la dirección, escríbela arriba.
+
+Type an address like \\server\share, or only the name of the server.
+nl Typ een adres zoals \\server\share, of alleen de naam van de server.
+de Geben Sie eine Adresse wie \\server\share ein oder nur den Namen des Servers.
+fr Saisissez une adresse comme \\serveur\partage, ou seulement le nom du serveur.
+es Escribe una dirección como \\servidor\recurso o solo el nombre del servidor.
+
+Scan range
+nl Scanbereik
+de Suchbereich
+fr Plage d'analyse
+es Rango de búsqueda
+
+Also show hidden shares (ending in $)
+nl Ook verborgen shares tonen (eindigen op $)
+de Auch versteckte Freigaben zeigen (enden auf $)
+fr Afficher aussi les partages cachés (finissant par $)
+es Mostrar también recursos ocultos (terminan en $)
+
+A share is a folder on another computer or NAS that you can open from this PC.
+nl Een share is een map op een andere computer of NAS die je vanaf deze pc kunt openen.
+de Eine Freigabe ist ein Ordner auf einem anderen Computer oder NAS, den Sie von diesem PC öffnen können.
+fr Un partage est un dossier d'un autre ordinateur ou NAS que vous pouvez ouvrir depuis ce PC.
+es Un recurso compartido es una carpeta de otro ordenador o NAS que puedes abrir desde este PC.
+
+Open
+nl Openen
+de Öffnen
+fr Ouvrir
+es Abrir
+
+Asking for the shares…
+nl Shares opvragen…
+de Freigaben werden abgefragt…
+fr Demande des partages…
+es Pidiendo los recursos…
+
+This device shares no folders.
+nl Dit apparaat deelt geen mappen.
+de Dieses Gerät gibt keine Ordner frei.
+fr Cet appareil ne partage aucun dossier.
+es Este dispositivo no comparte carpetas.
+
+Sign in to see which shares you can use.
+nl Meld je aan om te zien welke shares je kunt gebruiken.
+de Melden Sie sich an, um zu sehen, welche Freigaben Sie nutzen können.
+fr Connectez-vous pour voir les partages que vous pouvez utiliser.
+es Inicia sesión para ver qué recursos puedes usar.
+
+Show shares
+nl Shares tonen
+de Freigaben zeigen
+fr Voir les partages
+es Ver recursos
+
+Connect a share
+nl Share verbinden
+de Freigabe verbinden
+fr Connecter un partage
+es Conectar un recurso
+
+All drive letters are in use. Disconnect a drive first.
+nl Alle schijfletters zijn in gebruik. Verbreek eerst een schijf.
+de Alle Laufwerksbuchstaben sind belegt. Trennen Sie zuerst ein Laufwerk.
+fr Toutes les lettres de lecteur sont utilisées. Déconnectez d'abord un lecteur.
+es Todas las letras de unidad están en uso. Desconecta antes una unidad.
+
+This is how the drive is called in Explorer.
+nl Zo heet de schijf in Verkenner.
+de So heißt das Laufwerk im Explorer.
+fr C'est le nom du lecteur dans l'Explorateur.
+es Así se llama la unidad en el Explorador.
+
+This is how the drive is called in Explorer. It gets the letter {0}:.
+nl Zo heet de schijf in Verkenner. Hij krijgt de letter {0}:.
+de So heißt das Laufwerk im Explorer. Es bekommt den Buchstaben {0}:.
+fr C'est le nom du lecteur dans l'Explorateur. Il reçoit la lettre {0}:.
+es Así se llama la unidad en el Explorador. Recibe la letra {0}:.
+
+Connect as {0}:
+nl Verbinden als {0}:
+de Verbinden als {0}:
+fr Connecter comme {0}:
+es Conectar como {0}:
+
+Windows keeps the password in its own safe place, Credential Manager. This app doesn't store it.
+nl Windows bewaart het wachtwoord op een eigen veilige plek, Referentiebeheer. Deze app slaat het niet op.
+de Windows bewahrt das Kennwort an einem eigenen sicheren Ort auf, der Anmeldeinformationsverwaltung. Diese App speichert es nicht.
+fr Windows garde le mot de passe dans son propre coffre, le Gestionnaire d'identification. Cette application ne l'enregistre pas.
+es Windows guarda la contraseña en su propio lugar seguro, el Administrador de credenciales. Esta aplicación no la guarda.
+
+Uses the account you already have on {0}. Windows allows only one account per server at a time.
+nl Gebruikt het account dat je al hebt op {0}. Windows staat maar één account per server tegelijk toe.
+de Verwendet das Konto, das Sie bereits auf {0} haben. Windows erlaubt nur ein Konto pro Server gleichzeitig.
+fr Utilise le compte que vous avez déjà sur {0}. Windows n'autorise qu'un seul compte par serveur à la fois.
+es Usa la cuenta que ya tienes en {0}. Windows solo permite una cuenta por servidor a la vez.
+
+My Windows account
+nl Mijn Windows-account
+de Mein Windows-Konto
+fr Mon compte Windows
+es Mi cuenta de Windows
+
+Another account
+nl Ander account
+de Anderes Konto
+fr Un autre compte
+es Otra cuenta
+
+Fill in the user name and password above.
+nl Vul hierboven de gebruikersnaam en het wachtwoord in.
+de Geben Sie oben Benutzername und Kennwort ein.
+fr Remplissez le nom d'utilisateur et le mot de passe ci-dessus.
+es Rellena arriba el nombre de usuario y la contraseña.
+
+Connect
+nl Verbinden
+de Verbinden
+fr Connecter
+es Conectar
+
+Export finished
+nl Exporteren gelukt
+de Export abgeschlossen
+fr Exportation terminée
+es Exportación terminada
+
+The file holds the names, letters and addresses of your drives. It holds no user names or passwords.
+nl Het bestand bevat de namen, letters en adressen van je schijven. Er staan geen gebruikersnamen of wachtwoorden in.
+de Die Datei enthält Namen, Buchstaben und Adressen Ihrer Laufwerke. Sie enthält keine Benutzernamen oder Kennwörter.
+fr Le fichier contient les noms, lettres et adresses de vos lecteurs. Il ne contient ni nom d'utilisateur ni mot de passe.
+es El archivo contiene los nombres, letras y direcciones de tus unidades. No contiene nombres de usuario ni contraseñas.
+
+Export failed
+nl Exporteren mislukt
+de Export fehlgeschlagen
+fr Échec de l'exportation
+es Error al exportar
+
+Import failed
+nl Importeren mislukt
+de Import fehlgeschlagen
+fr Échec de l'importation
+es Error al importar
+
+This file holds no shares from Share Manager.
+nl Dit bestand bevat geen shares van Share Manager.
+de Diese Datei enthält keine Freigaben von Share Manager.
+fr Ce fichier ne contient aucun partage de Share Manager.
+es Este archivo no contiene recursos de Share Manager.
+
+already in your list
+nl staat al in je lijst
+de schon in Ihrer Liste
+fr déjà dans votre liste
+es ya está en tu lista
+
+no free drive letter
+nl geen vrije schijfletter
+de kein Buchstabe frei
+fr aucune lettre libre
+es ninguna letra libre
+
+{0}: is in use here
+nl {0}: is hier in gebruik
+de {0}: ist hier belegt
+fr {0}: est utilisé ici
+es {0}: está en uso aquí
+
+Connect these drives
+nl Deze schijven verbinden
+de Diese Laufwerke verbinden
+fr Connecter ces lecteurs
+es Conectar estas unidades
+
+Choose which drives to connect. Only go on when you know these servers and trust the person who gave you the file.
+nl Kies welke schijven je wilt verbinden. Ga alleen door als je deze servers kent en degene vertrouwt van wie je het bestand kreeg.
+de Wählen Sie, welche Laufwerke verbunden werden. Fahren Sie nur fort, wenn Sie diese Server kennen und der Person vertrauen, von der die Datei stammt.
+fr Choisissez les lecteurs à connecter. Ne continuez que si vous connaissez ces serveurs et faites confiance à la personne qui vous a donné le fichier.
+es Elige qué unidades conectar. Continúa solo si conoces estos servidores y confías en quien te dio el archivo.
+
+Changes are saved right away.
+nl Wijzigingen worden meteen opgeslagen.
+de Änderungen werden sofort gespeichert.
+fr Les modifications sont enregistrées aussitôt.
+es Los cambios se guardan al momento.
+
+Simple or advanced
+nl Eenvoudig of geavanceerd
+de Einfach oder erweitert
+fr Simple ou avancé
+es Sencillo o avanzado
+
+Start with Windows
+nl Met Windows starten
+de Mit Windows starten
+fr Démarrer avec Windows
+es Iniciar con Windows
+
+Needed to watch your drives after a restart.
+nl Nodig om je schijven te bewaken na opnieuw opstarten.
+de Nötig, um Ihre Laufwerke nach einem Neustart zu überwachen.
+fr Nécessaire pour surveiller vos lecteurs après un redémarrage.
+es Necesario para vigilar tus unidades después de reiniciar.
+
+Reconnect by itself
+nl Zelf opnieuw verbinden
+de Selbst neu verbinden
+fr Se reconnecter automatiquement
+es Reconectar automáticamente
+
+After sleep, a VPN connection or a restart of the server.
+nl Na slaapstand, een VPN-verbinding of een herstart van de server.
+de Nach dem Standby, einer VPN-Verbindung oder einem Neustart des Servers.
+fr Après une mise en veille, une connexion VPN ou un redémarrage du serveur.
+es Tras la suspensión, una conexión VPN o un reinicio del servidor.
+
+Check every
+nl Controleren elke
+de Prüfen alle
+fr Vérifier toutes les
+es Comprobar cada
+
+30 seconds
+nl 30 seconden
+de 30 Sekunden
+fr 30 secondes
+es 30 segundos
+
+1 minute
+nl 1 minuut
+de 1 Minute
+fr 1 minute
+es 1 minuto
+
+5 minutes
+nl 5 minuten
+de 5 Minuten
+fr 5 minutes
+es 5 minutos
+
+15 minutes
+nl 15 minuten
+de 15 Minuten
+fr 15 minutes
+es 15 minutos
+
+Tell me when a server is away for
+nl Meld het als een server weg is gedurende
+de Melden, wenn ein Server weg ist seit
+fr M'avertir si un serveur est absent depuis
+es Avisarme si un servidor falta durante
+
+Problems that need you, like a rejected password, are always told right away.
+nl Problemen waar jij iets aan moet doen, zoals een geweigerd wachtwoord, worden altijd meteen gemeld.
+de Probleme, die Sie lösen müssen, wie ein abgelehntes Kennwort, werden immer sofort gemeldet.
+fr Les problèmes qui ont besoin de vous, comme un mot de passe refusé, sont toujours signalés aussitôt.
+es Los problemas que te necesitan, como una contraseña rechazada, se avisan siempre al momento.
+
+Watching
+nl Bewaken
+de Überwachung
+fr Surveillance
+es Vigilancia
+
+Open the log
+nl Logboek openen
+de Protokoll öffnen
+fr Ouvrir le journal
+es Abrir el registro
+
+Log
+nl Logboek
+de Protokoll
+fr Journal
+es Registro
+
+Each time a drive stops or starts working, with the reason.
+nl Elke keer dat een schijf stopt of weer gaat werken, met de reden.
+de Jedes Mal, wenn ein Laufwerk ausfällt oder wieder funktioniert, mit dem Grund.
+fr Chaque fois qu'un lecteur cesse de fonctionner ou reprend, avec la raison.
+es Cada vez que una unidad deja de funcionar o vuelve a hacerlo, con el motivo.
+
+About
+nl Over
+de Über
+fr À propos
+es Acerca de
+
+What this app does
+nl Wat deze app doet
+de Was diese App macht
+fr Ce que fait cette application
+es Qué hace esta aplicación
+
+Companies and homes often keep files on a server or NAS. A folder that is made available there is called a share. This app gives such a share its own drive letter and name, so you find it in Explorer like any other disk.
+nl Bedrijven en gezinnen bewaren bestanden vaak op een server of NAS. Een map die daar beschikbaar is gemaakt, heet een share. Deze app geeft zo'n share een eigen schijfletter en naam, zodat je hem in Verkenner vindt zoals elke andere schijf.
+de Firmen und Haushalte bewahren Dateien oft auf einem Server oder NAS auf. Ein dort bereitgestellter Ordner heißt Freigabe. Diese App gibt einer Freigabe einen eigenen Laufwerksbuchstaben und Namen, sodass Sie sie im Explorer wie jedes andere Laufwerk finden.
+fr Les entreprises et les foyers gardent souvent leurs fichiers sur un serveur ou un NAS. Un dossier mis à disposition s'appelle un partage. Cette application lui donne une lettre de lecteur et un nom, pour le retrouver dans l'Explorateur comme n'importe quel disque.
+es Empresas y hogares suelen guardar archivos en un servidor o NAS. Una carpeta puesta a disposición allí se llama recurso compartido. Esta aplicación le da su propia letra y nombre, para que la encuentres en el Explorador como cualquier otro disco.
+
+It can also keep an eye on your drives. If one stops working, it looks for the cause and tells you what you can do.
+nl Hij kan ook je schijven in de gaten houden. Werkt er een niet meer, dan zoekt hij de oorzaak en vertelt hij wat je kunt doen.
+de Sie kann Ihre Laufwerke auch im Auge behalten. Fällt eines aus, sucht sie die Ursache und sagt Ihnen, was Sie tun können.
+fr Elle peut aussi garder un œil sur vos lecteurs. Si l'un d'eux ne fonctionne plus, elle cherche la cause et vous dit quoi faire.
+es También puede vigilar tus unidades. Si una deja de funcionar, busca la causa y te dice qué puedes hacer.
+
+1. Go to Find shares and press Scan my network. Or type the address you were given.
+nl 1. Ga naar Shares zoeken en klik op Mijn netwerk scannen. Of typ het adres dat je gekregen hebt.
+de 1. Gehen Sie zu Freigaben suchen und klicken Sie auf Mein Netzwerk durchsuchen. Oder geben Sie die Adresse ein, die Sie bekommen haben.
+fr 1. Allez dans Trouver des partages et cliquez sur Analyser mon réseau. Ou saisissez l'adresse qu'on vous a donnée.
+es 1. Ve a Buscar recursos y pulsa Buscar en mi red. O escribe la dirección que te dieron.
+
+2. Click the share you want. If the device asks for it, sign in first.
+nl 2. Klik op de share die je wilt. Vraagt het apparaat erom, meld je dan eerst aan.
+de 2. Klicken Sie auf die gewünschte Freigabe. Melden Sie sich zuerst an, wenn das Gerät es verlangt.
+fr 2. Cliquez sur le partage voulu. Si l'appareil le demande, connectez-vous d'abord.
+es 2. Haz clic en el recurso que quieras. Si el dispositivo lo pide, inicia sesión antes.
+
+3. Give it a name and press Connect. The drive is now in Explorer.
+nl 3. Geef hem een naam en klik op Verbinden. De schijf staat nu in Verkenner.
+de 3. Geben Sie einen Namen ein und klicken Sie auf Verbinden. Das Laufwerk ist jetzt im Explorer.
+fr 3. Donnez-lui un nom et cliquez sur Connecter. Le lecteur est maintenant dans l'Explorateur.
+es 3. Ponle un nombre y pulsa Conectar. La unidad ya está en el Explorador.
+
+Keep watching or set up once
+nl Blijven bewaken of eenmalig instellen
+de Weiter überwachen oder einmalig einrichten
+fr Surveiller ou configurer une fois
+es Seguir vigilando o configurar una vez
+
+Keep watching: the app stays next to the clock, checks the drive regularly and connects it again after sleep or a network problem.
+nl Blijven bewaken: de app blijft naast de klok staan, controleert de schijf regelmatig en verbindt hem opnieuw na slaapstand of een netwerkprobleem.
+de Weiter überwachen: Die App bleibt neben der Uhr, prüft das Laufwerk regelmäßig und verbindet es nach dem Standby oder einem Netzwerkproblem neu.
+fr Surveiller : l'application reste à côté de l'horloge, vérifie régulièrement le lecteur et le reconnecte après une mise en veille ou un problème de réseau.
+es Seguir vigilando: la aplicación se queda junto al reloj, comprueba la unidad con regularidad y la reconecta tras la suspensión o un problema de red.
+
+Set up once: Windows remembers the drive. You can close the app; it only looks at the drive when you open it.
+nl Eenmalig instellen: Windows onthoudt de schijf. Je kunt de app sluiten; hij kijkt alleen naar de schijf als je de app opent.
+de Einmalig einrichten: Windows merkt sich das Laufwerk. Sie können die App schließen; sie prüft das Laufwerk nur, wenn Sie sie öffnen.
+fr Configurer une fois : Windows retient le lecteur. Vous pouvez fermer l'application ; elle ne vérifie le lecteur que lorsque vous l'ouvrez.
+es Configurar una vez: Windows recuerda la unidad. Puedes cerrar la aplicación; solo mira la unidad cuando la abres.
+
+When something is wrong
+nl Als er iets mis is
+de Wenn etwas nicht stimmt
+fr Quand quelque chose ne va pas
+es Cuando algo va mal
+
+Click the drive with the yellow mark. You see what is wrong, why, and what helps. If you are watching the drive you also get a message.
+nl Klik op de schijf met het gele teken. Je ziet wat er mis is, waarom, en wat helpt. Bewaak je de schijf, dan krijg je ook een melding.
+de Klicken Sie auf das Laufwerk mit dem gelben Zeichen. Sie sehen, was los ist, warum und was hilft. Bei überwachten Laufwerken bekommen Sie auch eine Meldung.
+fr Cliquez sur le lecteur marqué en jaune. Vous voyez ce qui ne va pas, pourquoi, et ce qui aide. Si le lecteur est surveillé, vous recevez aussi un message.
+es Haz clic en la unidad con la marca amarilla. Verás qué pasa, por qué y qué ayuda. Si vigilas la unidad, también recibes un aviso.
+
+The app checks step by step: does this PC have a network, is the server known, does it answer, may you open the share, and is the drive letter free.
+nl De app controleert stap voor stap: heeft deze pc netwerk, is de server bekend, antwoordt hij, mag je de share openen en is de schijfletter vrij.
+de Die App prüft Schritt für Schritt: Hat dieser PC Netzwerk, ist der Server bekannt, antwortet er, dürfen Sie die Freigabe öffnen und ist der Laufwerksbuchstabe frei.
+fr L'application vérifie étape par étape : ce PC a-t-il un réseau, le serveur est-il connu, répond-il, pouvez-vous ouvrir le partage et la lettre est-elle libre.
+es La aplicación comprueba paso a paso: si este PC tiene red, si se conoce el servidor, si responde, si puedes abrir el recurso y si la letra está libre.
+
+After a rejected password the app stops trying until you type a new one. Otherwise your account could get locked.
+nl Na een geweigerd wachtwoord stopt de app met proberen tot je een nieuw wachtwoord typt. Anders kan je account vergrendeld raken.
+de Nach einem abgelehnten Kennwort versucht es die App erst wieder, wenn Sie ein neues eingeben. Sonst könnte Ihr Konto gesperrt werden.
+fr Après un mot de passe refusé, l'application n'essaie plus tant que vous n'en saisissez pas un nouveau. Sinon, votre compte pourrait être verrouillé.
+es Tras una contraseña rechazada, la aplicación deja de intentarlo hasta que escribas una nueva. Si no, tu cuenta podría bloquearse.
+
+It recognises:
+us It recognizes:
+nl De app herkent:
+de Die App erkennt:
+fr Elle reconnaît :
+es Reconoce:
+
+Signing in and passwords
+nl Aanmelden en wachtwoorden
+de Anmeldung und Kennwörter
+fr Connexion et mots de passe
+es Inicio de sesión y contraseñas
+
+My Windows account uses the name and password you use for this PC. Choose Another account when the server has its own.
+nl Mijn Windows-account gebruikt de naam en het wachtwoord van deze pc. Kies Ander account als de server een eigen account heeft.
+de Mein Windows-Konto verwendet Name und Kennwort dieses PCs. Wählen Sie Anderes Konto, wenn der Server ein eigenes hat.
+fr Mon compte Windows utilise le nom et le mot de passe de ce PC. Choisissez Un autre compte si le serveur a le sien.
+es Mi cuenta de Windows usa el nombre y la contraseña de este PC. Elige Otra cuenta si el servidor tiene la suya.
+
+Passwords are kept by Windows in Credential Manager. When you disconnect the last drive of a server, the app removes the password it saved there.
+nl Windows bewaart wachtwoorden in Referentiebeheer. Verbreek je de laatste schijf van een server, dan verwijdert de app het wachtwoord dat hij daar had opgeslagen.
+de Windows bewahrt Kennwörter in der Anmeldeinformationsverwaltung auf. Trennen Sie das letzte Laufwerk eines Servers, entfernt die App das dort gespeicherte Kennwort.
+fr Windows garde les mots de passe dans le Gestionnaire d'identification. Quand vous déconnectez le dernier lecteur d'un serveur, l'application supprime le mot de passe qu'elle y avait enregistré.
+es Windows guarda las contraseñas en el Administrador de credenciales. Al desconectar la última unidad de un servidor, la aplicación borra la contraseña que guardó allí.
+
+Windows allows only one account per server at a time.
+nl Windows staat maar één account per server tegelijk toe.
+de Windows erlaubt nur ein Konto pro Server gleichzeitig.
+fr Windows n'autorise qu'un seul compte par serveur à la fois.
+es Windows solo permite una cuenta por servidor a la vez.
+
+Import and export
+nl Importeren en exporteren
+de Importieren und exportieren
+fr Importer et exporter
+es Importar y exportar
+
+Export saves your list of drives in a file, for a new PC or a colleague. Import reads such a file and lets you choose which drives to connect.
+nl Exporteren slaat je lijst met schijven op in een bestand, voor een nieuwe pc of een collega. Importeren leest zo'n bestand en laat je kiezen welke schijven je verbindt.
+de Exportieren speichert Ihre Laufwerksliste in einer Datei, für einen neuen PC oder Kollegen. Importieren liest so eine Datei, und Sie wählen, welche Laufwerke verbunden werden.
+fr Exporter enregistre votre liste de lecteurs dans un fichier, pour un nouveau PC ou un collègue. Importer lit ce fichier et vous laisse choisir les lecteurs à connecter.
+es Exportar guarda tu lista de unidades en un archivo, para un PC nuevo o un compañero. Importar lee ese archivo y te deja elegir qué unidades conectar.
+
+The file holds no user names or passwords, so you may have to sign in again. Only import files from people you trust.
+nl In het bestand staan geen gebruikersnamen of wachtwoorden, dus misschien moet je opnieuw aanmelden. Importeer alleen bestanden van mensen die je vertrouwt.
+de Die Datei enthält keine Benutzernamen oder Kennwörter, Sie müssen sich also vielleicht neu anmelden. Importieren Sie nur Dateien von Personen, denen Sie vertrauen.
+fr Le fichier ne contient ni nom d'utilisateur ni mot de passe, vous devrez peut-être vous reconnecter. N'importez que des fichiers de personnes de confiance.
+es El archivo no contiene nombres de usuario ni contraseñas, así que quizá debas iniciar sesión otra vez. Importa solo archivos de personas de confianza.
+
+The icon next to the clock
+nl Het pictogram naast de klok
+de Das Symbol neben der Uhr
+fr L'icône à côté de l'horloge
+es El icono junto al reloj
+
+When you close the window, the app stays there as long as it watches a drive. A yellow dot means a drive isn't working. Right-click the icon to check all drives or to stop the app.
+nl Sluit je het venster, dan blijft de app daar zolang hij een schijf bewaakt. Een gele stip betekent dat een schijf niet werkt. Klik met rechts op het pictogram om alle schijven te controleren of de app te stoppen.
+de Wenn Sie das Fenster schließen, bleibt die App dort, solange sie ein Laufwerk überwacht. Ein gelber Punkt bedeutet, dass ein Laufwerk nicht funktioniert. Klicken Sie mit rechts auf das Symbol, um alle Laufwerke zu prüfen oder die App zu beenden.
+fr Quand vous fermez la fenêtre, l'application y reste tant qu'elle surveille un lecteur. Un point jaune signale un lecteur en panne. Faites un clic droit sur l'icône pour vérifier tous les lecteurs ou arrêter l'application.
+es Al cerrar la ventana, la aplicación se queda ahí mientras vigile alguna unidad. Un punto amarillo significa que una unidad no funciona. Haz clic derecho en el icono para comprobar todas las unidades o cerrar la aplicación.
+
+Simple and advanced
+nl Eenvoudig en geavanceerd
+de Einfach und erweitert
+fr Simple et avancé
+es Sencillo y avanzado
+
+Simple shows only what you need. Advanced adds the choice of drive letter, scan range, hidden shares, the result of each check, Windows error numbers and a log. Switch under Settings; your drives stay the same.
+nl Eenvoudig toont alleen wat je nodig hebt. Geavanceerd voegt de keuze van de schijfletter toe, het scanbereik, verborgen shares, het resultaat van elke controle, Windows-foutnummers en een logboek. Wisselen doe je bij Instellingen; je schijven blijven hetzelfde.
+de Einfach zeigt nur, was Sie brauchen. Erweitert ergänzt die Wahl des Laufwerksbuchstabens, den Suchbereich, versteckte Freigaben, das Ergebnis jeder Prüfung, Windows-Fehlernummern und ein Protokoll. Umschalten können Sie unter Einstellungen; Ihre Laufwerke bleiben gleich.
+fr Simple ne montre que l'essentiel. Avancé ajoute le choix de la lettre, la plage d'analyse, les partages cachés, le résultat de chaque contrôle, les numéros d'erreur Windows et un journal. Changez dans Paramètres ; vos lecteurs restent les mêmes.
+es Sencillo muestra solo lo necesario. Avanzado añade la elección de letra, el rango de búsqueda, los recursos ocultos, el resultado de cada comprobación, los números de error de Windows y un registro. Cámbialo en Ajustes; tus unidades siguen igual.
+
+For administrators
+nl Voor beheerders
+de Für Administratoren
+fr Pour les administrateurs
+es Para administradores
+
+The scan only tries TCP port 445 in the range you choose, 22 to 30 bits, and then asks each device for its list of shares. It never tries passwords.
+nl De scan probeert alleen TCP-poort 445 in het gekozen bereik, 22 tot en met 30 bits, en vraagt daarna elk apparaat om de lijst met shares. Er worden nooit wachtwoorden geprobeerd.
+de Die Suche prüft nur TCP-Port 445 im gewählten Bereich, 22 bis 30 Bit, und fragt dann jedes Gerät nach seinen Freigaben. Kennwörter werden nie ausprobiert.
+fr L'analyse n'essaie que le port TCP 445 dans la plage choisie, de 22 à 30 bits, puis demande à chaque appareil la liste de ses partages. Elle n'essaie jamais de mots de passe.
+es La búsqueda solo prueba el puerto TCP 445 en el rango elegido, de 22 a 30 bits, y luego pide a cada dispositivo su lista de recursos. Nunca prueba contraseñas.
+
+Drives are connected with the same Windows function as net use, permanently and for this user only. The settings are in %APPDATA%\Roos Works Share Manager.
+nl Schijven worden verbonden met dezelfde Windows-functie als net use, permanent en alleen voor deze gebruiker. De instellingen staan in %APPDATA%\Roos Works Share Manager.
+de Laufwerke werden mit derselben Windows-Funktion wie net use verbunden, dauerhaft und nur für diesen Benutzer. Die Einstellungen liegen in %APPDATA%\Roos Works Share Manager.
+fr Les lecteurs sont connectés avec la même fonction Windows que net use, de façon permanente et pour cet utilisateur seulement. Les paramètres sont dans %APPDATA%\Roos Works Share Manager.
+es Las unidades se conectan con la misma función de Windows que net use, de forma permanente y solo para este usuario. Los ajustes están en %APPDATA%\Roos Works Share Manager.
+
+The app never turns on SMB 1 or guest access and never turns off SMB signing. It explains the problem instead.
+nl De app zet nooit SMB 1 of gasttoegang aan en zet SMB-ondertekening nooit uit. In plaats daarvan legt hij het probleem uit.
+de Die App schaltet nie SMB 1 oder Gastzugriff ein und nie die SMB-Signatur aus. Sie erklärt stattdessen das Problem.
+fr L'application n'active jamais SMB 1 ni l'accès invité et ne désactive jamais la signature SMB. Elle explique plutôt le problème.
+es La aplicación nunca activa SMB 1 ni el acceso de invitado y nunca desactiva la firma SMB. En su lugar, explica el problema.
+
+Removing the app
+nl De app verwijderen
+de Die App entfernen
+fr Supprimer l'application
+es Quitar la aplicación
+
+Turn off Start with Windows under Settings, stop the app with a right-click on its icon and delete the file. Drives you connected stay in Windows until you disconnect them.
+nl Zet bij Instellingen Met Windows starten uit, stop de app met een rechtsklik op het pictogram en verwijder het bestand. Verbonden schijven blijven in Windows tot je ze verbreekt.
+de Schalten Sie unter Einstellungen Mit Windows starten aus, beenden Sie die App mit einem Rechtsklick auf ihr Symbol und löschen Sie die Datei. Verbundene Laufwerke bleiben in Windows, bis Sie sie trennen.
+fr Désactivez Démarrer avec Windows dans Paramètres, arrêtez l'application par un clic droit sur son icône et supprimez le fichier. Les lecteurs connectés restent dans Windows jusqu'à ce que vous les déconnectiez.
+es Desactiva Iniciar con Windows en Ajustes, cierra la aplicación con un clic derecho en su icono y borra el archivo. Las unidades conectadas siguen en Windows hasta que las desconectes.
+
+What the app does and how to use it.
+nl Wat de app doet en hoe je hem gebruikt.
+de Was die App macht und wie Sie sie benutzen.
+fr Ce que fait l'application et comment l'utiliser.
+es Qué hace la aplicación y cómo usarla.
+
+© 2026 Roos Works. Free software under the GNU GPL version 3, without any warranty.
+nl © 2026 Roos Works. Vrije software onder de GNU GPL versie 3, zonder enige garantie.
+de © 2026 Roos Works. Freie Software unter der GNU GPL Version 3, ohne jede Gewährleistung.
+fr © 2026 Roos Works. Logiciel libre sous licence GNU GPL version 3, sans aucune garantie.
+es © 2026 Roos Works. Software libre bajo la GNU GPL versión 3, sin ninguna garantía.
+
+Share Manager sends a small usage report to Roos Works when it starts and then every 24 hours: the version of the app, the version of Windows and a random number for this installation. No names, files or settings. This can't be turned off; the full text is under Settings.
+nl Share Manager stuurt een klein gebruiksrapport naar Roos Works als hij start en daarna elke 24 uur: de versie van de app, de versie van Windows en een willekeurig nummer voor deze installatie. Geen namen, bestanden of instellingen. Dit kan niet uit; de volledige tekst staat bij Instellingen.
+de Share Manager sendet beim Start und danach alle 24 Stunden einen kleinen Nutzungsbericht an Roos Works: die Version der App, die Version von Windows und eine Zufallsnummer für diese Installation. Keine Namen, Dateien oder Einstellungen. Das lässt sich nicht abschalten; der vollständige Text steht unter Einstellungen.
+fr Share Manager envoie un petit rapport d'utilisation à Roos Works au démarrage, puis toutes les 24 heures : la version de l'application, la version de Windows et un numéro aléatoire pour cette installation. Ni noms, ni fichiers, ni paramètres. Cela ne peut pas être désactivé ; le texte complet se trouve dans Paramètres.
+es Share Manager envía un pequeño informe de uso a Roos Works al iniciarse y después cada 24 horas: la versión de la aplicación, la versión de Windows y un número aleatorio de esta instalación. Sin nombres, archivos ni ajustes. No se puede desactivar; el texto completo está en Ajustes.
+
+Usage reporting
+nl Gebruiksrapporten
+de Nutzungsberichte
+fr Rapports d'utilisation
+es Informes de uso
+
+Share Manager sends a small usage report to the developer, Roos Works (roos-works.com), when it starts and then every 24 hours while it is running. This is part of the app and can't be turned off.
+nl Share Manager stuurt een klein gebruiksrapport naar de ontwikkelaar, Roos Works (roos-works.com), als hij start en daarna elke 24 uur zolang hij draait. Dit hoort bij de app en kan niet uitgezet worden.
+de Share Manager sendet einen kleinen Nutzungsbericht an den Entwickler, Roos Works (roos-works.com), beim Start und danach alle 24 Stunden, solange die App läuft. Das gehört zur App und lässt sich nicht abschalten.
+fr Share Manager envoie un petit rapport d'utilisation au développeur, Roos Works (roos-works.com), au démarrage puis toutes les 24 heures tant que l'application tourne. Cela fait partie de l'application et ne peut pas être désactivé.
+es Share Manager envía un pequeño informe de uso al desarrollador, Roos Works (roos-works.com), al iniciarse y después cada 24 horas mientras está en marcha. Forma parte de la aplicación y no se puede desactivar.
+
+A report contains the name and version of the app, the name and version of your operating system, and a random number that belongs to this installation. We save these together with the date. We use them only to see how many installations are active and which versions are in use.
+nl Een rapport bevat de naam en versie van de app, de naam en versie van je besturingssysteem en een willekeurig nummer dat bij deze installatie hoort. We bewaren die samen met de datum. We gebruiken ze alleen om te zien hoeveel installaties actief zijn en welke versies gebruikt worden.
+de Ein Bericht enthält Name und Version der App, Name und Version Ihres Betriebssystems und eine Zufallsnummer, die zu dieser Installation gehört. Wir speichern sie zusammen mit dem Datum. Wir nutzen sie nur, um zu sehen, wie viele Installationen aktiv sind und welche Versionen verwendet werden.
+fr Un rapport contient le nom et la version de l'application, le nom et la version de votre système d'exploitation et un numéro aléatoire lié à cette installation. Nous les conservons avec la date. Nous les utilisons uniquement pour voir combien d'installations sont actives et quelles versions sont utilisées.
+es Un informe contiene el nombre y la versión de la aplicación, el nombre y la versión de tu sistema operativo y un número aleatorio que pertenece a esta instalación. Los guardamos junto con la fecha. Solo los usamos para ver cuántas instalaciones están activas y qué versiones se usan.
+
+A report doesn't contain your name, computer name, files, settings or anything you do in the app. Reports travel through Cloudflare, which sees your IP address in passing. We don't save IP addresses.
+nl Een rapport bevat niet je naam, computernaam, bestanden, instellingen of wat je in de app doet. Rapporten gaan via Cloudflare, dat onderweg je IP-adres ziet. Wij bewaren geen IP-adressen.
+de Ein Bericht enthält nicht Ihren Namen, Computernamen, Dateien, Einstellungen oder was Sie in der App tun. Berichte laufen über Cloudflare, das dabei Ihre IP-Adresse sieht. Wir speichern keine IP-Adressen.
+fr Un rapport ne contient ni votre nom, ni le nom de l'ordinateur, ni vos fichiers, ni vos paramètres, ni ce que vous faites dans l'application. Les rapports passent par Cloudflare, qui voit votre adresse IP au passage. Nous n'enregistrons pas les adresses IP.
+es Un informe no contiene tu nombre, el nombre del equipo, archivos, ajustes ni nada de lo que haces en la aplicación. Los informes pasan por Cloudflare, que ve tu dirección IP de paso. No guardamos direcciones IP.
+
+We keep the reports and have no fixed date for deleting them, so that we can see how use of the app changes over the years.
+nl We bewaren de rapporten en hebben geen vaste datum om ze te verwijderen, zodat we kunnen zien hoe het gebruik van de app door de jaren heen verandert.
+de Wir bewahren die Berichte auf und haben kein festes Löschdatum, damit wir sehen können, wie sich die Nutzung der App über die Jahre verändert.
+fr Nous conservons les rapports sans date de suppression fixe, afin de voir comment l'utilisation de l'application évolue au fil des ans.
+es Conservamos los informes y no tenemos una fecha fija para borrarlos, para poder ver cómo cambia el uso de la aplicación con los años.
+
+A bug report is only sent when you press Send. It contains the text you typed, and the versions of the app and your operating system. We keep bug reports too, so don't put personal data in them that you don't want us to keep.
+nl Een foutmelding wordt alleen verstuurd als je op Versturen klikt. Die bevat de tekst die je typte en de versies van de app en je besturingssysteem. Ook foutmeldingen bewaren we, dus zet er geen persoonlijke gegevens in die je niet door ons wilt laten bewaren.
+de Ein Fehlerbericht wird nur gesendet, wenn Sie auf Senden klicken. Er enthält Ihren Text und die Versionen der App und Ihres Betriebssystems. Auch Fehlerberichte bewahren wir auf; schreiben Sie also keine persönlichen Daten hinein, die wir nicht aufbewahren sollen.
+fr Un rapport de problème n'est envoyé que lorsque vous cliquez sur Envoyer. Il contient votre texte et les versions de l'application et de votre système d'exploitation. Nous conservons aussi ces rapports ; n'y mettez donc pas de données personnelles que vous ne voulez pas nous voir garder.
+es Un informe de error solo se envía cuando pulsas Enviar. Contiene el texto que escribiste y las versiones de la aplicación y de tu sistema operativo. También conservamos esos informes, así que no pongas datos personales que no quieras que guardemos.
+
+Update to {0}
+nl Bijwerken naar {0}
+de Auf {0} aktualisieren
+fr Mettre à jour ({0})
+es Actualizar a {0}
+
+Downloading…
+nl Downloaden…
+de Wird geladen…
+fr Téléchargement…
+es Descargando…
+
+Share Manager {0} is available
+nl Share Manager {0} is beschikbaar
+de Share Manager {0} ist verfügbar
+fr Share Manager {0} est disponible
+es Share Manager {0} está disponible
+
+Click here to open Share Manager and update.
+nl Klik hier om Share Manager te openen en bij te werken.
+de Klicken Sie hier, um Share Manager zu öffnen und zu aktualisieren.
+fr Cliquez ici pour ouvrir Share Manager et le mettre à jour.
+es Haz clic aquí para abrir Share Manager y actualizarlo.
+
+Check for updates
+nl Zoeken naar updates
+de Nach Updates suchen
+fr Rechercher des mises à jour
+es Buscar actualizaciones
+
+Version {0} is available. Use the button under the menu to update.
+nl Versie {0} is beschikbaar. Gebruik de knop onder het menu om bij te werken.
+de Version {0} ist verfügbar. Aktualisieren Sie mit der Schaltfläche unter dem Menü.
+fr La version {0} est disponible. Utilisez le bouton sous le menu pour mettre à jour.
+es La versión {0} está disponible. Usa el botón debajo del menú para actualizar.
+
+You have the newest version.
+nl Je hebt de nieuwste versie.
+de Sie haben die neueste Version.
+fr Vous avez la dernière version.
+es Tienes la versión más reciente.
+
+Open the GitHub page
+nl GitHub-pagina openen
+de GitHub-Seite öffnen
+fr Ouvrir la page GitHub
+es Abrir la página de GitHub
+
+Report a problem
+nl Probleem melden
+de Problem melden
+fr Signaler un problème
+es Informar de un problema
+
+Your report goes to Roos Works, the maker of this app.
+nl Je melding gaat naar Roos Works, de maker van deze app.
+de Ihr Bericht geht an Roos Works, den Hersteller dieser App.
+fr Votre rapport est envoyé à Roos Works, le créateur de cette application.
+es Tu informe va a Roos Works, el creador de esta aplicación.
+
+What went wrong? What did you expect?
+nl Wat ging er mis? Wat had je verwacht?
+de Was ist schiefgelaufen? Was haben Sie erwartet?
+fr Que s'est-il passé ? À quoi vous attendiez-vous ?
+es ¿Qué salió mal? ¿Qué esperabas?
+
+Send
+nl Versturen
+de Senden
+fr Envoyer
+es Enviar
+
+Sent. Thank you!
+nl Verstuurd. Bedankt!
+de Gesendet. Vielen Dank!
+fr Envoyé. Merci !
+es Enviado. ¡Gracias!
+
+That was a lot of reports. Your text is still here; try again later.
+nl Dat waren veel meldingen. Je tekst staat er nog; probeer het later opnieuw.
+de Das waren viele Berichte. Ihr Text ist noch da; versuchen Sie es später erneut.
+fr Cela fait beaucoup de rapports. Votre texte est toujours là ; réessayez plus tard.
+es Han sido muchos informes. Tu texto sigue aquí; inténtalo más tarde.
+
+Sending didn't work. Your text is still here; try again later.
+nl Versturen is niet gelukt. Je tekst staat er nog; probeer het later opnieuw.
+de Das Senden hat nicht geklappt. Ihr Text ist noch da; versuchen Sie es später erneut.
+fr L'envoi a échoué. Votre texte est toujours là ; réessayez plus tard.
+es No se pudo enviar. Tu texto sigue aquí; inténtalo más tarde.
+
+This is sent along: {0}
+nl Dit wordt meegestuurd: {0}
+de Das wird mitgesendet: {0}
+fr Envoyé avec votre texte : {0}
+es Se envía también: {0}
+
+Don't put passwords or customer data in your report. We keep reports. We can't reply, unless you add your email address yourself.
+nl Zet geen wachtwoorden of klantgegevens in je melding. We bewaren meldingen. We kunnen niet antwoorden, tenzij je zelf je e-mailadres toevoegt.
+de Schreiben Sie keine Kennwörter oder Kundendaten in Ihren Bericht. Wir bewahren Berichte auf. Wir können nicht antworten, außer Sie fügen selbst Ihre E-Mail-Adresse hinzu.
+fr N'indiquez ni mots de passe ni données de clients. Nous conservons les rapports. Nous ne pouvons pas répondre, sauf si vous ajoutez vous-même votre adresse e-mail.
+es No pongas contraseñas ni datos de clientes en tu informe. Conservamos los informes. No podemos responder, salvo que añadas tú mismo tu correo electrónico.
+
+Updates and problems
+nl Updates en problemen
+de Updates und Probleme
+fr Mises à jour et problèmes
+es Actualizaciones y problemas
+
+The app looks on GitHub for a new version when it starts and then every 24 hours. It only updates when you press the update button under the menu. Your drives and settings stay.
+nl De app zoekt op GitHub naar een nieuwe versie als hij start en daarna elke 24 uur. Hij werkt alleen bij als je op de knop onder het menu klikt. Je schijven en instellingen blijven.
+de Die App sucht beim Start und danach alle 24 Stunden auf GitHub nach einer neuen Version. Sie aktualisiert nur, wenn Sie auf die Schaltfläche unter dem Menü klicken. Ihre Laufwerke und Einstellungen bleiben.
+fr L'application cherche une nouvelle version sur GitHub au démarrage, puis toutes les 24 heures. Elle ne se met à jour que si vous cliquez sur le bouton sous le menu. Vos lecteurs et paramètres restent.
+es La aplicación busca una versión nueva en GitHub al iniciarse y después cada 24 horas. Solo se actualiza cuando pulsas el botón debajo del menú. Tus unidades y ajustes se conservan.
+
+This is a beta, so something may still go wrong. Tell us with Report a problem under Settings. Nothing is sent until you press Send.
+nl Dit is een bèta, dus er kan nog iets misgaan. Laat het ons weten met Probleem melden bij Instellingen. Er wordt niets verstuurd tot je op Versturen klikt.
+de Dies ist eine Beta, es kann also noch etwas schiefgehen. Sagen Sie es uns mit Problem melden unter Einstellungen. Es wird nichts gesendet, bis Sie auf Senden klicken.
+fr C'est une version bêta, un problème reste donc possible. Dites-le-nous avec Signaler un problème dans Paramètres. Rien n'est envoyé avant que vous cliquiez sur Envoyer.
+es Es una beta, así que algo aún puede fallar. Cuéntanoslo con Informar de un problema en Ajustes. No se envía nada hasta que pulsas Enviar.
+
+Could not reach the update server. Try again later.
+nl De updateserver is niet bereikbaar. Probeer het later opnieuw.
+de Der Update-Server ist nicht erreichbar. Versuchen Sie es später erneut.
+fr Le serveur de mise à jour est injoignable. Réessayez plus tard.
+es No se pudo llegar al servidor de actualizaciones. Inténtalo más tarde.
+
+The update information is not valid.
+nl De update-informatie klopt niet.
+de Die Update-Informationen sind ungültig.
+fr Les informations de mise à jour ne sont pas valides.
+es La información de actualización no es válida.
+
+No permission to change the app in this folder. Download the new version from GitHub.
+nl Geen rechten om de app in deze map te wijzigen. Download de nieuwe versie van GitHub.
+de Keine Berechtigung, die App in diesem Ordner zu ändern. Laden Sie die neue Version von GitHub herunter.
+fr Pas d'autorisation pour modifier l'application dans ce dossier. Téléchargez la nouvelle version depuis GitHub.
+es Sin permiso para cambiar la aplicación en esta carpeta. Descarga la versión nueva desde GitHub.
+
+The download failed. Try again later.
+nl Downloaden is mislukt. Probeer het later opnieuw.
+de Der Download ist fehlgeschlagen. Versuchen Sie es später erneut.
+fr Le téléchargement a échoué. Réessayez plus tard.
+es La descarga falló. Inténtalo más tarde.
+
+The download is damaged and was not used. Try again later.
+nl De download is beschadigd en niet gebruikt. Probeer het later opnieuw.
+de Der Download ist beschädigt und wurde nicht verwendet. Versuchen Sie es später erneut.
+fr Le téléchargement est endommagé et n'a pas été utilisé. Réessayez plus tard.
+es La descarga está dañada y no se usó. Inténtalo más tarde.
+
+The published update has the wrong version and was not used.
+nl De gepubliceerde update heeft de verkeerde versie en is niet gebruikt.
+de Das veröffentlichte Update hat die falsche Version und wurde nicht verwendet.
+fr La mise à jour publiée a une mauvaise version et n'a pas été utilisée.
+es La actualización publicada tiene una versión incorrecta y no se usó.
+
+The update could not start: {0}
+nl De update kon niet starten: {0}
+de Das Update konnte nicht starten: {0}
+fr La mise à jour n'a pas pu démarrer : {0}
+es La actualización no pudo iniciarse: {0}
+
+The old version did not close.
+nl De oude versie werd niet afgesloten.
+de Die alte Version wurde nicht beendet.
+fr L'ancienne version ne s'est pas fermée.
+es La versión anterior no se cerró.
+
+The update did not work, so you keep the version you had.
+nl De update is niet gelukt, dus je houdt de versie die je had.
+de Das Update hat nicht funktioniert, Sie behalten daher Ihre bisherige Version.
+fr La mise à jour n'a pas fonctionné, vous gardez donc la version que vous aviez.
+es La actualización no funcionó, así que conservas la versión que tenías.

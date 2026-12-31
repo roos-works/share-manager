@@ -1,0 +1,41 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>Roos Works Share Manager</AssemblyName>
+    <RootNamespace>ShareManager</RootNamespace>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>app.ico</ApplicationIcon>
+    <Version>0.9.0</Version>
+    <!-- One exe, without the .NET runtime inside (needs the .NET 8 Desktop Runtime or newer) -->
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>false</SelfContained>
+    <PublishSingleFile>true</PublishSingleFile>
+    <RollForward>Major</RollForward>
+    <!-- Keep these two: they avoid extra packages from the internet -->
+    <EnableSingleFileAnalyzer>false</EnableSingleFileAnalyzer>
+    <_RequiresILLinkPack>false</_RequiresILLinkPack>
+    <DebugType>none</DebugType>
+    <Product>Roos Works Share Manager</Product>
+    <Company>Roos Works</Company>
+    <Copyright>Copyright © 2026 Roos Works</Copyright>
+    <Description>Roos Works Share Manager</Description>
+    <NoWarn>$(NoWarn);WFAC010;WFO0003</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- WinForms is only used for the tray icon; these names would clash with WPF -->
+    <Using Remove="System.Windows.Forms" />
+    <Using Remove="System.Drawing" />
+    <Using Include="System.IO" />
+    <Resource Include="app.ico" />
+    <EmbeddedResource Include="texts.txt" LogicalName="texts.txt" />
+    <Resource Include="Fonts\*.ttf" />
+  </ItemGroup>
+
+</Project>

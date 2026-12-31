@@ -1,0 +1,17 @@
+{
+    "version":  "0.9.0",
+    "file":  "Roos-Works-Share-Manager-0.9.0.exe",
+    "sha256":  "8ddacbcaeedf3bcf6e998d40aa747a05edec426ffe57cece976a08716fa621b2",
+    "notes":  [
+                  "First beta: find shared folders on your network and connect them as drives with a name and letter.",
+                  "Keeps watching your drives if you want, connects them again by itself, and tells you what is wrong when one stops working.",
+                  "Simple and advanced mode, import and export, a guide, and six languages."
+              ],
+    "notesByLanguage":  {
+                            "en":  [
+                                       "First beta: find shared folders on your network and connect them as drives with a name and letter.",
+                                       "Keeps watching your drives if you want, connects them again by itself, and tells you what is wrong when one stops working.",
+                                       "Simple and advanced mode, import and export, a guide, and six languages."
+                                   ]
+                        }
+}

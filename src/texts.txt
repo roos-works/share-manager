@@ -581,11 +581,11 @@ de Erweitert
 fr Avancé
 es Avanzado
 
-Also drive letters, scan range, hidden shares, each check and error numbers.
-nl Ook schijfletters, scanbereik, verborgen shares, elke controle en foutnummers.
-de Auch Laufwerksbuchstaben, Suchbereich, versteckte Freigaben, jede Prüfung und Fehlernummern.
-fr Aussi les lettres, la plage d'analyse, les partages cachés, chaque contrôle et les numéros d'erreur.
-es También letras de unidad, rango de búsqueda, recursos ocultos, cada comprobación y números de error.
+Also IP addresses, scan range, hidden shares, each check and error numbers.
+nl Ook IP-adressen, scanbereik, verborgen shares, elke controle en foutnummers.
+de Auch IP-Adressen, Suchbereich, versteckte Freigaben, jede Prüfung und Fehlernummern.
+fr Aussi les adresses IP, la plage d'analyse, les partages cachés, chaque contrôle et les numéros d'erreur.
+es También direcciones IP, rango de búsqueda, recursos ocultos, cada comprobación y números de error.
 
 Nothing connected yet
 nl Nog niets verbonden
@@ -929,12 +929,6 @@ de Stoppen
 fr Arrêter
 es Parar
 
-Scanning…
-nl Scannen…
-de Suche läuft…
-fr Analyse…
-es Buscando…
-
 Scan again
 nl Opnieuw scannen
 de Erneut suchen
@@ -1024,12 +1018,6 @@ nl Zo heet de schijf in Verkenner.
 de So heißt das Laufwerk im Explorer.
 fr C'est le nom du lecteur dans l'Explorateur.
 es Así se llama la unidad en el Explorador.
-
-This is how the drive is called in Explorer. It gets the letter {0}:.
-nl Zo heet de schijf in Verkenner. Hij krijgt de letter {0}:.
-de So heißt das Laufwerk im Explorer. Es bekommt den Buchstaben {0}:.
-fr C'est le nom du lecteur dans l'Explorateur. Il reçoit la lettre {0}:.
-es Así se llama la unidad en el Explorador. Recibe la letra {0}:.
 
 Connect as {0}:
 nl Verbinden als {0}:
@@ -1380,11 +1368,11 @@ de Einfach und erweitert
 fr Simple et avancé
 es Sencillo y avanzado
 
-Simple shows only what you need. Advanced adds the choice of drive letter, scan range, hidden shares, the result of each check, Windows error numbers and a log. Switch under Settings; your drives stay the same.
-nl Eenvoudig toont alleen wat je nodig hebt. Geavanceerd voegt de keuze van de schijfletter toe, het scanbereik, verborgen shares, het resultaat van elke controle, Windows-foutnummers en een logboek. Wisselen doe je bij Instellingen; je schijven blijven hetzelfde.
-de Einfach zeigt nur, was Sie brauchen. Erweitert ergänzt die Wahl des Laufwerksbuchstabens, den Suchbereich, versteckte Freigaben, das Ergebnis jeder Prüfung, Windows-Fehlernummern und ein Protokoll. Umschalten können Sie unter Einstellungen; Ihre Laufwerke bleiben gleich.
-fr Simple ne montre que l'essentiel. Avancé ajoute le choix de la lettre, la plage d'analyse, les partages cachés, le résultat de chaque contrôle, les numéros d'erreur Windows et un journal. Changez dans Paramètres ; vos lecteurs restent les mêmes.
-es Sencillo muestra solo lo necesario. Avanzado añade la elección de letra, el rango de búsqueda, los recursos ocultos, el resultado de cada comprobación, los números de error de Windows y un registro. Cámbialo en Ajustes; tus unidades siguen igual.
+Simple shows only what you need. Advanced adds IP addresses, scan range, hidden shares, the result of each check, Windows error numbers and a log. Switch under Settings; your drives stay the same.
+nl Eenvoudig toont alleen wat je nodig hebt. Geavanceerd voegt IP-adressen toe, het scanbereik, verborgen shares, het resultaat van elke controle, Windows-foutnummers en een logboek. Wisselen doe je bij Instellingen; je schijven blijven hetzelfde.
+de Einfach zeigt nur, was Sie brauchen. Erweitert ergänzt IP-Adressen, den Suchbereich, versteckte Freigaben, das Ergebnis jeder Prüfung, Windows-Fehlernummern und ein Protokoll. Umschalten können Sie unter Einstellungen; Ihre Laufwerke bleiben gleich.
+fr Simple ne montre que l'essentiel. Avancé ajoute les adresses IP, la plage d'analyse, les partages cachés, le résultat de chaque contrôle, les numéros d'erreur Windows et un journal. Changez dans Paramètres ; vos lecteurs restent les mêmes.
+es Sencillo muestra solo lo necesario. Avanzado añade las direcciones IP, el rango de búsqueda, los recursos ocultos, el resultado de cada comprobación, los números de error de Windows y un registro. Cámbialo en Ajustes; tus unidades siguen igual.
 
 For administrators
 nl Voor beheerders
@@ -1935,14 +1923,14 @@ de Windows sieht einen Namen und eine IP-Adresse desselben Servers als zwei Serv
 fr Windows considère un nom et une adresse IP du même serveur comme deux serveurs. C'est pourquoi la recherche de partages affiche un serveur sous le nom que vous utilisez déjà.
 es Windows ve un nombre y una dirección IP del mismo servidor como dos servidores. Por eso la búsqueda muestra un servidor con el nombre que ya usas.
 
-Previous: {0}
-nl Vorige: {0}
-de Zurück: {0}
-fr Précédent : {0}
-es Anterior: {0}
+Scanning your network… {0}%
+nl Je netwerk wordt gescand… {0}%
+de Ihr Netzwerk wird durchsucht… {0}%
+fr Analyse de votre réseau… {0} %
+es Buscando en tu red… {0} %
 
-Next: {0}
-nl Volgende: {0}
-de Weiter: {0}
-fr Suivant : {0}
-es Siguiente: {0}
+Checking your drives… {0} of {1}
+nl Je schijven worden gecontroleerd… {0} van {1}
+de Ihre Laufwerke werden geprüft… {0} von {1}
+fr Vérification de vos lecteurs… {0} sur {1}
+es Comprobando tus unidades… {0} de {1}

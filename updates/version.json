@@ -1,17 +1,19 @@
 {
-    "version":  "0.10.1",
-    "file":  "Roos-Works-Share-Manager-0.10.1.exe",
-    "sha256":  "8124823093034fe59616732bfe34b8f497153244604dc63d148b811e9a2a2d75",
+    "version":  "0.10.2",
+    "file":  "Roos-Works-Share-Manager-0.10.2.exe",
+    "sha256":  "248188980f57b4ab92de968638cb8cb137d0b9b61f09fe93d0680170a57520af",
     "notes":  [
-                  "Find shares uses the server name you already connect with, so Windows recognises your sign-in and shares you already have are marked.",
-                  "A drive has one switch to turn monitoring on or off.",
-                  "The guide shows its chapters in a clear overview at the top, one chapter at a time."
+                  "You can choose the drive letter in simple mode too. The app suggests the last free letter, starting at Z.",
+                  "A bar at the top shows how far a scan or a check of all your drives is.",
+                  "Find shares: names stand out in pink, and IP addresses are only shown in advanced mode or when a device has no name.",
+                  "The guide has numbered chapters, all below each other, with buttons at the top to jump to them."
               ],
     "notesByLanguage":  {
                             "en":  [
-                                       "Find shares uses the server name you already connect with, so Windows recognises your sign-in and shares you already have are marked.",
-                                       "A drive has one switch to turn monitoring on or off.",
-                                       "The guide shows its chapters in a clear overview at the top, one chapter at a time."
+                                       "You can choose the drive letter in simple mode too. The app suggests the last free letter, starting at Z.",
+                                       "A bar at the top shows how far a scan or a check of all your drives is.",
+                                       "Find shares: names stand out in pink, and IP addresses are only shown in advanced mode or when a device has no name.",
+                                       "The guide has numbered chapters, all below each other, with buttons at the top to jump to them."
                                    ]
                         }
 }

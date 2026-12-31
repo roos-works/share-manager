@@ -188,6 +188,14 @@ static partial class SelfTest
         await w.CheckAsync(w.States, true);
         Check("right password: saved and all drives back", good.Problem == Problem.None && n.Saved["nas"] == "sam" && s.SavedAccounts.Count == 1 && w.States.All(x => x.Problem == Problem.None));
 
+        w.Linger = TimeSpan.Zero;
+        var seen = new List<(int, int)>();
+        void Look() { if (w.Progress is { } p) seen.Add(p); }
+        w.Changed += Look;
+        await w.CheckVisiblyAsync(w.States, true);
+        w.Changed -= Look;
+        Check("progress: starts at 0, ends with all, then goes away", seen.Count > 1 && seen[0] == (0, w.States.Count) && seen[^1] == (w.States.Count, w.States.Count) && seen.SequenceEqual(seen.Order()) && w.Progress is null, string.Join(" ", seen));
+        var round = w.RoundAsync(); Check("progress: not for the rounds that run by themselves", w.Progress is null); await round;
         n.SlowMs = 400; w.Limit = TimeSpan.FromMilliseconds(100);
         var slow = w.CheckAsync(new[] { w.Find("R")! }, true);
         await Task.Delay(200);
@@ -353,7 +361,9 @@ static partial class SelfTest
         yield return ("nobackground-settings", () => { app.Settings.Setup = Setup.Installed; app.Settings.Background = false; w.Go(MainWindow.Page.Settings); return Task.CompletedTask; });
         yield return ("nobackground-drive", () => { w.OpenDrive("P"); app.Settings.Background = true; return Task.CompletedTask; });
         yield return ("report", () => { w.Go(MainWindow.Page.Report); return Task.CompletedTask; });
-        for (int c = 0; c < 13; c++) { int chapter = c; yield return (c == 0 ? "guide" : "guide-" + c, () => { w.ShowChapter(chapter); return Task.CompletedTask; }); }
+        yield return ("guide", () => { w.Go(MainWindow.Page.Guide); return Task.CompletedTask; });
+        yield return ("scanning", async () => { await w.ShowDevicesAsync(("files01", "192.168.1.10"), ("192.168.1.11", "192.168.1.11")); w.ShowScan(.45); });
+        yield return ("checking", () => { w.ShowScan(null); w.Go(MainWindow.Page.Drives); app.Watcher.Linger = TimeSpan.FromMilliseconds(900); _ = app.Watcher.CheckVisiblyAsync(app.Watcher.States, false); return Task.CompletedTask; });
         yield return ("update", () => { app.Update = new(new(9, 9, 9), "x.exe", "", new[] { "Example" }); w.Go(MainWindow.Page.Drives); w.SwitchLanguage(L.Code); app.Update = null; return Task.CompletedTask; });
     }
 

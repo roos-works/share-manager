@@ -43,6 +43,25 @@ public sealed class Watcher
     /// <summary>The round that runs by itself: only watched drives, and never one that waits for a password.</summary>
     public Task RoundAsync() => CheckAsync(States.Where(s => s.Drive.Mode == Mode.Watch && !s.Paused), _settings.Reconnect);
 
+    List<DriveState>? _run;
+    /// <summary>How far the check of several drives is, for the bar at the top. Null when there is nothing to show.</summary>
+    public (int Done, int Total)? Progress => _run is { } r ? (r.Count(s => !s.Checking), r.Count) : null;
+    /// <summary>The bar stays full for a moment, otherwise a quick check is only a flash.</summary>
+    public TimeSpan Linger { get; set; } = TimeSpan.FromMilliseconds(700);
+
+    /// <summary>A check the user should see, unlike the rounds that run by themselves.</summary>
+    public async Task CheckVisiblyAsync(IEnumerable<DriveState> which, bool connect)
+    {
+        var run = which.ToList();
+        if (run.Count == 0) return;
+        _run = run;
+        await CheckAsync(run, connect);
+        await Task.Delay(Linger);
+        if (_run != run) return; // a newer check took over the bar
+        _run = null;
+        Changed?.Invoke();
+    }
+
     /// <param name="connect">Also connect letters that are missing.</param>
     public async Task CheckAsync(IEnumerable<DriveState> which, bool connect)
     {

@@ -159,7 +159,7 @@ public partial class App : Application
         UpdateChanged?.Invoke();
     }
 
-    public async void CheckAll() => await Watcher.CheckAsync(Watcher.States, Settings.Reconnect);
+    public async void CheckAll() => await Watcher.CheckVisiblyAsync(Watcher.States, Settings.Reconnect);
 
     public void ShowMain(string? letter)
     {

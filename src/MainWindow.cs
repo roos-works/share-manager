@@ -45,8 +45,9 @@ public sealed class MainWindow : Window
         WindowChrome.SetWindowChrome(this, new WindowChrome { CaptionHeight = 36, GlassFrameThickness = new(0, 0, 0, 1), ResizeBorderThickness = new(6), CornerRadius = new(0), UseAeroCaptionButtons = false });
         SourceInitialized += (_, _) => Theme.StyleFrame(this);
         W.Changed += OnStates;
+        W.Changed += ShowProgress;
         _app.UpdateChanged += ShowUpdate;
-        Closed += (_, _) => { W.Changed -= OnStates; _app.UpdateChanged -= ShowUpdate; _scan?.Cancel(); _app.OnWindowClosed(); };
+        Closed += (_, _) => { W.Changed -= OnStates; W.Changed -= ShowProgress; _app.UpdateChanged -= ShowUpdate; _scan?.Cancel(); _app.OnWindowClosed(); };
         // A maximised window sticks out over the edge of the screen a little.
         StateChanged += (_, _) => { if (Content is Grid g) g.Margin = WindowState == WindowState.Maximized ? new(7) : new(0); };
         Build();
@@ -95,9 +96,33 @@ public sealed class MainWindow : Window
         g.Children.Add(_side);
         _scroll.Margin = new(0, 36, 0, 0);
         Grid.SetColumn(_scroll, 1); g.Children.Add(_scroll);
+        Grid.SetColumn(_progress, 1); g.Children.Add(_progress);
+        ShowProgress();
         Grid.SetColumn(buttons, 1); g.Children.Add(buttons);
         Content = g;
         Language = System.Windows.Markup.XmlLanguage.GetLanguage(L.Culture.IetfLanguageTag);
+    }
+
+    /// <summary>The bar at the top, next to the window buttons. It has its own place, so the page doesn't move.</summary>
+    readonly Grid _progress = new() { Height = 24, Margin = new(32, 7, 110, 0), VerticalAlignment = VerticalAlignment.Top, IsHitTestVisible = false, Visibility = Visibility.Collapsed };
+
+    void ShowProgress()
+    {
+        var (part, text) = _scanPart is { } p ? (p, L.F("Scanning your network… {0}%", (int)(p * 100)))
+            : W.Progress is { } c ? (c.Done / (double)c.Total, L.F("Checking your drives… {0} of {1}", c.Done, c.Total)) : (-1, "");
+        _progress.Visibility = part < 0 ? Visibility.Collapsed : Visibility.Visible;
+        _progress.Children.Clear();
+        _progress.ColumnDefinitions.Clear();
+        if (part < 0) return;
+        _progress.ColumnDefinitions.Add(new() { Width = new(part, GridUnitType.Star) });
+        _progress.ColumnDefinitions.Add(new() { Width = new(1 - part, GridUnitType.Star) });
+        var back = new Border().Colour(Border.BackgroundProperty, "Bar");
+        var words = Text(text, colour: "OnBar", bold: true, size: 13).Gap(left: 12);
+        words.VerticalAlignment = VerticalAlignment.Center;
+        Grid.SetColumnSpan(back, 2); Grid.SetColumnSpan(words, 2);
+        _progress.Children.Add(back);
+        _progress.Children.Add(new Border().Colour(Border.BackgroundProperty, "Accent"));
+        _progress.Children.Add(words);
     }
 
     /// <summary>The trace pattern from the style book.</summary>
@@ -258,7 +283,7 @@ public sealed class MainWindow : Window
         void Set(bool advanced) { S.Advanced = advanced; Store.Save(S); changed(); }
         return Columns(10,
             (1, BigChoice("Level", L.T("Simple"), L.T("Only what you need, in plain words. The app chooses the rest."), !S.Advanced, () => Set(false))),
-            (1, BigChoice("Level", L.T("Advanced"), L.T("Also drive letters, scan range, hidden shares, each check and error numbers."), S.Advanced, () => Set(true))));
+            (1, BigChoice("Level", L.T("Advanced"), L.T("Also IP addresses, scan range, hidden shares, each check and error numbers."), S.Advanced, () => Set(true))));
     }
 
     // ---- My drives ----
@@ -318,7 +343,7 @@ public sealed class MainWindow : Window
             Store.Save(S);
             W.Sync();
             Go(Page.Drives);
-            _ = W.CheckAsync(W.States.Where(s => s.Finding is null), false);
+            _ = W.CheckVisiblyAsync(W.States.Where(s => s.Finding is null), false);
         }, true);
         return Stack(Title2(L.T("You already have these network drives"), L.T("Choose which ones to show in Share Manager. The drives themselves don't change.")), rows,
             found.Any(d => d.External) ? Quiet(L.T("If your organisation or a script connects a drive, the app can watch it and tell you what is wrong. It doesn't reconnect or remove it.")).Gap(0, 4, 0, 0) : null,
@@ -383,7 +408,7 @@ public sealed class MainWindow : Window
         page.Children.Add(Heading(L.T("Name")));
         page.Children.Add(Columns(10, (1, name), (0, save)).Gap(bottom: 20));
 
-        if (!d.External && (S.Advanced || s.Problem == Problem.LetterTaken))
+        if (!d.External)
         {
             var list = List(L.T("Drive letter"), FreeLetters(d.Letter).Select(l => (l, l + ":")), d.Letter, async l =>
             {
@@ -531,14 +556,14 @@ public sealed class MainWindow : Window
         ? L.T("The app only checks this while it is open. To keep watching all the time, install the app under Settings.")
         : L.T("The app only checks this while it is open. To keep watching all the time, turn on Run in the background under Settings.");
 
-    /// <summary>Letters that are free, plus the one this drive has. A to C are left alone.</summary>
+    /// <summary>Letters that are free, plus the one this drive has. Z first, because low letters are for USB sticks and card readers. A to C are left alone.</summary>
     List<string> FreeLetters(string own = "")
     {
         var taken = S.Drives.Select(d => d.Letter).ToHashSet();
         try { foreach (var l in Environment.GetLogicalDrives()) taken.Add(l[..1]); } catch (IOException) { }
         foreach (var d in Existing()) taken.Add(d.Letter);
         taken.Remove(own);
-        return "FGHIJKLMNOPQRSTUVWXYZDE".Select(c => c.ToString()).Where(l => !taken.Contains(l)).ToList();
+        return "ZYXWVUTSRQPONMLKJIHGFED".Select(c => c.ToString()).Where(l => !taken.Contains(l)).ToList();
     }
 
     // ---- Find shares ----
@@ -557,6 +582,8 @@ public sealed class MainWindow : Window
     CancellationTokenSource? _scan;
     string _range = "", _typed = "";
     bool _scanned, _hidden;
+    /// <summary>How far the scan is, from 0 to 1.</summary>
+    double? _scanPart;
 
     /// <summary>Servers this PC already uses, by address. Drives that work come first.</summary>
     internal Task<ILookup<string, string>> KnownServers()
@@ -576,7 +603,6 @@ public sealed class MainWindow : Window
         if (_range.Length == 0) _range = OwnRange();
         var list = new StackPanel();
         var hint = Quiet(_scanned ? "" : L.T("A scan looks for devices on your own network that share files. On a company network, ask the administrator first: security software can notice it.")).Gap(top: 14);
-        var bar = new Border { Height = 3, HorizontalAlignment = HorizontalAlignment.Left, Width = 0 }.Colour(Border.BackgroundProperty, "Leaf");
         var error = Text("", colour: "Warn").Gap(top: 10);
         error.Visibility = Visibility.Collapsed;
         var typed = new Field(L.T(@"or type the address, like \\server\share"), _typed);
@@ -598,15 +624,16 @@ public sealed class MainWindow : Window
             }
             error.Visibility = Visibility.Collapsed;
             var stop = _scan = new CancellationTokenSource();
-            int visit = _visit;
             scan.Content = L.T("Stop");
             _devices.Clear(); list.Children.Clear();
             _scanned = true;
-            Say(L.T("Scanning…"));
+            Say("");
+            void Bar(double? p) { _scanPart = p; ShowProgress(); }
+            Bar(0);
             var known = KnownServers();
             try
             {
-                await Scanner.RunAsync(_range, p => Dispatcher.BeginInvoke(() => { if (visit == _visit) bar.Width = p * Math.Max(0, list.ActualWidth); }),
+                await Scanner.RunAsync(_range, p => Dispatcher.BeginInvoke(() => { if (_scan == stop) Bar(p); }),
                     (name, ip) => Dispatcher.BeginInvoke(async () =>
                     {
                         var also = (await known)[ip.ToString()].ToList();
@@ -621,7 +648,7 @@ public sealed class MainWindow : Window
             catch (OperationCanceledException) { }
             await System.Windows.Threading.Dispatcher.Yield(System.Windows.Threading.DispatcherPriority.Background);
             _scan = null;
-            bar.Width = 0;
+            Bar(null);
             scan.Content = L.T("Scan again");
             Say(_devices.Count == 0 ? L.T("No devices found that share files. If you know the address, type it above.") : "");
         }
@@ -664,7 +691,7 @@ public sealed class MainWindow : Window
             foreach (FrameworkElement c in ((WrapPanel)extra).Children) c.VerticalAlignment = VerticalAlignment.Center;
         }
         return Stack(Title2(L.T("Find shares"), L.T("A share is a folder on another computer or NAS that you can open from this PC.")),
-            Columns(10, (0, scan), (1, typed), (0, Button(L.T("Open"), Open))), extra, error, hint, bar.Gap(0, 8, 0, 8), list);
+            Columns(10, (0, scan), (1, typed), (0, Button(L.T("Open"), Open))), extra, error, hint, list.Gap(top: 16));
     }
 
     internal Func<string> OwnRange { get; set; } = Scanner.OwnRange;
@@ -690,11 +717,12 @@ public sealed class MainWindow : Window
         Fill(v);
     }
 
-    static FrameworkElement DeviceTitle(Device v)
+    FrameworkElement DeviceTitle(Device v)
     {
         var p = new StackPanel { Orientation = Orientation.Horizontal };
-        p.Children.Add(Text(v.Host, "Heading", size: 17));
-        if (v.Note.Length > 0 && v.Note != v.Host) { var ip = Quiet(v.Note).Gap(left: 12); ip.VerticalAlignment = VerticalAlignment.Center; p.Children.Add(ip); }
+        // Names in pink, addresses in white. Without a name the address is all there is, so then simple mode shows it too.
+        p.Children.Add(Text(v.Host, "Heading", System.Net.IPAddress.TryParse(v.Host, out _) ? "Text" : "Accent", size: 17));
+        if (S.Advanced && v.Note.Length > 0 && v.Note != v.Host) { var ip = Text(v.Note).Gap(left: 12); ip.VerticalAlignment = VerticalAlignment.Center; p.Children.Add(ip); }
         return p;
     }
 
@@ -764,10 +792,9 @@ public sealed class MainWindow : Window
         name.Edited += () => d.Name = name.Value;
         page.Children.Add(Heading(L.T("Name")));
         page.Children.Add(name);
-        page.Children.Add(Quiet(S.Advanced ? L.T("This is how the drive is called in Explorer.") : L.F("This is how the drive is called in Explorer. It gets the letter {0}:.", d.Letter)).Gap(0, 6, 0, 20));
+        page.Children.Add(Quiet(L.T("This is how the drive is called in Explorer.")).Gap(0, 6, 0, 20));
 
         Button go = null!;
-        if (S.Advanced)
         {
             var free = FreeLetters();
             page.Children.Add(Heading(L.T("Drive letter")));
@@ -835,7 +862,7 @@ public sealed class MainWindow : Window
             await System.Windows.Threading.Dispatcher.Yield(System.Windows.Threading.DispatcherPriority.Background);
             _scroll.ScrollToEnd();
         }
-        go = Button(S.Advanced ? L.F("Connect as {0}:", d.Letter) : L.T("Connect"), Connect, true);
+        go = Button(L.F("Connect as {0}:", d.Letter), Connect, true);
         page.Children.Add(Columns(10, (1, go), (0, Button(L.T("Back"), () => Go(Page.Find)))).Gap(top: 24));
         return page;
     }
@@ -1051,8 +1078,6 @@ public sealed class MainWindow : Window
 
     // ---- Guide ----
 
-    int _chapter;
-
     FrameworkElement GuidePage()
     {
         var topics = new List<(string Title, string[] Text)>
@@ -1087,7 +1112,7 @@ public sealed class MainWindow : Window
             (L.T("The icon next to the clock"), new[] {
                 L.T("If the app is installed and runs in the background, it stays there when you close the window, as long as it watches a drive. A yellow dot means a drive isn't working. Right-click the icon to check all drives or to stop the app.") }),
             (L.T("Simple and advanced"), new[] {
-                L.T("Simple shows only what you need. Advanced adds the choice of drive letter, scan range, hidden shares, the result of each check, Windows error numbers and a log. Switch under Settings; your drives stay the same.") }),
+                L.T("Simple shows only what you need. Advanced adds IP addresses, scan range, hidden shares, the result of each check, Windows error numbers and a log. Switch under Settings; your drives stay the same.") }),
             (L.T("Updates and problems"), new[] {
                 L.T("The app looks on GitHub for a new version when it starts and then every 24 hours. It only updates when you press the update button under the menu. Your drives and settings stay."),
                 L.T("This is a beta, so something may still go wrong. Tell us with Report a problem under Settings. Nothing is sent until you press Send.") }),
@@ -1101,31 +1126,20 @@ public sealed class MainWindow : Window
             L.T("Portable: close the app and delete the file. The settings are in %APPDATA%\\Roos Works Share Manager; you can delete that folder too."),
             L.T("Drives you connected stay in Windows until you disconnect them.") }));
 
-        // The chapters stay at the top; below them is one chapter at a time, so there is little to scroll.
-        _chapter = Math.Clamp(_chapter, 0, topics.Count - 1);
         var body = new StackPanel();
-        var chapters = new System.Windows.Controls.Primitives.UniformGrid { Columns = 3, Margin = new(-4, -4, -4, 20) };
-        void Open(int i)
+        var jump = new System.Windows.Controls.Primitives.UniformGrid { Columns = 3, Margin = new(-4, -4, -4, 4) };
+        for (int i = 0; i < topics.Count; i++)
         {
-            _chapter = i;
-            body.Children.Clear();
-            body.Children.Add(Text(topics[i].Title, "Heading", "Accent", size: 22).Gap(bottom: 4));
-            foreach (var t in topics[i].Text) body.Children.Add(Text(t).Gap(top: 10));
-            void Turn(int to) => ((RadioButton)chapters.Children[to]).IsChecked = true;
-            body.Children.Add(Wrap(8, i > 0 ? Button(L.F("Previous: {0}", topics[i - 1].Title), () => Turn(i - 1)) : null,
-                i < topics.Count - 1 ? Button(L.F("Next: {0}", topics[i + 1].Title), () => Turn(i + 1)) : null).Gap(0, 28, -8, -8));
+            var title = $"{i + 1}. {topics[i].Title}";
+            var head = Text(title, "Heading", "Accent", size: 20).Gap(0, 30, 0, 2);
+            body.Children.Add(head);
+            foreach (var t in topics[i].Text) body.Children.Add(Text(t).Gap(top: 8));
+            var tile = new Button { Style = (Style)FindResource("Row"), Padding = new(14, 11, 14, 11), Margin = new(4), MinHeight = 46, Content = Text(title, bold: true) };
+            AutomationProperties.SetName(tile, title);
+            tile.Click += (_, _) => _scroll.ScrollToVerticalOffset(head.TransformToAncestor((Visual)_scroll.Content).Transform(default).Y - 8);
+            jump.Children.Add(tile);
         }
-        for (int n = 0; n < topics.Count; n++)
-        {
-            int i = n;
-            var tile = Choice("Chapter", Text(topics[i].Title, colour: "Accent", bold: true), i == _chapter, () => Open(i));
-            AutomationProperties.SetName(tile, topics[i].Title);
-            tile.Margin = new(4);
-            tile.MinHeight = 46;
-            chapters.Children.Add(tile);
-        }
-        Open(_chapter);
-        return Stack(Title2(L.T("Guide"), L.T("What the app does and how to use it.")), chapters, body);
+        return Stack(Title2(L.T("Guide"), L.T("What the app does and how to use it.")), jump, body);
     }
 
     static void Start(string program, string argument)
@@ -1146,7 +1160,7 @@ public sealed class MainWindow : Window
         Go(Page.Find);
     }
     internal void ChoosePortable() { RadioButton? Last(DependencyObject o) { RadioButton? r = null; for (int i = 0; i < VisualTreeHelper.GetChildrenCount(o); i++) { var c = VisualTreeHelper.GetChild(o, i); r = c is RadioButton b ? b : Last(c) ?? r; } return r; } Last(_scroll)!.IsChecked = true; }
-    internal void ShowChapter(int i) { _chapter = i; Go(Page.Guide); }
+    internal void ShowScan(double? part) { _scanPart = part; ShowProgress(); }
     internal void ShowImport(List<Drive> list) { _incoming = list; Go(Page.Import); }
     internal double Overflow => _scroll.ExtentHeight - _scroll.ViewportHeight;
     internal FrameworkElement Body => (FrameworkElement)_scroll.Content;

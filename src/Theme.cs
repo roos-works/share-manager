@@ -24,6 +24,8 @@ public static class Theme
         ["FieldHover"]= ("#1F2E4B", "#EAF0F8"),
         ["Line"]      = ("#33466A", "#C3CFE0"),
         ["Track"]     = ("#33466A", "#BCC9DC"),
+        ["Bar"]       = ("#33466A", "#4D5C76"), // behind white text, so also dark in the light theme
+        ["OnBar"]     = ("#FFFFFF", "#FFFFFF"),
         ["Text"]      = ("#F4F7FB", "#0E1726"),
         ["Muted"]     = ("#A8B5CB", "#4D5C76"),
         ["Accent"]    = ("#FF4D6D", "#D81E46"),
@@ -68,7 +70,7 @@ public static class Theme
 
     static Color HighContrast(string name) => name switch
     {
-        "Bg" or "Panel" or "Field" or "FieldHover" or "AccentSoft" => SystemColors.WindowColor,
+        "Bg" or "Panel" or "Field" or "FieldHover" or "AccentSoft" or "Bar" => SystemColors.WindowColor,
         "Accent" or "AccentHover" => SystemColors.HighlightColor,
         "OnAccent" => SystemColors.HighlightTextColor,
         _ => SystemColors.WindowTextColor,

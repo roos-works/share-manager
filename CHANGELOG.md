@@ -1,5 +1,12 @@
 # What's new
 
+## 0.10.2
+
+- You can choose the drive letter in simple mode too. The app suggests the last free letter, starting at Z.
+- A bar at the top shows how far a scan or a check of all your drives is.
+- Find shares: names stand out in pink, and IP addresses are only shown in advanced mode or when a device has no name.
+- The guide has numbered chapters, all below each other, with buttons at the top to jump to them.
+
 ## 0.10.1
 
 - Find shares uses the server name you already connect with, so Windows recognises your sign-in and shares you already have are marked.

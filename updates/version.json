@@ -1,13 +1,13 @@
 {
-    "version":  "0.10.3",
-    "file":  "Roos-Works-Share-Manager-0.10.3.exe",
-    "sha256":  "0003578680e945d8c66c5ec56a33dc7cd1d2173dffd0338697228448b61dfec0",
+    "version":  "0.10.4",
+    "file":  "Roos-Works-Share-Manager-0.10.4.exe",
+    "sha256":  "3330f77a8883714ec5239dbb4361f3fb894fd3c43ddbdce38dec3ba00c4dbbb4",
     "notes":  [
-                  "A bigger, clearer progress bar below the buttons, with a light that runs along it while the app is busy."
+                  "More space below the progress bar."
               ],
     "notesByLanguage":  {
                             "en":  [
-                                       "A bigger, clearer progress bar below the buttons, with a light that runs along it while the app is busy."
+                                       "More space below the progress bar."
                                    ]
                         }
 }

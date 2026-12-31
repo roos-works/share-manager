@@ -1,5 +1,9 @@
 # What's new
 
+## 0.10.4
+
+- More space below the progress bar.
+
 ## 0.10.3
 
 - A bigger, clearer progress bar below the buttons, with a light that runs along it while the app is busy.

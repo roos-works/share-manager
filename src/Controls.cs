@@ -48,7 +48,7 @@ public sealed class BusyBar : Grid
     static bool Animate => Moving && (SystemParameters.ClientAreaAnimation || SystemParameters.IsRemoteSession && WantsAnimation);
     /// <summary>Remote Desktop turns animations off for the session. The user's own choice in Windows is still in the registry.</summary>
     static bool WantsAnimation => Microsoft.Win32.Registry.GetValue(@"HKEY_CURRENT_USER\Control Panel\Desktop", "UserPreferencesMask", null) is byte[] { Length: > 4 } mask && (mask[4] & 2) != 0;
-    const double Tall = 48, Under = 10;
+    const double Tall = 48, Under = 24;
 
     readonly Shape _shape = new();
     readonly TextBlock _words = Line(), _count = Line();

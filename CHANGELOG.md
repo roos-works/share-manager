@@ -1,5 +1,10 @@
 # What's new
 
+## 0.10.5
+
+- The guide has a "Back to top" button when you scroll down.
+- The app explains, wherever you type a password, that Windows keeps your user name and password in Credential Manager and that the app does not store them.
+
 ## 0.10.4
 
 - More space below the progress bar.

@@ -46,6 +46,7 @@ public sealed class MainWindow : Window
         SourceInitialized += (_, _) => Theme.StyleFrame(this);
         W.Changed += OnStates;
         W.Changed += ShowProgress;
+        _scroll.ScrollChanged += (_, _) => ShowToTop();
         _app.UpdateChanged += ShowUpdate;
         Closed += (_, _) => { W.Changed -= OnStates; W.Changed -= ShowProgress; _app.UpdateChanged -= ShowUpdate; _scan?.Cancel(); _app.OnWindowClosed(); };
         // A maximised window sticks out over the edge of the screen a little.
@@ -96,10 +97,43 @@ public sealed class MainWindow : Window
         g.Children.Add(_side);
         _scroll.Margin = new(0, 36, 0, 0);
         Grid.SetColumn(_scroll, 1); g.Children.Add(_scroll);
+        _toTop = ToTop();
+        Grid.SetColumn(_toTop, 1); g.Children.Add(_toTop);
+        ShowToTop();
         Grid.SetColumn(buttons, 1); g.Children.Add(buttons);
         Content = g;
         Language = System.Windows.Markup.XmlLanguage.GetLanguage(L.Culture.IetfLanguageTag);
     }
+
+    /// <summary>Floats over the guide, because that is the only long page to read.</summary>
+    Button? _toTop;
+
+    Button ToTop()
+    {
+        var arrow = new System.Windows.Shapes.Path { Data = Geometry.Parse("M1,7 L7,1 L13,7 M7,1 V14"), StrokeThickness = 2, StrokeStartLineCap = PenLineCap.Round, StrokeEndLineCap = PenLineCap.Round, StrokeLineJoin = PenLineJoin.Round, VerticalAlignment = VerticalAlignment.Center, Margin = new(0, 0, 10, 0) }.Colour(System.Windows.Shapes.Shape.StrokeProperty, "OnAccent");
+        var b = new Button
+        {
+            Style = (Style)FindResource("MainButton"), HorizontalAlignment = HorizontalAlignment.Right, VerticalAlignment = VerticalAlignment.Bottom, Margin = new(0, 0, 32, 24), Visibility = Visibility.Collapsed,
+            Content = new StackPanel { Orientation = Orientation.Horizontal, Children = { arrow, new TextBlock { Text = L.T("Back to top"), VerticalAlignment = VerticalAlignment.Center } } },
+            Effect = new System.Windows.Media.Effects.DropShadowEffect { BlurRadius = 18, ShadowDepth = 4, Direction = 270, Opacity = .45, Color = Colors.Black },
+        };
+        AutomationProperties.SetName(b, L.T("Back to top"));
+        b.Click += (_, _) =>
+        {
+            // The button disappears, so who uses the keyboard goes on at the first chapter button.
+            (_scroll.Content as FrameworkElement)?.MoveFocus(new System.Windows.Input.TraversalRequest(System.Windows.Input.FocusNavigationDirection.First));
+            _scroll.ScrollToTop();
+        };
+        return b;
+    }
+
+    void ShowToTop()
+    {
+        if (_toTop is not null) _toTop.Visibility = _page == Page.Guide && _scroll.VerticalOffset > 200 ? Visibility.Visible : Visibility.Collapsed;
+    }
+
+    /// <summary>Stands wherever a password is typed. The app itself only remembers for which servers Windows has an account.</summary>
+    static TextBlock SafeNote() => Quiet(L.T("Your user name and password are not stored in this app. Windows keeps them in its own safe place, Credential Manager."));
 
     /// <summary>One bar for all pages, so it keeps gliding when a page is built again.</summary>
     readonly BusyBar _busy = new();
@@ -506,6 +540,7 @@ public sealed class MainWindow : Window
             go = Button(L.T("Sign in"), SignIn, true);
             password.Enter += SignIn;
             content.Children.Add(Columns(10, (1, user), (1, password), (0, go)).Gap(top: 14));
+            content.Children.Add(SafeNote().Gap(top: 8));
             content.Children.Add(error);
         }
         else
@@ -752,6 +787,7 @@ public sealed class MainWindow : Window
             void Go2() { if (user.Value.Trim().Length == 0 || password.Value.Length == 0) return; v.User = user.Value.Trim(); v.Password = password.Value; LoadShares(v); }
             password.Enter += Go2;
             p.Children.Add(Columns(10, (1, user), (1, password), (0, Button(L.T("Show shares"), Go2))));
+            p.Children.Add(SafeNote().Gap(top: 8));
             return;
         }
         p.Children.Add(Text(Doctor.Title(f.Problem), colour: "Warn", bold: true).Gap(top: 6));
@@ -811,7 +847,7 @@ public sealed class MainWindow : Window
         user.Edited += () => _user = user.Value;
         password.Edited += () => _password = password.Value;
         password.Enter += Connect;
-        var account = Stack(Columns(10, (1, user), (1, password)), Quiet(L.T("Windows keeps the password in its own safe place, Credential Manager. This app doesn't store it.")).Gap(top: 6)).Gap(top: 10);
+        var account = Stack(Columns(10, (1, user), (1, password)), SafeNote().Gap(top: 6)).Gap(top: 10);
         account.Visibility = _other ? Visibility.Visible : Visibility.Collapsed;
         if (known) page.Children.Add(Quiet(L.F("Uses the account you already have on {0}. Windows allows only one account per server at a time.", d.Host)));
         else
@@ -1098,7 +1134,8 @@ public sealed class MainWindow : Window
                 L.T("It recognises:") + " " + string.Join("; ", Enum.GetValues<Problem>().Where(p => p is not (Problem.None or Problem.Unknown)).Select(Doctor.Title)) + "." }),
             (L.T("Signing in and passwords"), new[] {
                 L.T("My Windows account uses the name and password you use for this PC. Choose Another account when the server has its own."),
-                L.T("Passwords are kept by Windows in Credential Manager. When you disconnect the last drive of a server, the app removes the password it saved there."),
+                L.T("Your user names and passwords are not stored in this app, and not in an export. Windows keeps them in its own safe place, Credential Manager."),
+                L.T("To see them, open Credential Manager from the Start menu and choose Windows Credentials. When you disconnect the last drive of a server, the app removes the account it saved there."),
                 L.T("Windows allows only one account per server at a time."),
                 L.T("Windows sees a name and an IP address of the same server as two servers. That is why Find shares shows a server under the name you already use for it.") }),
             (L.T("Import and export"), new[] {
@@ -1134,6 +1171,7 @@ public sealed class MainWindow : Window
             tile.Click += (_, _) => _scroll.ScrollToVerticalOffset(head.TransformToAncestor((Visual)_scroll.Content).Transform(default).Y - 8);
             jump.Children.Add(tile);
         }
+        body.Children.Add(new Border { Height = 56 }); // so the button never covers the last lines
         return Stack(Title2(L.T("Guide"), L.T("What the app does and how to use it.")), jump, body);
     }
 
@@ -1157,6 +1195,7 @@ public sealed class MainWindow : Window
     internal void ChoosePortable() { RadioButton? Last(DependencyObject o) { RadioButton? r = null; for (int i = 0; i < VisualTreeHelper.GetChildrenCount(o); i++) { var c = VisualTreeHelper.GetChild(o, i); r = c is RadioButton b ? b : Last(c) ?? r; } return r; } Last(_scroll)!.IsChecked = true; }
     internal void ShowScan(double? part) { _scanPart = part; ShowProgress(); }
     internal void ShowImport(List<Drive> list) { _incoming = list; Go(Page.Import); }
+    internal void ScrollTo(double part) => _scroll.ScrollToVerticalOffset(Overflow * part);
     internal double Overflow => _scroll.ExtentHeight - _scroll.ViewportHeight;
     internal FrameworkElement Body => (FrameworkElement)_scroll.Content;
     internal void SwitchLanguage(string code) { L.Set(code); Build(); }

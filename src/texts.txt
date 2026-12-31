@@ -1025,12 +1025,6 @@ de Verbinden als {0}:
 fr Connecter comme {0}:
 es Conectar como {0}:
 
-Windows keeps the password in its own safe place, Credential Manager. This app doesn't store it.
-nl Windows bewaart het wachtwoord op een eigen veilige plek, Referentiebeheer. Deze app slaat het niet op.
-de Windows bewahrt das Kennwort an einem eigenen sicheren Ort auf, der Anmeldeinformationsverwaltung. Diese App speichert es nicht.
-fr Windows garde le mot de passe dans son propre coffre, le Gestionnaire d'identification. Cette application ne l'enregistre pas.
-es Windows guarda la contraseña en su propio lugar seguro, el Administrador de credenciales. Esta aplicación no la guarda.
-
 Uses the account you already have on {0}. Windows allows only one account per server at a time.
 nl Gebruikt het account dat je al hebt op {0}. Windows staat maar één account per server tegelijk toe.
 de Verwendet das Konto, das Sie bereits auf {0} haben. Windows erlaubt nur ein Konto pro Server gleichzeitig.
@@ -1325,12 +1319,6 @@ nl Mijn Windows-account gebruikt de naam en het wachtwoord van deze pc. Kies And
 de Mein Windows-Konto verwendet Name und Kennwort dieses PCs. Wählen Sie Anderes Konto, wenn der Server ein eigenes hat.
 fr Mon compte Windows utilise le nom et le mot de passe de ce PC. Choisissez Un autre compte si le serveur a le sien.
 es Mi cuenta de Windows usa el nombre y la contraseña de este PC. Elige Otra cuenta si el servidor tiene la suya.
-
-Passwords are kept by Windows in Credential Manager. When you disconnect the last drive of a server, the app removes the password it saved there.
-nl Windows bewaart wachtwoorden in Referentiebeheer. Verbreek je de laatste schijf van een server, dan verwijdert de app het wachtwoord dat hij daar had opgeslagen.
-de Windows bewahrt Kennwörter in der Anmeldeinformationsverwaltung auf. Trennen Sie das letzte Laufwerk eines Servers, entfernt die App das dort gespeicherte Kennwort.
-fr Windows garde les mots de passe dans le Gestionnaire d'identification. Quand vous déconnectez le dernier lecteur d'un serveur, l'application supprime le mot de passe qu'elle y avait enregistré.
-es Windows guarda las contraseñas en el Administrador de credenciales. Al desconectar la última unidad de un servidor, la aplicación borra la contraseña que guardó allí.
 
 Windows allows only one account per server at a time.
 nl Windows staat maar één account per server tegelijk toe.
@@ -1940,3 +1928,27 @@ nl {0} van {1}
 de {0} von {1}
 fr {0} sur {1}
 es {0} de {1}
+
+Back to top
+nl Terug naar boven
+de Nach oben
+fr Haut de page
+es Volver arriba
+
+Your user name and password are not stored in this app. Windows keeps them in its own safe place, Credential Manager.
+nl Je gebruikersnaam en wachtwoord worden niet in deze app opgeslagen. Windows bewaart ze op een eigen veilige plek, Referentiebeheer.
+de Ihr Benutzername und Ihr Kennwort werden nicht in dieser App gespeichert. Windows bewahrt sie an einem eigenen sicheren Ort auf, der Anmeldeinformationsverwaltung.
+fr Votre nom d'utilisateur et votre mot de passe ne sont pas enregistrés dans cette application. Windows les garde dans son propre coffre, le Gestionnaire d'identification.
+es Tu nombre de usuario y tu contraseña no se guardan en esta aplicación. Windows los guarda en su propio lugar seguro, el Administrador de credenciales.
+
+Your user names and passwords are not stored in this app, and not in an export. Windows keeps them in its own safe place, Credential Manager.
+nl Je gebruikersnamen en wachtwoorden worden niet in deze app opgeslagen, en ook niet in een export. Windows bewaart ze op een eigen veilige plek, Referentiebeheer.
+de Ihre Benutzernamen und Kennwörter werden weder in dieser App noch in einem Export gespeichert. Windows bewahrt sie an einem eigenen sicheren Ort auf, der Anmeldeinformationsverwaltung.
+fr Vos noms d'utilisateur et mots de passe ne sont enregistrés ni dans cette application, ni dans une exportation. Windows les garde dans son propre coffre, le Gestionnaire d'identification.
+es Tus nombres de usuario y contraseñas no se guardan en esta aplicación ni en una exportación. Windows los guarda en su propio lugar seguro, el Administrador de credenciales.
+
+To see them, open Credential Manager from the Start menu and choose Windows Credentials. When you disconnect the last drive of a server, the app removes the account it saved there.
+nl Wil je ze bekijken, open dan Referentiebeheer via het menu Start en kies Windows-referenties. Verbreek je de laatste schijf van een server, dan verwijdert de app het account dat hij daar had opgeslagen.
+de Um sie zu sehen, öffnen Sie die Anmeldeinformationsverwaltung über das Startmenü und wählen Sie Windows-Anmeldeinformationen. Trennen Sie das letzte Laufwerk eines Servers, entfernt die App das dort gespeicherte Konto.
+fr Pour les voir, ouvrez le Gestionnaire d'identification depuis le menu Démarrer et choisissez Informations d'identification Windows. Quand vous déconnectez le dernier lecteur d'un serveur, l'application supprime le compte qu'elle y avait enregistré.
+es Para verlos, abre el Administrador de credenciales desde el menú Inicio y elige Credenciales de Windows. Al desconectar la última unidad de un servidor, la aplicación borra la cuenta que guardó allí.

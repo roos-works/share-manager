@@ -1,13 +1,15 @@
 {
-    "version":  "0.10.4",
-    "file":  "Roos-Works-Share-Manager-0.10.4.exe",
-    "sha256":  "3330f77a8883714ec5239dbb4361f3fb894fd3c43ddbdce38dec3ba00c4dbbb4",
+    "version":  "0.10.5",
+    "file":  "Roos-Works-Share-Manager-0.10.5.exe",
+    "sha256":  "4c19100fdf1af022623a44f142e996e1dc8adb5ff3774ee01c55c581f8703a60",
     "notes":  [
-                  "More space below the progress bar."
+                  "The guide has a \"Back to top\" button when you scroll down.",
+                  "The app explains, wherever you type a password, that Windows keeps your user name and password in Credential Manager and that the app does not store them."
               ],
     "notesByLanguage":  {
                             "en":  [
-                                       "More space below the progress bar."
+                                       "The guide has a \"Back to top\" button when you scroll down.",
+                                       "The app explains, wherever you type a password, that Windows keeps your user name and password in Credential Manager and that the app does not store them."
                                    ]
                         }
 }

@@ -4,7 +4,7 @@ Finds shared folders (SMB shares) on your network, connects them as drives with 
 want. When a drive stops working it tells you what is wrong and what helps.
 
 <!-- download -->
-**[Download Share Manager 0.10.4 beta](https://github.com/roos-works/share-manager/raw/main/updates/Roos-Works-Share-Manager-0.10.4.exe)**
+**[Download Share Manager 0.10.5 beta](https://github.com/roos-works/share-manager/raw/main/updates/Roos-Works-Share-Manager-0.10.5.exe)**
 
 This is a beta: something may still go wrong. Tell us with **Report a problem** under Settings, or with an issue here.
 
@@ -15,7 +15,7 @@ Start the exe and choose: install it for yourself (no administrator needed), or 
 
 - At the first start you choose simple or advanced mode. The guide in the app explains everything.
 - Dutch, English (UK and US), German, French and Spanish.
-- Passwords are kept in Windows Credential Manager, never in the files of the app or in an export.
+- User names and passwords are kept in Windows Credential Manager, never in the files of the app or in an export.
 - After a rejected password the app stops trying until you type a new one, so your account doesn't get locked.
 - The scan only tries TCP port 445, only in your own network range and only when you press the button. On a company network, ask the administrator first.
 - The app never turns on SMB 1 or guest access and never turns off SMB signing.

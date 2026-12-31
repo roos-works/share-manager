@@ -362,6 +362,8 @@ static partial class SelfTest
         yield return ("nobackground-drive", () => { w.OpenDrive("P"); app.Settings.Background = true; return Task.CompletedTask; });
         yield return ("report", () => { w.Go(MainWindow.Page.Report); return Task.CompletedTask; });
         yield return ("guide", () => { w.Go(MainWindow.Page.Guide); return Task.CompletedTask; });
+        yield return ("guide-down", () => { w.ScrollTo(.5); return Task.CompletedTask; });
+        yield return ("guide-end", () => { w.ScrollTo(1); return Task.CompletedTask; });
         yield return ("scanning", async () => { await w.ShowDevicesAsync(("files01", "192.168.1.10"), ("192.168.1.11", "192.168.1.11")); w.ShowScan(.45); });
         yield return ("checking", () => { w.ShowScan(null); w.Go(MainWindow.Page.Drives); app.Watcher.Linger = TimeSpan.FromMilliseconds(900); _ = app.Watcher.CheckVisiblyAsync(app.Watcher.States, false); return Task.CompletedTask; });
         yield return ("update", () => { app.Update = new(new(9, 9, 9), "x.exe", "", new[] { "Example" }); w.Go(MainWindow.Page.Drives); w.SwitchLanguage(L.Code); app.Update = null; return Task.CompletedTask; });
